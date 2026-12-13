@@ -19,8 +19,8 @@ body{margin:0}
 <div style="background: #ffffff"></div><div style="background: #ffffff"></div><div style="background: #ffffff"></div><div style="background: #ffffff"></div><div style="background: #ffffff"></div>
 <sc-for list="{{cells}}" as="c" hint-placeholder-count="18">
 <div style="position: relative; background: #ffffff; overflow: hidden">
-<img src="{{c.a}}" alt="{{c.altA}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{c.oa}}; transition: opacity .9s ease {{c.del}}s">
-<img src="{{c.b}}" alt="{{c.altB}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{c.ob}}; transition: opacity .9s ease {{c.del}}s">
+<img src="{{c.a}}" alt="{{c.altA}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{c.oa}}">
+<img src="{{c.b}}" alt="{{c.altB}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{c.ob}}">
 </div>
 </sc-for>
 <div style="background: #ffffff"></div><div style="background: #ffffff"></div><div style="background: #ffffff"></div>
@@ -31,13 +31,13 @@ body{margin:0}
 <a href="Main.dc.html" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 28px; height: 150px; padding: 0 76px; box-sizing: border-box; background: #ffffff; border: 1.5px solid #000000; border-radius: 999px; color: #000000; font-size: 62px; line-height: 70px; font-weight: 700; letter-spacing: -0.6px; text-decoration: none; white-space: nowrap; animation: breathe 3s ease-in-out infinite">Tippe, um zu stöbern<svg width="58" height="58" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14H23M16 7L23 14L16 21" stroke="#000000" stroke-width="2.2" fill="none"></path></svg></a>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"sekunden": {"editor": "range", "default": 3, "min": 2, "max": 8, "step": 0.5, "unit": "s", "section": "Rotation"}, "$preview": {"width": 1440, "height": 900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"sekunden": {"editor": "range", "default": 5, "min": 3, "max": 10, "step": 0.5, "unit": "s", "section": "Rotation"}, "$preview": {"width": 1440, "height": 900}}'>
 const PROD = [{"src": "./assets/prod/18173.jpg", "alt": "Arne Vodder Sideboard, Sibast"}, {"src": "./assets/prod/9460.jpg", "alt": "Horgenglarus Mutthorn Stuhl"}, {"src": "./assets/prod/7196.jpg", "alt": "Moustache Bold Chair"}, {"src": "./assets/prod/7475.jpg", "alt": "Haussmann Sessel de Sede"}, {"src": "./assets/prod/9413.jpg", "alt": "Vitrinen-Kassenmöbel Nussbaum"}, {"src": "./assets/prod/6589.jpg", "alt": "Artek A330S Golden Bell"}, {"src": "./assets/prod/18260.jpg", "alt": "Nørregaard Oslo Pendelleuchte"}, {"src": "./assets/prod/9356.jpg", "alt": "Lampe Gras N°317"}, {"src": "./assets/prod/7091.jpg", "alt": "Artek Aalto Tisch 91"}, {"src": "./assets/prod/9355.jpg", "alt": "Tulip Esstisch Eiche"}, {"src": "./assets/prod/9452.jpg", "alt": "Rattan Sessel 1950er"}, {"src": "./assets/prod/7184.jpg", "alt": "Madison Stehleuchte Memphis"}, {"src": "./assets/prod/17417.jpg", "alt": "George Nelson Coconut Chair"}, {"src": "./assets/prod/9395.jpg", "alt": "Art Nouveau Sitzbank Eiche"}, {"src": "./assets/prod/7169.jpg", "alt": "Habit Gugelot Sessel"}, {"src": "./assets/prod/14487.jpg", "alt": "Stehleuchte Baltensweiler Type 600"}, {"src": "./assets/prod/9446.jpg", "alt": "Horgenglarus Classic Stuhl gepolstert"}, {"src": "./assets/prod/7274.jpg", "alt": "Lehni Konsole blau"}, {"src": "./assets/prod/16031.jpg", "alt": "Triennale Sideboard Arne Vodder"}, {"src": "./assets/prod/9097.jpg", "alt": "Mantis BS3 Tischleuchte"}, {"src": "./assets/prod/5389.jpg", "alt": "Splendid Stehleuchte Memphis"}, {"src": "./assets/prod/17645.jpg", "alt": "Zeta Ledersessel Paul Tuttle"}, {"src": "./assets/prod/9401.jpg", "alt": "Lateralschrank Nussbaum"}, {"src": "./assets/prod/7094.jpg", "alt": "Artek Stuhl 66"}, {"src": "./assets/prod/18188.jpg", "alt": "Esstisch Column Otto Zapf"}, {"src": "./assets/prod/9398.jpg", "alt": "Horgenglarus Haefeli Armlehnstuhl"}, {"src": "./assets/prod/7076.jpg", "alt": "Squadra Schrank rot"}, {"src": "./assets/prod/17633.jpg", "alt": "Polifemo Artemide"}, {"src": "./assets/prod/9113.jpg", "alt": "Horgenglarus abbey Stuhl"}, {"src": "./assets/prod/6228.jpg", "alt": "Flowerpot VP12 Stehleuchte"}, {"src": "./assets/prod/16994.jpg", "alt": "2er-Sofa Hans Eichenberger"}, {"src": "./assets/prod/8768.jpg", "alt": "Gartenstuhl Stella"}, {"src": "./assets/prod/7085.jpg", "alt": "Artek Hocker E60"}, {"src": "./assets/prod/15174.jpg", "alt": "LC 2 Fauteuil Cassina"}, {"src": "./assets/prod/9437.jpg", "alt": "Horgenglarus péclard Hocker"}, {"src": "./assets/prod/7316.jpg", "alt": "Alima NDS3 Beistelltisch"}, {"src": "./assets/prod/17573.jpg", "alt": "Space Age Bogenleuchte"}, {"src": "./assets/prod/9220.jpg", "alt": "Biedermeiertisch Nussbaum"}, {"src": "./assets/prod/3651.jpg", "alt": "Fun 1DM Verner Panton"}, {"src": "./assets/prod/14355.jpg", "alt": "Ledersofa Bernt Petersen"}, {"src": "./assets/prod/9110.jpg", "alt": "Horgenglarus abbey Barhocker"}, {"src": "./assets/prod/7070.jpg", "alt": "Max Bill Ulmer Hocker rosa"}];
 const N = PROD.length, CELLS = 18;
 const MIX = [0, 7, 14, 3, 10, 17, 6, 13, 2, 9, 16, 5, 12, 1, 8, 15, 4, 11];
 class Component extends DCLogic {
   state = { t: 0, u: 0 };
-  componentDidMount() { this.iv = setInterval(() => this.tick(), (this.props.sekunden ?? 3) * 1000); }
+  componentDidMount() { this.iv = setInterval(() => this.tick(), (this.props.sekunden ?? 5) * 1000); }
   componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }
   tick() { const t = this.state.t + 1; this.setState({ t: t }); clearTimeout(this.to); this.to = setTimeout(() => this.setState({ u: t }), 1900); }
   prod(t, i) { return PROD[(t * CELLS + MIX[i]) % N]; }
@@ -46,7 +46,7 @@ class Component extends DCLogic {
     const cells = Array.from({ length: CELLS }, (_, i) => {
       const vis = this.prod(t, i), hid = ready ? this.prod(t + 1, i) : this.prod(t - 1 < 0 ? 0 : t - 1, i);
       const aVis = t % 2 === 0, A = aVis ? vis : hid, Bp = aVis ? hid : vis;
-      return { a: A.src, altA: A.alt, b: Bp.src, altB: Bp.alt, oa: aVis ? 1 : 0, ob: aVis ? 0 : 1, del: (MIX[i] * 0.045).toFixed(2) };
+      return { a: A.src, altA: A.alt, b: Bp.src, altB: Bp.alt, oa: aVis ? 1 : 0, ob: aVis ? 0 : 1 };
     });
     return { cells: cells };
   }
