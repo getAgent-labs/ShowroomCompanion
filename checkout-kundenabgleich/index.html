@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Showroom Companion – Geführter Prototyp</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#191919}a:hover{color:#5c5c5c}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid #5baedd;outline-offset:2px}
+input::placeholder{color:#8f8f8f}
+@keyframes h100pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes h100fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes h100float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tour-launch:hover,.tour-next:hover{background:#4aa3d6 !important}
+@media (max-width: 1279px){.tour-launch{top:calc(100% + 20px) !important;right:0 !important}}
+@media (max-width: 1023px){.co-aside{max-width:none !important;margin-left:0 !important;margin-top:0 !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div data-guide-root="1" style="position: relative; min-height: 900px; display: flex; flex-direction: column; background: #ffffff; color: #191919; font-family: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 500; letter-spacing: 0.15px; -webkit-font-smoothing: antialiased">
+
+  <header style="height: 100px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; border-bottom: 0.85px solid #191919; box-sizing: border-box">
+    <div style="display: flex; align-items: center; gap: 26px">
+      <button type="button" aria-label="Zurück" style="width: 40px; height: 40px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <div role="img" aria-label="H100 Das Möbelhaus" style="display: flex; align-items: flex-start; line-height: 1">
+        <span style="font-size: 50px; font-weight: 700; letter-spacing: -2px">H</span>
+        <span style="font-size: 25px; font-weight: 700; letter-spacing: -1px; margin-top: 1px">100</span>
+        <span style="font-size: 12px; line-height: 12px; margin: 3px 0 0 3px; white-space: pre-line">Das
+Möbelhaus</span>
+      </div>
+    </div>
+    <button type="button" style="height: 40px; padding: 0 20px 0 14px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; display: flex; align-items: center; gap: 8px; font-size: 16px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      Zurück
+    </button>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 64px; padding: 32px 24px 24px; box-sizing: border-box; width: 100%; max-width: 1440px">
+
+    <section aria-label="Warenkorb" style="flex: 999 1 560px; min-width: 0; max-width: 929px; display: flex; flex-direction: column; gap: 24px">
+      <h1 style="margin: 0 0 8px; text-align: center; font-size: 24px; font-weight: 500; line-height: 32px">Deine Auswahl (4)</h1>
+      <div style="background: #ecf4ec; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 500; line-height: 32px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h2.6l2.3 10.5h10.8l2.1-7.5H6.4"></path><circle cx="9" cy="18.6" r="1.2"></circle><circle cx="17" cy="18.6" r="1.2"></circle></svg>Kaufen</h2>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px"><button type="button" style="height: 30px; display: inline-flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; border: 0; border-radius: 999px; background: #c5ddc5; font-size: 12px; letter-spacing: 0.18px">Kommentar<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></button><button type="button" style="height: 30px; display: inline-flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; border: 0; border-radius: 999px; background: #c5ddc5; font-size: 12px; letter-spacing: 0.18px">Status (1)<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></button><button type="button" style="height: 30px; display: inline-flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; border: 0; border-radius: 999px; background: #c5ddc5; font-size: 12px; letter-spacing: 0.18px">Services (1)<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></button></div>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <article style="display: flex; gap: 24px; align-items: flex-start; padding: 32px 8px; border-top: 0.85px solid #adadad">
+            <div style="position: relative; width: 115px; height: 115px; flex-shrink: 0">
+              <div data-picture-slot style="position: absolute; inset: 0; box-sizing: border-box; border: 0.85px solid #adadad; border-radius: 16px; background: #ffffff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #757575">Produktbild</div>
+              <button type="button" aria-label="Produkt bearbeiten" style="position: absolute; left: 6px; bottom: 5px; width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 0.85px solid #adadad; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"></path></svg></button>
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <h3 style="margin: 0; font-size: 18px; font-weight: 500; line-height: 24px">Zeta Ledersessel, Paul Tuttle für Strässle, 1970</h3>
+                <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; letter-spacing: 0.18px; color: #6b6b6b">Bogen33 <span aria-hidden="true">|</span> Vintage <span aria-hidden="true">|</span> <span style="display: inline-flex; align-items: center; gap: 2px">15333<button type="button" aria-label="Objektnummer 15333 kopieren" style="width: 22px; height: 22px; padding: 0; border: 0; background: none; color: #6b6b6b; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"></rect><path d="M15.5 8.5V5.9a1.4 1.4 0 00-1.4-1.4H5.9a1.4 1.4 0 00-1.4 1.4v8.2a1.4 1.4 0 001.4 1.4h2.6"></path></svg></button></span></p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px">
+                <div style="display: flex; align-items: center; gap: 18px">
+                  <span style="font-size: 14px; letter-spacing: 0.21px; white-space: nowrap">CHF 8900.00</span>
+                  <span style="display: inline-flex; align-items: center; padding: 2px 4px; border: 0.85px solid #191919; border-radius: 999px">
+                    <button type="button" aria-label="Entfernen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"></path></svg></button>
+                    <span style="min-width: 22px; padding: 0 6px; text-align: center; font-size: 14px; letter-spacing: 0.21px">1</span>
+                    <button type="button" aria-label="Menge erhöhen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                  </span>
+                  <button type="button" aria-label="Rabatt" style="height: 32px; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 0.85px solid #191919; border-radius: 999px; background: none; font-size: 14px; color: #6b6b6b">%<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"></path></svg></button>
+                </div>
+                <input aria-label="Kommentar" placeholder="Kommentar" style="width: 181px; max-width: 100%; height: 34px; border: 0.85px solid #adadad; border-radius: 999px; padding: 0 18px; box-sizing: border-box; font-size: 14px; letter-spacing: 0.21px; background: #ffffff">
+              </div>
+            </div>
+          </article>
+          <article style="display: flex; gap: 24px; align-items: flex-start; padding: 32px 8px; border-top: 0.85px solid #adadad">
+            <div style="position: relative; width: 115px; height: 115px; flex-shrink: 0">
+              <div data-picture-slot style="position: absolute; inset: 0; box-sizing: border-box; border: 0.85px solid #adadad; border-radius: 16px; background: #ffffff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #757575">Produktbild</div>
+              <button type="button" aria-label="Produkt bearbeiten" style="position: absolute; left: 6px; bottom: 5px; width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 0.85px solid #adadad; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"></path></svg></button>
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <h3 style="margin: 0; font-size: 18px; font-weight: 500; line-height: 24px">Up-lift Sofa von Prostoria | Schlafsofa</h3>
+                <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; letter-spacing: 0.18px; color: #6b6b6b">Memorie.ch <span aria-hidden="true">|</span> Neu <span aria-hidden="true">|</span> <span style="display: inline-flex; align-items: center; gap: 2px">5074<button type="button" aria-label="Objektnummer 5074 kopieren" style="width: 22px; height: 22px; padding: 0; border: 0; background: none; color: #6b6b6b; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"></rect><path d="M15.5 8.5V5.9a1.4 1.4 0 00-1.4-1.4H5.9a1.4 1.4 0 00-1.4 1.4v8.2a1.4 1.4 0 001.4 1.4h2.6"></path></svg></button></span></p>
+                  <p style="margin: 0; font-size: 13px; line-height: 18px">Stoff Arco Cat. 200 | 80 x 80cm</p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px">
+                <div style="display: flex; align-items: center; gap: 18px">
+                  <span style="display: flex; flex-direction: column; gap: 2px; white-space: nowrap"><span style="font-size: 12px; color: #6b6b6b; text-decoration: line-through">CHF 2848.00</span><span style="font-size: 14px; letter-spacing: 0.21px">CHF 2700.00</span></span>
+                  <span style="display: inline-flex; align-items: center; padding: 2px 4px; border: 0.85px solid #191919; border-radius: 999px">
+                    <button type="button" aria-label="Entfernen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"></path></svg></button>
+                    <span style="min-width: 22px; padding: 0 6px; text-align: center; font-size: 14px; letter-spacing: 0.21px">1</span>
+                    <button type="button" aria-label="Menge erhöhen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                  </span>
+                  <button type="button" aria-label="Rabatt" style="height: 32px; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 0.85px solid #191919; border-radius: 999px; background: none; font-size: 14px; color: #6b6b6b">%<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"></path></svg></button>
+                </div>
+                <input aria-label="Kommentar" placeholder="Kommentar" style="width: 181px; max-width: 100%; height: 34px; border: 0.85px solid #adadad; border-radius: 999px; padding: 0 18px; box-sizing: border-box; font-size: 14px; letter-spacing: 0.21px; background: #ffffff">
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div style="background: #eff7fc; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 500; line-height: 32px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="15" height="14.5" rx="2"></rect><path d="M3.5 9.5h15M7.5 3v4M14.5 3v4"></path><circle cx="17.5" cy="17.5" r="3.6" fill="#ffffff"></circle><path d="M17.5 15.8v3.4M15.8 17.5h3.4"></path></svg>Reservieren</h2>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px"><button type="button" style="height: 30px; display: inline-flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; border: 0; border-radius: 999px; background: #cce6f4; font-size: 12px; letter-spacing: 0.18px">Zeitraum<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></button></div>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <article style="display: flex; gap: 24px; align-items: flex-start; padding: 32px 8px; border-top: 0.85px solid #adadad">
+            <div style="position: relative; width: 115px; height: 115px; flex-shrink: 0">
+              <div data-picture-slot style="position: absolute; inset: 0; box-sizing: border-box; border: 0.85px solid #adadad; border-radius: 16px; background: #ffffff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #757575">Produktbild</div>
+              <button type="button" aria-label="Produkt bearbeiten" style="position: absolute; left: 6px; bottom: 5px; width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 0.85px solid #adadad; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"></path></svg></button>
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <h3 style="margin: 0; font-size: 18px; font-weight: 500; line-height: 24px">Zeta Ledersessel, Paul Tuttle für Strässle, 1970</h3>
+                <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; letter-spacing: 0.18px; color: #6b6b6b">Bogen33 <span aria-hidden="true">|</span> Vintage <span aria-hidden="true">|</span> <span style="display: inline-flex; align-items: center; gap: 2px">15333<button type="button" aria-label="Objektnummer 15333 kopieren" style="width: 22px; height: 22px; padding: 0; border: 0; background: none; color: #6b6b6b; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"></rect><path d="M15.5 8.5V5.9a1.4 1.4 0 00-1.4-1.4H5.9a1.4 1.4 0 00-1.4 1.4v8.2a1.4 1.4 0 001.4 1.4h2.6"></path></svg></button></span></p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px">
+                <div style="display: flex; align-items: center; gap: 18px">
+                  <span style="font-size: 14px; letter-spacing: 0.21px; white-space: nowrap">CHF 2150.00</span>
+                  <span style="display: inline-flex; align-items: center; padding: 2px 4px; border: 0.85px solid #191919; border-radius: 999px">
+                    <button type="button" aria-label="Entfernen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"></path></svg></button>
+                    <span style="min-width: 22px; padding: 0 6px; text-align: center; font-size: 14px; letter-spacing: 0.21px">1</span>
+                    <button type="button" aria-label="Menge erhöhen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                  </span>
+                  <button type="button" aria-label="Rabatt" style="height: 32px; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 0.85px solid #191919; border-radius: 999px; background: none; font-size: 14px; color: #6b6b6b">%<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"></path></svg></button>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div style="background: #fef7fb; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 500; line-height: 32px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10v17l-5-4-5 4z"></path></svg>Merken</h2>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px"><button type="button" style="height: 30px; display: inline-flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; border: 0; border-radius: 999px; background: #fbe5f1; font-size: 12px; letter-spacing: 0.18px">Merklisten Kommentare<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></button></div>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <article style="display: flex; gap: 24px; align-items: flex-start; padding: 32px 8px; border-top: 0.85px solid #adadad">
+            <div style="position: relative; width: 115px; height: 115px; flex-shrink: 0">
+              <div data-picture-slot style="position: absolute; inset: 0; box-sizing: border-box; border: 0.85px solid #adadad; border-radius: 16px; background: #ffffff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #757575">Produktbild</div>
+              <button type="button" aria-label="Produkt bearbeiten" style="position: absolute; left: 6px; bottom: 5px; width: 24px; height: 24px; padding: 0; border-radius: 999px; border: 0.85px solid #adadad; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"></path></svg></button>
+            </div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <h3 style="margin: 0; font-size: 18px; font-weight: 500; line-height: 24px">Zeta Ledersessel, Paul Tuttle für Strässle, 1970</h3>
+                <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; letter-spacing: 0.18px; color: #6b6b6b">Bogen33 <span aria-hidden="true">|</span> Vintage <span aria-hidden="true">|</span> <span style="display: inline-flex; align-items: center; gap: 2px">15333<button type="button" aria-label="Objektnummer 15333 kopieren" style="width: 22px; height: 22px; padding: 0; border: 0; background: none; color: #6b6b6b; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"></rect><path d="M15.5 8.5V5.9a1.4 1.4 0 00-1.4-1.4H5.9a1.4 1.4 0 00-1.4 1.4v8.2a1.4 1.4 0 001.4 1.4h2.6"></path></svg></button></span></p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px">
+                <div style="display: flex; align-items: center; gap: 18px">
+                  <span style="font-size: 14px; letter-spacing: 0.21px; white-space: nowrap">CHF 2150.00</span>
+                  <span style="display: inline-flex; align-items: center; padding: 2px 4px; border: 0.85px solid #191919; border-radius: 999px">
+                    <button type="button" aria-label="Entfernen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"></path></svg></button>
+                    <span style="min-width: 22px; padding: 0 6px; text-align: center; font-size: 14px; letter-spacing: 0.21px">1</span>
+                    <button type="button" aria-label="Menge erhöhen" style="width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                  </span>
+                  <button type="button" aria-label="Rabatt" style="height: 32px; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 0.85px solid #191919; border-radius: 999px; background: none; font-size: 14px; color: #6b6b6b">%<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"></path></svg></button>
+                </div>
+                <input aria-label="Kommentar" placeholder="Kommentar" style="width: 181px; max-width: 100%; height: 34px; border: 0.85px solid #adadad; border-radius: 999px; padding: 0 18px; box-sizing: border-box; font-size: 14px; letter-spacing: 0.21px; background: #ffffff">
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <aside aria-label="Abschluss" class="co-aside" style="flex: 1 1 320px; max-width: 380px; margin-left: auto; margin-top: 64px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px 42px">
+      <div style="flex: 1 1 300px; border: 0.85px solid #191919; border-radius: 23px; padding: 14px 18px; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 18px">TOTAL</span>
+        <span style="display: flex; align-items: center; gap: 14px; font-size: 18px">11’600.00<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></span>
+      </div>
+
+      <div style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; border: 0.85px solid #191919; border-radius: 23px; padding: 16px; display: flex; flex-direction: column; gap: 28px; position: relative" data-guide="cust-panel">
+        <sc-if value="{{g.showLauncher}}" hint-placeholder-val="{{true}}">
+          <button type="button" class="tour-launch" onClick="{{g.openPicker}}" style="position: absolute; top: 0; right: calc(100% + 24px); z-index: 50; height: 64px; padding: 0 30px 0 22px; border-radius: 999px; border: 0; background: #5baedd; color: #191919; box-shadow: 0 8px 28px rgba(91,174,221,0.45), 0 2px 8px rgba(0,0,0,0.10); display: flex; align-items: center; gap: 12px; font-size: 19px; white-space: nowrap; cursor: pointer; animation: h100float 3s ease-in-out infinite">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"></path></svg>
+            Geführte Tour
+          </button>
+        </sc-if>
+        <div style="position: relative; border: 0.85px solid {{custBorder}}; border-radius: 16px; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px">
+            <sc-if value="{{noCust}}" hint-placeholder-val="{{true}}">
+              <span style="display: flex; align-items: center; gap: 8px">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"></path></svg>
+                <span style="font-size: 13px; letter-spacing: 0.4px">KUNDE</span>
+              </span>
+            </sc-if>
+            <sc-if value="{{hasCust}}" hint-placeholder-val="{{false}}">
+              <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px">
+                <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; background: #f3f3f3; color: #191919; display: flex; align-items: center; justify-content: center; font-size: 14px; letter-spacing: 0.4px">{{cust.initials}}</span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                  <span style="font-size: 16px">{{cust.name}}</span>
+                  <span style="font-size: 12px; color: {{cust.emailFg}}; overflow-wrap: anywhere">{{cust.email}}</span>
+                </span>
+              </span>
+            </sc-if>
+            <sc-if value="{{isCollapsed}}" hint-placeholder-val="{{false}}">
+              <button type="button" data-guide="edit-collapsed" onClick="{{editCustomer}}" aria-label="Bearbeiten" title="Bearbeiten" style="width: 34px; height: 34px; flex-shrink: 0; padding: 0; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; display: flex; align-items: center; justify-content: center">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"></path></svg>
+              </button>
+            </sc-if>
+            <sc-if value="{{isOpen}}" hint-placeholder-val="{{false}}">
+              <button type="button" data-guide="clear" aria-label="Kunde entfernen" onClick="{{clearCustomer}}" style="width: 36px; height: 36px; margin-right: -8px; border: 0; background: none; display: flex; align-items: center; justify-content: center; padding: 0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{noCust}}" hint-placeholder-val="{{true}}">
+            <div style="position: relative; display: flex; align-items: center; gap: 8px">
+              <input type="text" data-guide="search" aria-label="Kontakt suchen" placeholder="Name, Email, Kontakt-ID" autocomplete="off" value="{{query}}" onChange="{{onQuery}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}" onKeyDown="{{onKeyDown}}" style="flex: 1; min-width: 0; height: 36px; border: 0.85px solid #191919; border-radius: 999px; padding: 0 16px; box-sizing: border-box; font-size: 14px; background: #ffffff">
+              <button type="button" aria-label="Suchen" onClick="{{onSearch}}" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+              </button>
+              <sc-if value="{{showSuggest}}" hint-placeholder-val="{{false}}">
+                <div style="position: absolute; top: 50px; left: -8px; right: -8px; z-index: 10; background: #ffffff; border: 0.85px solid #191919; border-radius: 23px; box-shadow: 0 0 25px rgba(0,0,0,0.2); padding: 4px 18px; animation: h100fade 0.18s ease-out">
+                  <sc-if value="{{noMatches}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 12px 0 8px; font-size: 13px; color: #757575">Keine Einträge</p>
+                  </sc-if>
+                  <sc-for list="{{suggestions}}" as="sg" hint-placeholder-count="3">
+                    <button type="button" data-guide="{{sg.guide}}" onClick="{{sg.pick}}" style="width: 100%; min-height: 50px; background: none; border: 0; border-bottom: 0.85px solid #ececec; padding: 8px 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left">
+                      <span style="font-size: 14px">{{sg.name}}</span>
+                      <span style="display: flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.2px; color: {{sg.subFg}}"><sc-if value="{{sg.multi}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="10" rx="1.5"></rect><path d="M3.5 8l6.5 5 6.5-5"></path><path d="M7 4h12.5A1.5 1.5 0 0121 5.5V13"></path></svg></sc-if>{{sg.email}}</span>
+                    </button>
+                  </sc-for>
+                  <button type="button" data-guide="new-contact" onClick="{{startNew}}" style="width: 100%; height: 40px; margin: 12px 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                    Kontakt erfassen
+                  </button>
+                </div>
+              </sc-if>
+            </div>
+            <sc-if value="{{custHint}}" hint-placeholder-val="{{false}}">
+              <p role="alert" style="margin: 0; font-size: 12px; color: #a84a0c">Zuerst Kontakt wählen.</p>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{isOpen}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{cardSelect}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-direction: column; border-top: 0.85px solid #191919; padding-top: 4px">
+              <sc-if value="{{hasStepLabel}}" hint-placeholder-val="{{false}}">
+                <span style="padding-top: 8px; font-size: 12px; color: #757575">{{stepLabel}}</span>
+              </sc-if>
+              <sc-for list="{{addrRows}}" as="r" hint-placeholder-count="2">
+                <div style="display: flex; align-items: center; gap: 8px; border-bottom: {{r.divider}}">
+                <button type="button" data-guide="{{r.guide}}" onClick="{{r.pick}}" disabled="{{r.single}}" aria-pressed="{{r.selected}}" aria-label="{{r.street}}, {{r.place}} ({{r.shopNames}})" style="flex: 1; min-width: 0; min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; color: #191919; text-align: left; cursor: {{r.cursor}}">
+                  <sc-if value="{{r.choice}}" hint-placeholder-val="{{true}}">
+                    <span aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 0.85px solid #191919; display: flex; align-items: center; justify-content: center">
+                      <sc-if value="{{r.selected}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: #191919"></span></sc-if>
+                    </span>
+                  </sc-if>
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 14px; line-height: 19px">{{r.street}}</span>
+                    <sc-if value="{{r.hasPlace}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; line-height: 16px; color: #757575">{{r.place}}</span></sc-if>
+                    <sc-if value="{{r.hasExtra}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; line-height: 15px; color: #8f8f8f">{{r.extra}}</span></sc-if>
+                    <sc-if value="{{r.hasMissing}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; line-height: 15px; color: #cf8a5c">{{r.missing}}</span></sc-if>
+                  </span>
+                </button>
+                <sc-if value="{{r.editable}}" hint-placeholder-val="{{false}}">
+                  <button type="button" data-guide="{{r.penGuide}}" onClick="{{r.edit}}" aria-label="Kontakt in {{r.shopNames}} bearbeiten" title="Bearbeiten" style="width: 32px; height: 32px; flex-shrink: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: #757575; display: flex; align-items: center; justify-content: center">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"></path></svg>
+                  </button>
+                </sc-if>
+                <span aria-hidden="true" style="display: flex; gap: 4px; flex-shrink: 0">
+                  <sc-for list="{{r.tags}}" as="t" hint-placeholder-count="1"><span style="display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 999px; background: {{t.bg}}; font-size: 11px; letter-spacing: 0.4px; color: #191919">{{t.code}}</span></sc-for>
+                </span>
+                </div>
+              </sc-for>
+              <sc-if value="{{stepCustom}}" hint-placeholder-val="{{false}}">
+                <input type="tel" aria-label="Andere Nummer" placeholder="+41 79 000 00 00" value="{{stepCustomValue}}" onChange="{{onStepCustom}}" style="margin-top: 8px; height: 40px; border: 0.85px solid #191919; border-radius: 999px; padding: 0 16px; box-sizing: border-box; font-size: 15px; background: #ffffff">
+              </sc-if>
+              <sc-if value="{{stepHasPills}}" hint-placeholder-val="{{false}}">
+                <div role="group" aria-label="{{stepLabel}}" style="display: flex; gap: 8px; padding-top: 8px">
+                  <sc-for list="{{stepPills}}" as="p" hint-placeholder-count="3">
+                    <button type="button" data-guide="{{p.guide}}" onClick="{{p.pick}}" aria-pressed="{{p.selected}}" style="flex: 1; height: 40px; border-radius: 999px; border: 0.85px solid #191919; background: {{p.bg}}; color: {{p.fg}}; font-size: 14px">{{p.label}}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{stepHasInput}}" hint-placeholder-val="{{false}}">
+                <input type="tel" data-guide="step-input" aria-label="{{stepLabel}}" placeholder="+41 79 000 00 00 (optional)" value="{{stepCustomValue}}" onChange="{{onStepCustom}}" style="margin-top: 8px; height: 40px; border: 0.85px solid #191919; border-radius: 999px; padding: 0 16px; box-sizing: border-box; font-size: 15px; background: #ffffff">
+              </sc-if>
+            </div>
+            <sc-if value="{{hasNote}}" hint-placeholder-val="{{false}}">
+              <p role="alert" style="margin: 0; font-size: 12px; color: #a84a0c">{{noteText}}</p>
+            </sc-if>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <sc-if value="{{canBack}}" hint-placeholder-val="{{false}}">
+                <button type="button" data-guide="back" aria-label="Zurück" onClick="{{stepBack}}" style="width: 34px; height: 34px; padding: 0; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; display: flex; align-items: center; justify-content: center">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+                </button>
+              </sc-if>
+              <span style="flex: 1; font-size: 12px; color: #a6a6a6">{{stepCount}}</span>
+              <sc-if value="{{isFirstStep}}" hint-placeholder-val="{{true}}">
+                <button type="button" data-guide="abgleichen" onClick="{{syncAction}}" style="height: 34px; padding: 0 16px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 12px">{{syncLabel}}</button>
+              </sc-if>
+              <button type="button" data-guide="weiter" onClick="{{confirmCustomer}}" disabled="{{nextDisabled}}" style="height: 34px; padding: 0 12px 0 16px; border-radius: 999px; border: 0.85px solid {{nextBg}}; background: {{nextBg}}; color: #ffffff; display: flex; align-items: center; gap: 6px; font-size: 12px">
+                Weiter
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </div>
+          </sc-if>
+          <sc-if value="{{cardAnalyze}}" hint-placeholder-val="{{false}}">
+            <div role="status" data-guide="flags" style="display: flex; flex-direction: column; border-top: 0.85px solid #191919; padding-top: 4px">
+              <sc-for list="{{shopChecks}}" as="sc" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 10px; min-height: 36px; border-bottom: 0.85px solid #ececec">
+                  <span style="display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 999px; background: {{sc.bg}}; font-size: 11px; letter-spacing: 0.4px">{{sc.code}}</span>
+                  <span style="flex: 1; font-size: 13px">{{sc.name}}</span>
+                  <sc-if value="{{sc.pending}}" hint-placeholder-val="{{true}}"><span style="font-size: 11px; color: #a6a6a6; animation: h100pulse 1s ease-in-out infinite">wird geprüft …</span></sc-if>
+                  <sc-if value="{{sc.done}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; color: #757575">{{sc.text}}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{cardResult}}" hint-placeholder-val="{{false}}">
+            <div data-guide="flags" style="display: flex; flex-direction: column; gap: 6px; border-top: 0.85px solid #191919; padding-top: 12px; animation: h100fade 0.25s ease-out">
+              <sc-for list="{{flags}}" as="fl" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 10px; border-radius: 10px; background: {{fl.bg}}; color: {{fl.fg}}; font-size: 12px">
+                  <sc-if value="{{fl.ok}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                  <sc-if value="{{fl.auto}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8.5a7.5 7.5 0 00-13.4-2"></path><path d="M5 3.5v3.5h3.5"></path><path d="M5 15.5a7.5 7.5 0 0013.4 2"></path><path d="M19 20.5V17h-3.5"></path></svg></sc-if>
+                  <sc-if value="{{fl.warn}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.3v.1"></path></svg></sc-if>
+                  <span>{{fl.text}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button type="button" data-guide="anpassen" onClick="{{openAdjust}}" style="flex: 1; height: 34px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 12px">Anpassen</button>
+              <button type="button" data-guide="uebernehmen" onClick="{{acceptCard}}" style="flex: 1; height: 34px; border-radius: 999px; border: 0.85px solid #191919; background: #191919; color: #ffffff; font-size: 12px">{{acceptLabel}}</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{cardFinal}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 2px; border-top: 0.85px solid #191919; padding-top: 12px; animation: h100fade 0.2s ease-out">
+              <span style="font-size: 14px; line-height: 19px">{{finalAddr.street}}</span>
+              <span style="font-size: 12px; line-height: 16px; color: #757575">{{finalAddr.place}}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <button type="button" data-guide="saveAll" onClick="{{saveAll}}" style="height: 38px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 13px">{{saveAllLabel}}</button>
+              <button type="button" data-guide="finishOnly" onClick="{{finishOnly}}" style="height: 38px; border-radius: 999px; border: 0.85px solid #191919; background: #191919; color: #ffffff; font-size: 13px">Abschliessen</button>
+            </div>
+          </sc-if>
+          </sc-if>
+
+          <sc-if value="{{isChecking}}" hint-placeholder-val="{{false}}">
+            <div role="status" style="min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; animation: h100fade 0.2s ease-out">
+              <span style="width: 44px; height: 44px; border-radius: 999px; background: #439143; color: #ffffff; display: flex; align-items: center; justify-content: center">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+              </span>
+              <span style="font-size: 14px; color: #2f7a33">{{checkText}}</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isCollapsed}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; align-items: flex-start; gap: 10px; padding-top: 10px; border-top: 0.85px solid #191919; animation: h100fade 0.2s ease-out">
+              <span aria-hidden="true" style="width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; border-radius: 999px; background: #439143; color: #ffffff; display: flex; align-items: center; justify-content: center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+              </span>
+              <span style="flex: 1; min-width: 0; font-size: 14px; line-height: 19px">{{chosenAddr}}</span>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <button type="button" data-guide="order" ref="{{orderRef}}" onClick="{{onOrder}}" style="height: {{orderH}}; border-radius: 999px; border: 0.85px solid #191919; background: #191919; color: #ffffff; font-size: 16px; transition: height 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 10px">
+            Auftrag abschliessen
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-6.5 18-4.5-7-7-4.5L21 3z"></path></svg>
+          </button>
+          <button type="button" onClick="{{onOrder}}" style="height: 40px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 16px">PDF Offerte schicken</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+
+  <sc-if value="{{modalOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 30; background: rgba(25,25,25,0.68); display: flex; justify-content: center; align-items: flex-start; padding: 64px 16px 32px; box-sizing: border-box; overflow-y: auto">
+      <div role="dialog" aria-modal="true" aria-label="{{dlg.title}}" style="position: relative; width: 480px; max-width: 100%; background: #ffffff; border: 0.85px solid #191919; border-radius: 23px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; animation: h100fade 0.2s ease-out">
+        <button type="button" aria-label="Schliessen" onClick="{{closeModal}}" style="position: absolute; top: -12px; right: -12px; width: 34px; height: 34px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h2 style="margin: 0; font-size: 22px; font-weight: 500; line-height: 28px">{{dlg.title}}</h2>
+          <sc-if value="{{dlg.hasSub}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 14px; line-height: 20px; color: #757575">{{dlg.sub}}</p></sc-if>
+        </div>
+
+        <sc-if value="{{isAnalyze}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column">
+            <sc-for list="{{shopChecks}}" as="sc" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 0.85px solid #e3e3e3">
+                <span style="display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 999px; background: {{sc.bg}}; font-size: 11px; letter-spacing: 0.4px">{{sc.code}}</span>
+                <span style="flex: 1; font-size: 14px">{{sc.name}}</span>
+                <sc-if value="{{sc.pending}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; color: #a6a6a6; animation: h100pulse 1s ease-in-out infinite">wird geprüft …</span></sc-if>
+                <sc-if value="{{sc.done}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #757575">{{sc.text}}</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isProposal}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; animation: h100fade 0.25s ease-out">
+            <sc-for list="{{propRows}}" as="v" hint-placeholder-count="5">
+              <div style="display: flex; gap: 16px; padding: 9px 0; border-bottom: 0.85px solid #e3e3e3">
+                <span style="width: 80px; flex-shrink: 0; font-size: 12px; line-height: 19px; color: #757575">{{v.label}}</span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 14px; line-height: 19px; color: {{v.fg}}; overflow-wrap: anywhere">{{v.value}}</span>
+                  <sc-if value="{{v.hasHint}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; line-height: 14px; color: #a6a6a6">{{v.hint}}</span></sc-if>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isSync}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-top: -8px">
+            <sc-for list="{{popupFlags}}" as="fl" hint-placeholder-count="1">
+              <div style="display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 10px; border-radius: 10px; background: {{fl.bg}}; color: {{fl.fg}}; font-size: 12px">
+                  <sc-if value="{{fl.ok}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                  <sc-if value="{{fl.auto}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8.5a7.5 7.5 0 00-13.4-2"></path><path d="M5 3.5v3.5h3.5"></path><path d="M5 15.5a7.5 7.5 0 0013.4 2"></path><path d="M19 20.5V17h-3.5"></path></svg></sc-if>
+                  <sc-if value="{{fl.warn}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.3v.1"></path></svg></sc-if>
+                  <span>{{fl.text}}</span>
+                </div>
+            </sc-for>
+          </div>
+          <sc-for list="{{blocks}}" as="b" hint-placeholder-count="2">
+            <div role="group" aria-label="{{b.label}}" style="display: flex; flex-direction: column">
+              <span style="font-size: 12px; color: #757575; padding-bottom: 2px">{{b.label}}</span>
+              <sc-if value="{{b.hasRows}}" hint-placeholder-val="{{true}}">
+                <sc-for list="{{b.rows}}" as="o" hint-placeholder-count="2">
+                  <button type="button" data-guide="{{o.guide}}" onClick="{{o.pick}}" aria-pressed="{{o.selected}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; border-bottom: 0.85px solid #e3e3e3; background: none; color: #191919; text-align: left">
+                    <span aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 0.85px solid #191919; display: flex; align-items: center; justify-content: center">
+                      <sc-if value="{{o.selected}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: #191919"></span></sc-if>
+                    </span>
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                      <span style="font-size: 15px; line-height: 20px">{{o.main}}</span>
+                      <span style="font-size: 12px; line-height: 16px; color: #757575">{{o.sub}}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </sc-if>
+              <sc-if value="{{b.customOpen}}" hint-placeholder-val="{{false}}">
+                <input type="tel" data-guide="dlg-custom" aria-label="Andere Nummer" placeholder="+41 79 000 00 00" value="{{b.customValue}}" onChange="{{b.onCustom}}" style="margin-top: 10px; height: 40px; border: 0.85px solid #191919; border-radius: 999px; padding: 0 16px; box-sizing: border-box; font-size: 15px; background: #ffffff">
+              </sc-if>
+              <sc-if value="{{b.hasPills}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; gap: 8px; padding-top: 6px">
+                  <sc-for list="{{b.pills}}" as="p" hint-placeholder-count="3">
+                    <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.selected}}" style="flex: 1; height: 44px; border-radius: 999px; border: 0.85px solid #191919; background: {{p.bg}}; color: {{p.fg}}; font-size: 14px">{{p.label}}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{b.hasInput}}" hint-placeholder-val="{{false}}">
+                <input type="tel" aria-label="{{b.label}}" placeholder="+41 79 000 00 00 (optional)" value="{{b.customValue}}" onChange="{{b.onCustom}}" style="margin-top: 6px; height: 44px; border: 0.85px solid #191919; border-radius: 999px; padding: 0 16px; box-sizing: border-box; font-size: 15px; background: #ffffff">
+              </sc-if>
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <sc-if value="{{isView}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column">
+            <sc-for list="{{viewRows}}" as="v" hint-placeholder-count="4">
+              <div style="display: flex; gap: 16px; padding: 10px 0; border-bottom: 0.85px solid #e3e3e3">
+                <span style="width: 80px; flex-shrink: 0; font-size: 12px; line-height: 19px; color: #757575">{{v.label}}</span>
+                <span style="flex: 1; min-width: 0; font-size: 14px; line-height: 19px; white-space: pre-line; overflow-wrap: anywhere">{{v.value}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isAccounts}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column">
+            <sc-for list="{{accts}}" as="a" hint-placeholder-count="3">
+              <button type="button" onClick="{{a.pick}}" aria-pressed="{{a.selected}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; border-bottom: 0.85px solid #e3e3e3; background: none; color: #191919; text-align: left">
+                <span aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 0.85px solid #191919; display: flex; align-items: center; justify-content: center">
+                  <sc-if value="{{a.selected}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: #191919"></span></sc-if>
+                </span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 15px; line-height: 20px; overflow-wrap: anywhere">{{a.email}}</span>
+                  <span style="font-size: 12px; line-height: 16px; color: #757575">{{a.sub}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isForm}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{anredePills}}" as="ap" hint-placeholder-count="3">
+              <button type="button" data-guide="{{ap.guide}}" onClick="{{ap.pick}}" aria-pressed="{{ap.pressed}}" style="flex: 1; height: 40px; border-radius: 999px; border: 0.85px solid #191919; background: {{ap.bg}}; color: {{ap.fg}}; font-size: 14px">{{ap.label}}</button>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <sc-for list="{{formFields}}" as="ff" hint-placeholder-count="6">
+              <label data-guide="{{ff.guide}}" style="grid-column: {{ff.col}}; display: flex; flex-direction: column; gap: 2px; padding: 7px 14px; border: 0.85px solid {{ff.border}}; border-radius: 16px">
+                <span style="font-size: 12px; color: #757575">{{ff.label}}</span>
+                <input type="{{ff.type}}" value="{{ff.value}}" onChange="{{ff.set}}" style="border: 0; padding: 0; height: 22px; font-size: 15px; background: transparent; width: 100%">
+              </label>
+            </sc-for>
+          </div>
+          <sc-if value="{{formError}}" hint-placeholder-val="{{false}}">
+            <p role="alert" style="margin: 0; font-size: 12px; color: #b0261c">Vorname, Name und Email ausfüllen.</p>
+          </sc-if>
+          <sc-if value="{{isEdit}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 0.85px solid #e3e3e3">
+              <span style="font-size: 12px; color: #757575">Speichern in</span>
+              <div role="group" aria-label="Speichern in" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{scopeTags}}" as="t" hint-placeholder-count="3">
+                  <button type="button" data-guide="{{t.guide}}" role="checkbox" onClick="{{t.toggle}}" aria-checked="{{t.on}}" style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 10px; border-radius: 999px; border: 0.85px solid {{t.border}}; background: {{t.bg}}; color: #191919; font-size: 13px; text-align: left">
+                    <span aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; box-sizing: border-box; border-radius: 6px; border: 0.85px solid #191919; background: {{t.boxBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center">
+                      <sc-if value="{{t.on}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                    </span>
+                    <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.name}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{dlg.hasFooter}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; gap: 10px">
+          <sc-if value="{{dlg.hasSecondary}}" hint-placeholder-val="{{true}}">
+            <button type="button" onClick="{{dlg.onSecondary}}" style="flex: 1; height: 44px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 15px">{{dlg.secondary}}</button>
+          </sc-if>
+          <button type="button" data-guide="dlg-primary" onClick="{{dlg.onPrimary}}" disabled="{{dlg.disabled}}" style="flex: {{dlg.primaryFlex}}; white-space: nowrap; padding: 0 14px; height: 44px; border-radius: 999px; border: 0.85px solid {{dlg.primaryBg}}; background: {{dlg.primaryBg}}; color: #ffffff; font-size: 15px">{{dlg.primary}}</button>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{g.spotOn}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; left: {{g.sx}}px; top: {{g.sy}}px; width: {{g.sw}}px; height: {{g.sh}}px; z-index: 45; pointer-events: none; border-radius: {{g.spotRadius}}; border: 2px solid #5baedd; box-shadow: 0 0 0 5px rgba(91,174,221,0.22); animation: h100pulse 1.4s ease-in-out infinite; transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease"></div>
+    <sc-if value="{{g.showTag}}" hint-placeholder-val="{{false}}">
+      <div aria-hidden="true" style="position: absolute; left: {{g.lx}}px; top: {{g.ly}}px; transform: {{g.lt}}; z-index: 46; pointer-events: none; height: 26px; padding: 0 10px 0 12px; border-radius: 999px; background: #5baedd; color: #191919; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: left 0.25s ease, top 0.25s ease">{{g.tag}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{g.arrowRot}}"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+    </sc-if>
+  </sc-if>
+
+
+  <sc-if value="{{g.showPicker}}" hint-placeholder-val="{{false}}">
+    <div role="dialog" aria-label="Geführte Tour wählen" style="position: fixed; left: 24px; bottom: 24px; z-index: 50; width: 360px; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); overflow-y: auto; box-sizing: border-box; background: #ffffff; border: 0.85px solid #191919; border-radius: 23px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); padding: 20px; display: flex; flex-direction: column; gap: 14px; animation: h100fade 0.2s ease-out">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px">
+        <span style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; letter-spacing: 0.4px; color: #757575">GEFÜHRTE TOUR</span>
+          <span style="font-size: 20px; line-height: 26px">Was möchtest du ausprobieren?</span>
+        </span>
+        <button type="button" aria-label="Tour schliessen" onClick="{{g.close}}" style="width: 32px; height: 32px; flex-shrink: 0; margin: -4px -6px 0 0; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 18px; color: #757575">Ein blauer Rahmen zeigt dir jeweils, wo du tippen sollst. Der nächste Schritt startet von selbst.</p>
+      <button type="button" class="tour-next" onClick="{{g.startAll}}" style="height: 64px; width: 100%; flex-shrink: 0; padding: 0 20px 0 24px; border-radius: 999px; border: 0; background: #5baedd; color: #191919; box-shadow: 0 8px 28px rgba(91,174,221,0.45); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left">
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span style="font-size: 12px; letter-spacing: 0.4px; opacity: 0.75">{{g.allSub}}</span>
+          <span style="font-size: 19px; white-space: nowrap">Alle Touren starten</span>
+        </span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9.5"></circle><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"></path></svg>
+      </button>
+      <span style="font-size: 12px; letter-spacing: 0.4px; color: #757575; padding-top: 4px">ODER EINZELN WÄHLEN</span>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{g.tours}}" as="t" hint-placeholder-count="7">
+          <button type="button" onClick="{{t.start}}" style="width: 100%; min-height: 54px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; border-bottom: 0.85px solid #e3e3e3; background: none; color: #191919; text-align: left">
+            <span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; background: {{t.numBg}}; color: {{t.numFg}}; display: flex; align-items: center; justify-content: center; font-size: 13px">{{t.num}}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 15px; line-height: 20px">{{t.title}}</span>
+              <span style="font-size: 12px; line-height: 16px; color: #757575">{{t.sub}}</span>
+            </span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{g.showCoach}}" hint-placeholder-val="{{false}}">
+    <div role="status" aria-live="polite" style="position: fixed; left: 24px; top: {{g.cTop}}; bottom: {{g.cBottom}}; z-index: 50; width: 360px; max-width: calc(100vw - 48px); box-sizing: border-box; background: #ffffff; border: 0.85px solid #191919; border-radius: 23px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+        <span style="font-size: 12px; letter-spacing: 0.4px; color: #757575">{{g.head}}</span>
+        <button type="button" aria-label="Tour beenden" onClick="{{g.close}}" style="width: 30px; height: 30px; margin: -6px -8px -6px 0; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div style="display: flex; gap: 4px">
+        <sc-for list="{{g.dots}}" as="d" hint-placeholder-count="6">
+          <span style="flex: 1; height: 3px; border-radius: 2px; background: {{d.bg}}"></span>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; animation: h100fade 0.2s ease-out">
+        <span style="font-size: 18px; line-height: 24px; color: {{g.doFg}}">{{g.doText}}</span>
+        <span style="font-size: 13px; line-height: 18px; color: #757575">{{g.why}}</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <sc-if value="{{g.canBack}}" hint-placeholder-val="{{false}}">
+          <button type="button" onClick="{{g.back}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Zurück</button>
+        </sc-if>
+        <span style="flex: 1"></span>
+        <sc-if value="{{g.isLast}}" hint-placeholder-val="{{false}}">
+          <button type="button" onClick="{{g.openPicker}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Andere Tour</button>
+          <button type="button" onClick="{{g.close}}" style="height: 34px; padding: 0 16px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 12px">Fertig</button>
+        </sc-if>
+        <sc-if value="{{g.canSkip}}" hint-placeholder-val="{{true}}">
+          <button type="button" onClick="{{g.skip}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Überspringen</button>
+        </sc-if>
+      </div>
+      <sc-if value="{{g.isLast}}" hint-placeholder-val="{{false}}">
+        <button type="button" class="tour-next" onClick="{{g.nextTour}}" style="height: 64px; width: 100%; padding: 0 20px 0 24px; border-radius: 999px; border: 0; background: #5baedd; color: #191919; box-shadow: 0 8px 28px rgba(91,174,221,0.45); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; animation: h100fade 0.25s ease-out">
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 12px; letter-spacing: 0.4px; opacity: 0.75">{{g.nextSub}}</span>
+            <span style="font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{g.nextTitle}}</span>
+          </span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1290}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.timers = [];
+    this.state = this.initial();
+  }
+
+  initial() {
+    return {
+      query: '', focus: false, custId: null, custHint: false, warn: false,
+      guide: { mode: null }, spot: null, pick: {}, synced: {}, chosen: {}, acct: {}, edits: {}, recOv: {}, editRow: false, pending: null, ef: {}, scope: { B33: true, MMR: true, V3: true }, confirmed: {}, checking: '', step: 0, phase: 'analyze', checkStep: 0, cardPhase: 'select',
+      modal: null, answers: {}, custom: {}, customOpen: {},
+      acctFor: null, acctPick: null,
+      nf: this.blankForm(), formError: false, created: null
+    };
+  }
+
+  blankForm() { return { anrede: '', last: '', first: '', email: '', mobile: '', firma: '', street: '', zip: '', city: '' }; }
+
+  componentWillUnmount() { this.clearTimers(); if (this.onResize) window.removeEventListener('resize', this.onResize); if (this.raf) cancelAnimationFrame(this.raf); }
+  tours() {
+    const done = (id) => (s) => !!s.checking || !!s.confirmed[id];
+    const search = (txt) => ({ t: 'search', tag: 'Hier tippen', doText: txt || 'Tippe ins Suchfeld.', why: 'Hier findest du Kontakte aus Bogen33, Memorie.ch und Viadukt*3.', done: (s) => s.focus || !!s.custId });
+    const last = { t: 'order', tag: 'Nächster Schritt', doText: 'Kontakt bereit. Weiter geht es mit «Auftrag abschliessen».', why: 'Die Kundenbox ist zugeklappt. Mit dem Stift öffnest du sie jederzeit wieder.', last: true };
+    return [
+      { title: 'Schnell weiter', sub: 'Laura Brunner · Kontakt wählen', steps: [
+        search(),
+        { t: 'sg-laura', tag: 'Laura wählen', doText: 'Wähle «Laura Brunner».', why: 'Laura hat in Bogen33 und Viadukt*3 unterschiedliche Angaben.', done: (s) => s.custId === 'laura' },
+        { t: 'row-1', tag: 'Kontakt wählen', doText: 'Wähle den Kontakt Seefeldstrasse.', why: 'Jede Zeile ist der Kontakt eines Shops. Du wählst ihn komplett, mit Adresse, Mobile und Email.', done: (s) => s.pick.laura === 1 },
+        { t: 'weiter', tag: 'Weiter', doText: 'Tippe auf «Weiter».', why: 'Es gibt nur diese eine Auswahl. Angaben aus verschiedenen Shops werden nie gemischt.', done: (s) => s.cardPhase === 'final' },
+        { t: 'saveAll', tag: 'Speichern', doText: 'Tippe «In allen Shops speichern».', why: 'So sind die Daten in allen 3 Shops gleich. «Abschliessen» übernimmt sie nur für diesen Auftrag.', done: done('laura') },
+        last
+      ] },
+      { title: 'Automatisch abgleichen', sub: 'Laura Brunner · Vorschlag übernehmen', steps: [
+        search(),
+        { t: 'sg-laura', tag: 'Laura wählen', doText: 'Wähle «Laura Brunner».', why: 'Laura hat in Bogen33 und Viadukt*3 unterschiedliche Angaben.', done: (s) => s.custId === 'laura' },
+        { t: 'abgleichen', tag: 'Abgleichen', doText: 'Tippe auf «Abgleichen».', why: 'Das System prüft alle 3 Shops und schlägt den neusten Stand vor.', done: (s) => s.cardPhase !== 'select' },
+        { t: 'flags', tag: 'Wird geprüft', doText: 'Einen Moment, die Shops werden geprüft.', why: 'Danach siehst du, was einheitlich ist und was zu klären ist.', done: (s) => s.cardPhase === 'result', auto: true },
+        { t: 'uebernehmen', tag: 'Übernehmen', doText: 'Tippe auf «Übernehmen».', why: 'So übernimmst du den Vorschlag ohne weitere Klicks.', done: (s) => s.cardPhase === 'final' },
+        { t: 'saveAll', tag: 'Speichern', doText: 'Tippe «In allen Shops speichern».', why: 'Danach sind alle 3 Shops auf dem gleichen Stand.', done: done('laura') },
+        last
+      ] },
+      { title: 'Vorschlag anpassen', sub: 'Laura Brunner · selbst auswählen', steps: [
+        search(),
+        { t: 'sg-laura', tag: 'Laura wählen', doText: 'Wähle «Laura Brunner».', why: 'Laura hat in Bogen33 und Viadukt*3 unterschiedliche Angaben.', done: (s) => s.custId === 'laura' },
+        { t: 'abgleichen', tag: 'Abgleichen', doText: 'Tippe auf «Abgleichen».', why: 'Das System prüft zuerst alle 3 Shops.', done: (s) => s.cardPhase !== 'select' },
+        { t: 'flags', tag: 'Wird geprüft', doText: 'Einen Moment, die Shops werden geprüft.', why: 'Gleich erscheint der Vorschlag.', done: (s) => s.cardPhase === 'result', auto: true },
+        { t: 'anpassen', tag: 'Anpassen', doText: 'Tippe auf «Anpassen».', why: 'Im Popup wählst du jede Angabe selbst.', done: (s) => s.modal === 'sync' },
+        { t: 'opt-rec-1', tag: 'Anderer Kontakt', doText: 'Wähle den Kontakt aus Bogen33.', why: 'Vorausgewählt ist der neuste Kontakt. Du wählst immer einen ganzen Kontakt.', done: (s) => s.answers.adresse === 1 },
+        { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe auf «Speichern».', why: 'Dieser Kontakt gilt danach für den Auftrag.', done: (s) => s.cardPhase === 'final' },
+        { t: 'finishOnly', tag: 'Abschliessen', doText: 'Tippe auf «Abschliessen».', why: 'So gilt die Auswahl nur für diesen Auftrag. Die Shops bleiben unverändert.', done: done('laura') },
+        last
+      ] },
+      { title: 'Angabe ergänzen', sub: 'Marco Keller · Anrede fehlt', steps: [
+        search(),
+        { t: 'sg-marco', tag: 'Marco wählen', doText: 'Wähle «Marco Keller».', why: 'Marco gibt es nur in Memorie.ch, seine Anrede fehlt.', done: (s) => s.custId === 'marco' },
+        { t: 'pen-MMR', tag: 'Stift', doText: 'Die Anrede fehlt. Tippe auf den Stift.', why: 'Der Stift öffnet den Kontakt aus Memorie.ch zum Ergänzen.', done: (s) => s.modal === 'edit' },
+        { t: 'ap-Herr', tag: 'Anrede', doText: 'Wähle die Anrede «Herr».', why: 'Die Anrede wird für Offerten und Rechnungen gebraucht.', done: (s) => s.ef.anrede === 'Herr' },
+        { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe «Nur in Memorie.ch speichern».', why: 'Gespeichert wird im Kontakt, den du bearbeitest.', done: (s) => !s.modal },
+        { t: 'weiter', tag: 'Weiter', doText: 'Tippe auf «Weiter».', why: 'Bei nur einem Shop gibt es nichts abzugleichen.', done: (s) => s.cardPhase === 'final' },
+        { t: 'saveAll', tag: 'Speichern', doText: 'Tippe «In allen Shops speichern».', why: 'Marco wird so auch in Bogen33 und Viadukt*3 angelegt.', done: done('marco') },
+        last
+      ] },
+      { title: 'Mehrere Emails', sub: 'Thomas Weber · Kontakt wählen', steps: [
+        search(),
+        { t: 'sg-thomas', tag: 'Thomas wählen', doText: 'Wähle «Thomas Weber».', why: 'Bei ihm steht in Orange «3 verschiedene Emails».', done: (s) => s.custId === 'thomas' },
+        { t: 'row-1', tag: 'Kontakt wählen', doText: 'Wähle den Kontakt mit t.weber@gmail.com.', why: 'Jeder Shop hat einen eigenen Kontakt mit anderer Email. Nichts wird automatisch zusammengeführt.', done: (s) => s.pick.thomas === 1 },
+        { t: 'weiter', tag: 'Weiter', doText: 'Tippe auf «Weiter».', why: 'Die gewählte Email steht jetzt im Kopf der Box.', done: (s) => s.cardPhase === 'final' },
+        { t: 'saveAll', tag: 'Aktualisieren', doText: 'Tippe «In allen Shops aktualisieren».', why: 'Thomas existiert bereits in allen 3 Shops.', done: done('thomas') },
+        last
+      ] },
+      { title: 'Pro Shop bearbeiten', sub: 'Sandra Meier · andere Mobile in Viadukt*3', steps: [
+        search(),
+        { t: 'sg-sandra', tag: 'Sandra wählen', doText: 'Wähle «Sandra Meier».', why: 'In Viadukt*3 hat Sandra eine andere Mobilnummer.', done: (s) => s.custId === 'sandra' },
+        { t: 'pen-V3', tag: 'Stift', doText: 'Tippe auf den Stift in der Viadukt*3-Zeile.', why: 'Der Stift öffnet genau den Kontakt dieses Shops.', done: (s) => s.modal === 'edit' },
+        { t: 'ff-mobile', tag: 'Mobile ändern', doText: 'Ändere die Mobile auf +41 78 640 19 77.', why: 'Das ist die Nummer aus den anderen beiden Shops.', done: (s) => (s.ef.mobile || '').replace(/\s/g, '') === '+41786401977' },
+        { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe «Nur in Viadukt*3 speichern».', why: 'Unter «Speichern in» wählst du, welche Shops geändert werden.', done: (s) => !s.modal },
+        { t: 'row-0', tag: 'Zusammengeführt', doText: 'Die zwei Zeilen sind jetzt eine.', why: 'Sind die Daten in allen Shops gleich, steht nur noch eine Zeile mit allen 3 Tags.', last: true }
+      ] },
+      { title: 'Neuen Kontakt erfassen', sub: 'z. B. Nina Frei', steps: [
+        { t: 'search', tag: 'Hier tippen', doText: 'Tippe «Nina Frei» ins Suchfeld.', why: 'Diesen Kontakt gibt es noch in keinem Shop.', done: (s) => s.query.trim().length >= 4 },
+        { t: 'new-contact', tag: 'Kontakt erfassen', doText: 'Tippe auf «Kontakt erfassen».', why: 'Der eingetippte Name wird ins Formular übernommen.', done: (s) => s.modal === 'new' },
+        { t: 'ap-Frau', tag: 'Anrede', doText: 'Wähle die Anrede.', why: '', done: (s) => !!s.nf.anrede },
+        { t: 'ff-email', tag: 'Email', doText: 'Ergänze die Email.', why: 'Vorname, Name und Email sind Pflichtfelder.', done: (s) => /@.+\./.test(s.nf.email || '') && !!s.nf.first && !!s.nf.last },
+        { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe auf «Speichern».', why: 'Der Kontakt wird in allen 3 Shops angelegt.', done: (s) => s.custId === 'new' },
+        last
+      ] }
+    ];
+  }
+
+  componentDidMount() {
+    this.onResize = () => this.measure();
+    window.addEventListener('resize', this.onResize);
+    this.measure();
+  }
+
+  componentDidUpdate() {
+    const g = this.state.guide;
+    if (g && g.mode === 'tour') {
+      const st = this.tours()[g.tour].steps[g.i];
+      if (st && st.done && !st.last && st.done(this.state)) { this.setState({ guide: Object.assign({}, g, { i: g.i + 1 }) }); return; }
+    }
+    this.measure();
+  }
+
+  measure() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame(() => {
+      const g = this.state.guide;
+      let spot = null;
+      const isTour = !!(g && g.mode === 'tour');
+      const st = isTour ? this.tours()[g.tour].steps[g.i] : null;
+      const target = isTour ? (st && st.t) : (!g.mode && this.isPristine() ? 'cust-panel' : null);
+      if (target) {
+        const el = document.querySelector('[data-guide="' + target + '"]');
+        const root = document.querySelector('[data-guide-root]');
+        if (el && root && el.getClientRects().length) {
+          const r = el.getBoundingClientRect();
+          const rr = root.getBoundingClientRect();
+          spot = { x: Math.round(r.left - rr.left - 6), y: Math.round(r.top - rr.top - 6), w: Math.round(r.width + 12), h: Math.round(r.height + 12), vy: Math.round(r.top + r.height / 2) };
+          const k = g.tour + ':' + g.i;
+          if (isTour && this.scrolledFor !== k) {
+            this.scrolledFor = k;
+            if (r.top < 70 || r.bottom > window.innerHeight - 40) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+        }
+      }
+      const old = this.state.spot;
+      const same = (!old && !spot) || (old && spot && old.x === spot.x && old.y === spot.y && old.w === spot.w && old.h === spot.h && Math.abs((old.vy || 0) - spot.vy) < 40);
+      if (!same) this.setState({ spot });
+    });
+  }
+
+  isPristine() {
+    const s = this.state;
+    return !s.custId && !s.query && !s.modal && !s.created;
+  }
+
+  startTour(t, all) {
+    this.clearTimers();
+    this.scrolledFor = null;
+    this.setState(Object.assign(this.initial(), { guide: { mode: 'tour', tour: t, i: 0, all: !!all }, spot: null }));
+  }
+
+  guideVals() {
+    const s = this.state;
+    const g = s.guide || {};
+    const T = this.tours();
+    const tour = g.mode === 'tour' ? T[g.tour] : null;
+    const st = tour ? tour.steps[g.i] : null;
+    const sp = s.spot;
+    const finalAll = !!(tour && g.all && g.tour === T.length - 1);
+    const POS = { weiter: 'below', 'dlg-primary': 'above', uebernehmen: 'below', 'pill-Herr': 'above', 'pen-V3': 'above', 'pen-MMR': 'above', saveAll: 'above' };
+    let pos = st ? (POS[st.t] || 'left') : 'left';
+    if (pos === 'left' && sp && sp.x < 170) pos = 'below';
+    const L = !sp ? { x: 0, y: 0, t: 'none', a: 'none' }
+      : pos === 'left' ? { x: sp.x - 8, y: sp.y + sp.h / 2, t: 'translate(-100%, -50%)', a: 'none' }
+      : pos === 'above' ? { x: sp.x + sp.w, y: sp.y - 6, t: 'translate(-100%, -100%)', a: 'rotate(90deg)' }
+      : { x: sp.x + sp.w, y: sp.y + sp.h + 6, t: 'translate(-100%, 0)', a: 'rotate(-90deg)' };
+    const coachTop = !!(sp && sp.vy > (typeof window !== 'undefined' ? window.innerHeight : 900) * 0.55);
+    return {
+      cTop: coachTop ? '24px' : 'auto',
+      cBottom: coachTop ? 'auto' : '24px',
+      showLauncher: !g.mode,
+      showPicker: g.mode === 'picker',
+      showCoach: !!tour,
+      openPicker: () => this.setState({ guide: { mode: 'picker' }, spot: null }),
+      close: () => { this.clearTimers(); this.scrolledFor = null; this.setState(Object.assign(this.initial(), { guide: { mode: null }, spot: null })); },
+      nextSub: !tour ? '' : finalAll ? 'ALLE ' + T.length + ' TOUREN GESCHAFFT' : g.all ? 'WEITER · TOUR ' + (g.tour + 2) + ' / ' + T.length : 'NÄCHSTE TOUR',
+      nextTitle: !tour ? '' : finalAll ? 'Fertig' : T[(g.tour + 1) % T.length].title,
+      nextTour: () => finalAll ? this.setState(Object.assign(this.initial(), { guide: { mode: null }, spot: null })) : this.startTour(((g.tour || 0) + 1) % T.length, g.all),
+      startAll: () => this.startTour(0, true),
+      allSub: T.length + ' TOUREN NACHEINANDER',
+      tours: T.map((x, i) => ({ num: i + 1, title: x.title, sub: x.sub, numBg: '#f3f3f3', numFg: '#191919', start: () => this.startTour(i) })),
+      head: tour ? ((g.all ? 'Tour ' + (g.tour + 1) + '/' + T.length + ' · ' : '') + tour.title + ' · ' + (g.i + 1) + ' / ' + tour.steps.length).toUpperCase() : '',
+      dots: tour ? tour.steps.map((_, i) => ({ bg: i <= g.i ? '#191919' : '#e3e3e3' })) : [],
+      doText: st ? st.doText : '',
+      doFg: st && st.last ? '#2f7a33' : '#191919',
+      why: st ? st.why : '',
+      canBack: !!tour && g.i > 0,
+      back: () => this.setState({ guide: Object.assign({}, g, { i: Math.max(0, g.i - 1) }) }),
+      isLast: !!(st && st.last),
+      canSkip: !!(st && !st.last),
+      skip: () => this.setState({ guide: Object.assign({}, g, { i: Math.min(tour.steps.length - 1, g.i + 1) }) }),
+      spotOn: !!sp,
+      showTag: !!(tour && sp),
+      spotRadius: tour ? '18px' : '29px',
+      sx: sp ? sp.x : 0, sy: sp ? sp.y : 0, sw: sp ? sp.w : 0, sh: sp ? sp.h : 0,
+      lx: L.x, ly: L.y, lt: L.t, arrowRot: L.a,
+      tag: st ? st.tag : ''
+    };
+  }
+
+  clearTimers() { (this.timers || []).forEach((t) => clearTimeout(t)); this.timers = []; }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+
+  shopName(code) { return { B33: 'Bogen33', MMR: 'Memorie.ch', V3: 'Viadukt*3' }[code]; }
+
+  customers() {
+    return {
+      laura: {
+        id: 'laura', name: 'Laura Brunner', email: 'laura.brunner@bluewin.ch', same: 3, auto: 2,
+        addresses: [
+          { street: 'Badenerstrasse 211', place: '8003 Zürich', shops: ['V3'], date: '14.09.2026' },
+          { street: 'Seefeldstrasse 45', place: '8008 Zürich', shops: ['B33'], date: '02.05.2022' }
+        ],
+        records: {
+          V3: { anrede: 'Frau', firma: '', email: 'laura.brunner@bluewin.ch', mobile: '+41 79 412 33 18', street: 'Badenerstrasse 211', place: '8003 Zürich', date: '14.09.2026' },
+          B33: { anrede: '', firma: 'Studio Brunner GmbH', email: 'laura.brunner@bluewin.ch', mobile: '+41 76 555 02 41', street: 'Seefeldstrasse 45', place: '8008 Zürich', date: '02.05.2022' }
+        },
+        order: ['V3', 'B33'],
+        info: [['Anrede', 'Frau'], ['Firma', 'Studio Brunner GmbH']],
+        issues: [
+          { key: 'adresse', label: 'Adresse', type: 'address' },
+          {
+            key: 'mobile', label: 'Mobile', type: 'rows', custom: true,
+            options: [
+              { id: 'm1', main: '+41 79 412 33 18', shops: ['V3'], date: '14.09.2026' },
+              { id: 'm2', main: '+41 76 555 02 41', shops: ['B33'], date: '02.05.2022' }
+            ]
+          }
+        ]
+      },
+      marco: {
+        id: 'marco', name: 'Marco Keller', email: 'marco.keller@gmx.ch', same: 3, auto: 0,
+        addresses: [{ street: 'Rämistrasse 12', place: '8001 Zürich', shops: ['MMR'] }],
+        records: { MMR: { anrede: '', firma: '', email: 'marco.keller@gmx.ch', mobile: '', street: 'Rämistrasse 12', place: '8001 Zürich' } },
+        info: [],
+        issues: [
+          { key: 'anrede', label: 'Anrede', type: 'pills', options: ['Frau', 'Herr', 'Andere'] },
+          { key: 'mobile', label: 'Mobile', type: 'input' }
+        ]
+      },
+      thomas: {
+        id: 'thomas', name: 'Thomas Weber', email: 'thomas.weber@bluewin.ch',
+        accountsList: [
+          { code: 'B33', id: '88403', email: 'thomas.weber@bluewin.ch' },
+          { code: 'MMR', id: '61257', email: 't.weber@gmail.com' },
+          { code: 'V3', id: '40918', email: 'weber@weber-architekten.ch' }
+        ],
+        addresses: [{ street: 'Zollikerstrasse 88', place: '8008 Zürich', shops: ['B33', 'MMR', 'V3'] }],
+        records: {
+          B33: { anrede: 'Herr', firma: '', email: 'thomas.weber@bluewin.ch', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' },
+          MMR: { anrede: 'Herr', firma: '', email: 't.weber@gmail.com', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' },
+          V3: { anrede: 'Herr', firma: '', email: 'weber@weber-architekten.ch', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' }
+        },
+        info: [['Anrede', 'Herr'], ['Mobile', '+41 79 233 51 06']],
+        issues: []
+      },
+      sandra: {
+        id: 'sandra', name: 'Sandra Meier', email: 's.meier@sunrise.ch', same: 5, auto: 0,
+        addresses: [{ street: 'Hofackerstrasse 8', place: '8032 Zürich', shops: ['B33', 'MMR', 'V3'] }],
+        records: {
+          B33: { anrede: 'Frau', firma: '', email: 's.meier@sunrise.ch', mobile: '+41 78 640 19 77', street: 'Hofackerstrasse 8', place: '8032 Zürich', date: '03.11.2026' },
+          MMR: { anrede: 'Frau', firma: '', email: 's.meier@sunrise.ch', mobile: '+41 78 640 19 77', street: 'Hofackerstrasse 8', place: '8032 Zürich', date: '03.11.2026' },
+          V3: { anrede: 'Frau', firma: '', email: 's.meier@sunrise.ch', mobile: '+41 44 381 22 10', street: 'Hofackerstrasse 8', place: '8032 Zürich', date: '12.01.2024' }
+        },
+        info: [['Anrede', 'Frau']],
+        issues: [
+          {
+            key: 'mobile', label: 'Mobile', type: 'rows', custom: true,
+            options: [
+              { id: 'm1', main: '+41 78 640 19 77', shops: ['B33', 'MMR'], date: '03.11.2026' },
+              { id: 'm2', main: '+41 44 381 22 10', shops: ['V3'], date: '12.01.2024' }
+            ]
+          }
+        ]
+      }
+    };
+  }
+
+  cust() {
+    const s = this.state;
+    if (!s.custId) return null;
+    if (s.custId === 'new') {
+      const f = s.created;
+      return {
+        id: 'new', name: (f.first + ' ' + f.last).trim(), email: f.email,
+        addresses: [{ street: f.street || '—', place: [f.zip, f.city].filter((x) => x).join(' '), shops: ['B33', 'MMR', 'V3'] }],
+        info: [['Anrede', f.anrede || '—'], ['Mobile', f.mobile || '—']].concat(f.firma ? [['Firma', f.firma]] : []),
+        issues: []
+      };
+    }
+    const base = this.customers()[s.custId];
+    const e = s.edits[s.custId];
+    if (e) {
+      return Object.assign({}, base, {
+        name: (e.first + ' ' + e.last).trim(), email: e.email, accountsList: null,
+        addresses: [{ street: e.street || '—', place: [e.zip, e.city].filter((x) => x).join(' '), shops: ['B33', 'MMR', 'V3'] }],
+        info: [['Anrede', e.anrede || '—'], ['Mobile', e.mobile || '—']].concat(e.firma ? [['Firma', e.firma]] : []),
+        issues: []
+      });
+    }
+    const a = base && base.accountsList && base.accountsList.find((x) => x.id === s.acct[base.id]);
+    let out = a ? Object.assign({}, base, { email: a.email }) : base;
+    if (base.records) {
+      const ov = s.recOv[s.custId] || {};
+      const order = base.order || Object.keys(base.records);
+      const groups = [];
+      order.forEach((k) => {
+        const r = Object.assign({}, base.records[k], ov[k] || {});
+        const key = [r.street, r.place, r.mobile, r.firma, r.anrede, r.email].join('|');
+        const hit = groups.find((g) => g.key === key);
+        if (hit) hit.shops.push(k); else groups.push({ key, street: r.street, place: r.place, date: ov[k] ? 'heute' : r.date, rec: r, shops: [k] });
+      });
+      out = Object.assign({}, out, { addresses: groups });
+    }
+    return out;
+  }
+
+  isSynced(c) { return !!c && (!c.issues.length || !!this.state.synced[c.id]); }
+
+  matches(q) {
+    const all = Object.values(this.customers());
+    if (!q) return all;
+    return all.filter((x) => x.name.toLowerCase().indexOf(q) >= 0 || x.email.indexOf(q) >= 0 || (x.accountsList || []).some((a) => a.email.indexOf(q) >= 0));
+  }
+
+  shopsText(codes) { return codes.length === 3 ? 'Alle 3 Shops' : codes.map((k) => this.shopName(k)).join(', '); }
+
+  // address groups shown in the panel
+  addrGroups(c) { return c.addresses; }
+
+  selIdx(c) {
+    const p = this.state.pick[c.id];
+    if (p === undefined) return c.accountsList && c.addresses.length > 1 ? -1 : 0;
+    return Math.min(p, c.addresses.length - 1);
+  }
+
+  selectCustomer(id) {
+    const x = this.customers()[id];
+    this.setState({ custId: id, focus: false, query: x.name, custHint: false, warn: false, checking: '', step: 0, cardPhase: 'select', answers: { mobile: 'm1' }, custom: {}, customOpen: {} });
+  }
+
+  pickCustomer(id) {
+    const x = this.customers()[id];
+    this.selectCustomer(id);
+  }
+
+  onSearch() {
+    const q = this.state.query.trim().toLowerCase();
+    const m = q ? this.matches(q) : [];
+    if (m.length === 1) { this.pickCustomer(m[0].id); return; }
+    this.setState({ focus: true });
+  }
+
+  startNew() {
+    const q = this.state.query.trim();
+    const nf = this.blankForm();
+    if (q.indexOf('@') >= 0) nf.email = q;
+    else if (q) { const p = q.split(' ').filter((x) => x); nf.first = p[0] || ''; nf.last = p.slice(1).join(' '); }
+    this.setState({ modal: 'new', nf, formError: false, focus: false, custHint: false });
+  }
+
+  clearCustomer() { this.clearTimers(); this.setState({ custId: null, query: '', focus: false, warn: false, checking: '' }); }
+
+  runCheck(text) {
+    const c = this.cust();
+    if (!c) return;
+    this.clearTimers();
+    this.setState({ checking: text, warn: false, cardPhase: 'select' });
+    this.later(() => {
+      this.setState({ checking: '', confirmed: Object.assign({}, this.state.confirmed, { [c.id]: true }) });
+      this.later(() => { if (this.orderEl) { this.orderEl.focus(); this.orderEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, 60);
+    }, 900);
+  }
+
+  editCustomer() { const c = this.cust(); this.setState({ step: 0, cardPhase: 'select', confirmed: Object.assign({}, this.state.confirmed, { [c.id]: false }) }); }
+
+  openEdit(codes, group) {
+    const c = this.cust();
+    if (!group) { group = c.addresses[Math.max(0, this.selIdx(c))]; }
+    const v = {};
+    this.viewRows(c).forEach((r) => { v[r.label] = r.value === '—' ? '' : r.value; });
+    if (group) { v['Strasse'] = group.street; v['PLZ / Ort'] = group.place; }
+    if (group && group.rec) { v['Anrede'] = group.rec.anrede || v['Anrede']; v['Firma'] = group.rec.firma; v['Email'] = c.accountsList && !this.state.acct[c.id] ? group.rec.email : v['Email']; if (!c.accountsList) v['Email'] = group.rec.email; v['Mobile'] = group.rec.mobile; }
+    if (codes && !(group && group.rec)) c.issues.forEach((i) => { if (i.type === 'rows') { const o = i.options.find((x) => x.shops.some((k) => codes.indexOf(k) >= 0)); if (o) v[i.label] = o.main; } });
+    const po = (v['PLZ / Ort'] || '').split(' ');
+    const sc = codes ? { B33: codes.indexOf('B33') >= 0, MMR: codes.indexOf('MMR') >= 0, V3: codes.indexOf('V3') >= 0 } : { B33: true, MMR: true, V3: true };
+    this.setState({
+      modal: 'edit', formError: false, scope: sc, editRow: !!codes,
+      ef: { anrede: v['Anrede'] || '', first: v['Vorname'] || '', last: v['Name'] || '', firma: v['Firma'] || '', email: v['Email'] || '', mobile: v['Mobile'] || '', street: v['Strasse'] || '', zip: po[0] || '', city: po.slice(1).join(' ') }
+    });
+  }
+
+  saveEdit() {
+    const s = this.state;
+    const c = this.cust();
+    const e = s.ef;
+    if (!e.first.trim() || !e.last.trim() || !e.email.trim()) { this.setState({ formError: true }); return; }
+    if (!Object.values(s.scope).some((x) => x)) return;
+    const codes = ['B33', 'MMR', 'V3'].filter((k) => s.scope[k]);
+    if (codes.length < 3) {
+      const ov = Object.assign({}, s.recOv[c.id] || {});
+      codes.forEach((k) => { ov[k] = { anrede: e.anrede, firma: e.firma, email: e.email, mobile: e.mobile, street: e.street, place: [e.zip, e.city].filter((x) => x).join(' ') }; });
+      this.setState({ modal: null, recOv: Object.assign({}, s.recOv, { [c.id]: ov }) });
+      return;
+    }
+    this.setState({ modal: null, edits: Object.assign({}, s.edits, { [c.id]: Object.assign({}, e) }), synced: Object.assign({}, s.synced, { [c.id]: true }), pick: Object.assign({}, s.pick, { [c.id]: 0 }), confirmed: Object.assign({}, s.confirmed, { [c.id]: false }) });
+    this.runCheck('Kontakt bereit');
+  }
+
+  startCardSync() {
+    const c = this.cust();
+    if (this.isSynced(c)) { this.openEdit(); return; }
+    const answers = Object.assign({ adresse: this.state.pick[c.id] || 0 }, c.id === 'laura' ? { mobile: 'm1' } : {});
+    this.clearTimers();
+    this.setState({ cardPhase: 'analyze', checkStep: 0, answers, custom: {}, customOpen: {}, warn: false });
+    [1, 2, 3].forEach((k) => this.later(() => this.setState({ checkStep: k }), 400 * k));
+    this.later(() => this.setState({ cardPhase: 'result' }), 400 * 3 + 350);
+  }
+
+  acceptCard() {
+    const c = this.cust();
+    this.toFinal({ adresse: 0 });
+  }
+
+  // inline steps: address first, then every open decision
+  steps(c) {
+    if (!c) return [];
+    return [{ type: 'addr', label: c.accountsList && c.addresses.length > 1 ? 'Welcher Kontakt gilt?' : '' }];
+  }
+
+  stepOk(st) {
+    const s = this.state;
+    if (st && st.type === 'addr') { const c = this.cust(); return !c || this.selIdx(c) >= 0; }
+    if (!st || st.type === 'input') return true;
+    if (st.type === 'pills') return !!s.answers[st.key];
+    if (s.customOpen[st.key]) return !!(s.custom[st.key] || '').trim();
+    return true;
+  }
+
+  stepNext() {
+    const c = this.cust();
+    const st = this.steps(c);
+    if (!this.stepOk(st[this.state.step])) return;
+    if (this.state.step < st.length - 1) { this.setState({ step: this.state.step + 1, warn: false }); return; }
+    this.toFinal({ adresse: Math.max(0, this.selIdx(c)) });
+  }
+
+  openSync() {
+    const c = this.cust();
+    const prev = this.state.chosen[c.id] || {};
+    const answers = Object.assign({ adresse: this.state.pick[c.id] || 0, mobile: 'm1' }, prev);
+    if (c.id === 'marco' && !prev.mobile) delete answers.mobile;
+    if (this.isSynced(c)) { this.openEdit(); return; }
+    this.clearTimers();
+    this.setState({ modal: 'sync', phase: 'analyze', checkStep: 0, answers, custom: {}, customOpen: {} });
+    [1, 2, 3].forEach((k) => this.later(() => this.setState({ checkStep: k }), 450 * k));
+    this.later(() => this.setState({ phase: 'proposal' }), 450 * 3 + 500);
+  }
+
+  proposalRows(c) {
+    const s = this.state;
+    const nm = c.name.split(' ');
+    const from = (codes, date) => 'Vorschlag · aus ' + codes.map((k) => this.shopName(k)).join(', ') + (date ? ', Stand ' + date : '');
+    const rows = [{ label: 'Vorname', value: nm[0] }, { label: 'Name', value: nm.slice(1).join(' ') }, { label: 'Email', value: c.email }];
+    c.info.forEach((r) => rows.push({ label: r[0], value: r[1] }));
+    c.issues.forEach((i) => {
+      if (i.type === 'rows') { const o = i.options.find((x) => x.id === s.answers[i.key]) || i.options[0]; rows.push({ label: i.label, value: o.main, hint: from(o.shops, o.date) }); }
+      if (i.type === 'pills') rows.push({ label: i.label, value: s.answers[i.key] || 'Fehlt in allen Shops', missing: !s.answers[i.key] });
+      if (i.type === 'input') rows.push({ label: i.label, value: (s.custom[i.key] || '').trim() || '—', hint: 'Fehlt, optional' });
+    });
+    const a = c.addresses[s.answers.adresse || 0];
+    const multi = c.addresses.length > 1;
+    rows.push({ label: 'Strasse', value: a.street, hint: multi ? from(a.shops, a.date) : '' });
+    rows.push({ label: 'PLZ / Ort', value: a.place });
+    const order = ['Anrede', 'Vorname', 'Name', 'Firma', 'Email', 'Mobile', 'Strasse', 'PLZ / Ort'];
+    rows.sort((x, y) => order.indexOf(x.label) - order.indexOf(y.label));
+    return rows.map((r) => ({ label: r.label, value: r.value, fg: r.missing ? '#a84a0c' : '#191919', hint: r.hint || '', hasHint: !!r.hint }));
+  }
+
+  setAnswer(key, val) {
+    this.setState({ answers: Object.assign({}, this.state.answers, { [key]: val }), customOpen: Object.assign({}, this.state.customOpen, { [key]: false }) });
+  }
+
+  canSave(c) {
+    const s = this.state;
+    return c.issues.every((i) => {
+      if (i.type === 'pills') return !!s.answers[i.key];
+      if (s.customOpen[i.key]) return !!(s.custom[i.key] || '').trim();
+      return true;
+    });
+  }
+
+  saveSync() {
+    const s = this.state;
+    const c = this.cust();
+    this.setState({ modal: null, warn: false });
+    this.toFinal({ adresse: s.answers.adresse || 0 });
+  }
+
+  toFinal(res) { this.clearTimers(); this.setState({ pending: res, cardPhase: 'final', warn: false }); }
+
+  finalize(all) {
+    const s = this.state;
+    const c = this.cust();
+    const res = s.pending;
+    const upd = {};
+    if (res) {
+      const g = c.addresses[res.adresse || 0];
+      if (all && g && g.rec) {
+        const r = { anrede: g.rec.anrede, firma: g.rec.firma, email: g.rec.email, mobile: g.rec.mobile, street: g.rec.street, place: g.rec.place };
+        upd.recOv = Object.assign({}, s.recOv, { [c.id]: { B33: r, MMR: r, V3: r } });
+        upd.synced = Object.assign({}, s.synced, { [c.id]: true });
+      }
+      upd.chosen = Object.assign({}, s.chosen, { [c.id]: res });
+      upd.pick = Object.assign({}, s.pick, { [c.id]: all ? 0 : (res.adresse || 0) });
+    }
+    upd.pending = null;
+    this.setState(upd);
+    this.runCheck('Kontakt bereit');
+  }
+
+  saveAccount() {
+    const s = this.state;
+    if (!s.acctPick) return;
+    this.setState({ acct: Object.assign({}, s.acct, { [s.acctFor]: s.acctPick }), modal: null });
+    this.selectCustomer(s.acctFor);
+  }
+
+  saveNew() {
+    const f = this.state.nf;
+    if (!f.first.trim() || !f.last.trim() || !f.email.trim()) { this.setState({ formError: true }); return; }
+    this.setState({ created: Object.assign({}, f), custId: 'new', query: (f.first + ' ' + f.last).trim(), modal: null });
+    this.later(() => this.runCheck('Kontakt bereit'), 0);
+  }
+
+  onOrder() {
+    const c = this.cust();
+    if (!c) { this.setState({ custHint: true }); return; }
+    if (!this.state.confirmed[c.id]) this.setState({ warn: true });
+  }
+
+  viewRows(c) {
+    const ch = this.state.chosen[c.id] || {};
+    const nm = c.name.split(' ');
+    const rows = [['Vorname', nm[0]], ['Name', nm.slice(1).join(' ')], ['Email', c.email]].concat(c.info);
+    c.issues.forEach((i) => {
+      if (i.type === 'address') return;
+      if (i.type === 'pills') rows.push([i.label, ch[i.key] || '—']);
+      else if (i.type === 'input') rows.push([i.label, ch[i.key + 'Text'] || '—']);
+      else if (ch[i.key] === 'custom') rows.push([i.label, ch[i.key + 'Text']]);
+      else { const o = i.options.find((x) => x.id === ch[i.key]); rows.push([i.label, o ? o.main : '—']); }
+    });
+    const a = this.addrGroups(c)[0];
+    rows.push(['Strasse', a.street]);
+    rows.push(['PLZ / Ort', a.place]);
+    const order = ['Anrede', 'Vorname', 'Name', 'Firma', 'Email', 'Mobile', 'Strasse', 'PLZ / Ort'];
+    rows.sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0]));
+    return rows.map((r) => ({ label: r[0], value: r[1] }));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const c = this.cust();
+    const synced = this.isSynced(c);
+
+    const q = s.query.trim().toLowerCase();
+    const suggestions = this.matches(q).map((x) => ({
+      name: x.name,
+      guide: 'sg-' + x.id,
+      email: x.accountsList ? x.accountsList.length + ' verschiedene Emails' : x.email,
+      multi: !!x.accountsList,
+      subFg: x.accountsList ? '#cf8a5c' : '#a6a6a6',
+      pick: () => this.pickCustomer(x.id)
+    }));
+
+    let addrRows = [];
+    if (c) {
+      const groups = this.addrGroups(c);
+      const sel = this.selIdx(c);
+      const choice = groups.length > 1;
+      const LBL = { mobile: 'Mobile', firma: 'Firma', anrede: 'Anrede', email: 'Email' };
+      const vary = groups.length > 1 ? Object.keys(LBL).filter((k) => { const vals = groups.map((g) => (g.rec ? g.rec[k] : '')).filter((x) => x); return new Set(vals).size > 1; }) : [];
+      const diffOf = (g) => (g.rec ? vary.filter((k) => g.rec[k]).map((k) => LBL[k] + ' ' + g.rec[k]) : []);
+      addrRows = groups.map((g, i) => ({
+        street: g.street, place: g.place, hasPlace: !!g.place, extra: diffOf(g).join(' · '), hasExtra: diffOf(g).length > 0,
+        missing: g.rec && !g.rec.anrede ? 'Anrede fehlt' : '', hasMissing: !!(g.rec && !g.rec.anrede),
+        shopNames: g.shops.map((k) => this.shopName(k)).join(', '),
+        tags: g.shops.map((k) => ({ code: k, bg: { B33: '#5baedd', MMR: '#f2acd2', V3: '#edba55' }[k] })),
+        editable: true, edit: () => this.openEdit(g.shops, g), guide: 'row-' + i, penGuide: 'pen-' + g.shops[0],
+        choice, single: !choice, cursor: choice ? 'pointer' : 'default',
+        selected: i === sel,
+        divider: i < groups.length - 1 ? '0.85px solid #e3e3e3' : '0',
+        pick: () => this.setState({ pick: Object.assign({}, this.state.pick, { [c.id]: i }) })
+      }));
+    }
+    const confirmed = !!(c && s.confirmed[c.id]);
+    const singleShop = !!c && !c.accountsList && c.id !== 'new' && (() => { const h = {}; c.addresses.forEach((a) => a.shops.forEach((k) => { h[k] = true; })); return Object.keys(h).length === 1; })();
+    const stepList = this.steps(c);
+    const stepIdx = Math.min(s.step, Math.max(stepList.length - 1, 0));
+    const cur = stepList[stepIdx];
+    const TAGC = { B33: '#5baedd', MMR: '#f2acd2', V3: '#edba55' };
+    if (cur && cur.type === 'acct') {
+      addrRows = c.accountsList.map((a, i) => ({
+        street: a.email, place: '', hasPlace: false, editable: false, shopNames: this.shopName(a.code),
+        tags: [{ code: a.code, bg: TAGC[a.code] }], choice: true, single: false, cursor: 'pointer',
+        selected: s.acct[c.id] === a.id, guide: 'acct-' + a.code, penGuide: '', divider: i < c.accountsList.length - 1 ? '0.85px solid #e3e3e3' : '0',
+        pick: () => this.setState({ acct: Object.assign({}, this.state.acct, { [c.id]: a.id }) })
+      }));
+    } else if (cur && cur.type === 'rows') {
+      const cOpen = !!s.customOpen[cur.key];
+      const choose = (id) => this.setState({ answers: Object.assign({}, this.state.answers, { [cur.key]: id }), customOpen: Object.assign({}, this.state.customOpen, { [cur.key]: false }) });
+      addrRows = cur.options.map((o, i) => ({
+        street: o.main, place: '', hasPlace: false, editable: false, shopNames: o.shops.map((k) => this.shopName(k)).join(', '),
+        tags: o.shops.map((k) => ({ code: k, bg: TAGC[k] })), choice: true, single: false, cursor: 'pointer',
+        selected: !cOpen && s.answers[cur.key] === o.id, divider: '0.85px solid #e3e3e3', guide: 'row-' + i, penGuide: '', pick: () => choose(o.id)
+      }));
+      if (cur.custom) addrRows.push({ guide: 'row-custom', penGuide: '', street: 'Andere Nummer', place: '', hasPlace: false, editable: false, shopNames: '', tags: [], choice: true, single: false, cursor: 'pointer', selected: cOpen, divider: '0', pick: () => this.setState({ customOpen: Object.assign({}, this.state.customOpen, { [cur.key]: true }) }) });
+    } else if (cur && cur.type !== 'addr') addrRows = [];
+    let chosenAddr = '';
+    if (c) { const g = this.addrGroups(c); const a = g[Math.max(0, this.selIdx(c))]; chosenAddr = a.street + (a.place ? ', ' + a.place : ''); }
+
+    // modal content
+    const sh = (codes, date) => codes.map((k) => this.shopName(k)).join(', ') + (date ? ' · ' + date : '');
+    let blocks = [];
+    if (s.modal === 'sync' && c) {
+      const ans = s.answers.adresse || 0;
+      blocks = [{
+        label: 'Welcher Kontakt soll in allen Shops gelten?',
+        rows: c.addresses.map((g, k) => ({
+          guide: 'opt-rec-' + k, main: g.street + ', ' + g.place,
+          sub: [g.shops.map((x) => this.shopName(x)).join(', ') + (g.date ? ' · ' + g.date : ''), g.rec && g.rec.mobile ? 'Mobile ' + g.rec.mobile : '', c.accountsList && g.rec ? g.rec.email : ''].filter((x) => x).join(' · '),
+          selected: ans === k, pick: () => this.setState({ answers: Object.assign({}, this.state.answers, { adresse: k }) })
+        })),
+        hasRows: true, pills: [], hasPills: false, hasInput: false, customOpen: false, customValue: '', onCustom: () => {}
+      }];
+    }
+    if (false) {
+      blocks = c.issues.map((i) => {
+        const ans = s.answers[i.key];
+        const cOpen = !!s.customOpen[i.key];
+        let rows = [];
+        if (i.type === 'address') rows = c.addresses.map((a, k) => ({ guide: 'opt-adresse-' + k, main: a.street + ', ' + a.place, sub: sh(a.shops, a.date), selected: ans === k, pick: () => this.setAnswer(i.key, k) }));
+        if (i.type === 'rows') rows = i.options.map((o, oi) => ({ guide: 'opt-' + i.key + '-' + oi, main: o.main, sub: sh(o.shops, o.date), selected: !cOpen && ans === o.id, pick: () => this.setAnswer(i.key, o.id) }));
+        if (i.custom) rows.push({ guide: 'opt-' + i.key + '-custom', main: 'Andere Nummer', sub: '', selected: cOpen, pick: () => this.setState({ customOpen: Object.assign({}, this.state.customOpen, { [i.key]: true }) }) });
+        const pills = i.type === 'pills' ? i.options.map((o) => ({ label: o, selected: ans === o, bg: ans === o ? '#191919' : '#ffffff', fg: ans === o ? '#ffffff' : '#191919', pick: () => this.setAnswer(i.key, o) })) : [];
+        return {
+          label: i.label, rows, hasRows: rows.length > 0, pills, hasPills: pills.length > 0, hasInput: i.type === 'input',
+          customOpen: cOpen, customValue: s.custom[i.key] || '',
+          onCustom: (e) => this.setState({ custom: Object.assign({}, this.state.custom, { [i.key]: e.target.value }) })
+        };
+      });
+    }
+
+    const acctX = s.acctFor ? this.customers()[s.acctFor] : null;
+    const accts = acctX ? acctX.accountsList.map((a) => ({
+      email: a.email, sub: this.shopName(a.code), selected: s.acctPick === a.id,
+      pick: () => this.setState({ acctPick: a.id })
+    })) : [];
+
+    const fk = s.modal === 'edit' ? 'ef' : 'nf';
+    const nf = s[fk];
+    const fld = (key, label, col, type, req) => {
+      const bad = req && s.formError && !String(nf[key] || '').trim();
+      return { guide: 'ff-' + key, label: label, value: nf[key], col, type, border: bad ? '#e5332a' : '#191919', set: (e) => this.setState({ [fk]: Object.assign({}, this.state[fk], { [key]: e.target.value }), formError: false }) };
+    };
+    const formFields = [
+      fld('first', 'Vorname *', 'span 1', 'text', true), fld('last', 'Name *', 'span 1', 'text', true),
+      fld('firma', 'Firma', 'span 2', 'text', false),
+      fld('email', 'Email *', 'span 1', 'email', true), fld('mobile', 'Mobile', 'span 1', 'tel', false),
+      fld('street', 'Strasse', 'span 2', 'text', false),
+      fld('zip', 'PLZ', 'span 1', 'text', false), fld('city', 'Ort', 'span 1', 'text', false)
+    ];
+    const anredePills = ['Frau', 'Herr', 'Andere'].map((a) => {
+      const on = nf.anrede === a;
+      return { guide: 'ap-' + a, label: a, pressed: on, bg: on ? '#191919' : '#ffffff', fg: on ? '#ffffff' : '#191919', pick: () => this.setState({ [fk]: Object.assign({}, this.state[fk], { anrede: a }) }) };
+    });
+
+    const canSave = true;
+    const scopeCodes = ['B33', 'MMR', 'V3'].filter((k) => s.scope[k]);
+    const scopeLabel = scopeCodes.length === 3 ? 'In allen 3 Shops speichern' : (scopeCodes.length === 0 ? 'Shop wählen' : (scopeCodes.length === 1 ? 'Nur in ' : 'In ') + scopeCodes.map((k) => this.shopName(k)).join(' und ') + ' speichern');
+    const scopeTags = ['B33', 'MMR', 'V3'].map((k) => {
+      const on = !!s.scope[k];
+      return { guide: 'scope-' + k, code: k, name: this.shopName(k), on, bg: on ? { B33: '#5baedd', MMR: '#f2acd2', V3: '#edba55' }[k] : '#ffffff', border: on ? 'transparent' : '#c4c4c4', boxBg: on ? '#191919' : '#ffffff', fg: on ? '#191919' : '#a6a6a6', toggle: () => this.setState({ scope: Object.assign({}, this.state.scope, { [k]: !this.state.scope[k] }) }) };
+    });
+    let propSub = '';
+    let propMissing = false;
+    let shopChecks = [];
+    if (c && (s.modal === 'sync' || s.cardPhase !== 'select')) {
+      const has = {};
+      c.addresses.forEach((a) => a.shops.forEach((k) => { has[k] = true; }));
+      shopChecks = ['B33', 'MMR', 'V3'].map((k, i) => ({
+        code: k, name: this.shopName(k), bg: { B33: '#5baedd', MMR: '#f2acd2', V3: '#edba55' }[k],
+        pending: s.checkStep <= i, done: s.checkStep > i, text: has[k] ? 'Kontakt gefunden' : 'Kein Kontakt, wird angelegt'
+      }));
+      propMissing = c.issues.some((i) => i.type === 'pills' && !s.answers[i.key]);
+      const diffs = c.issues.filter((i) => i.type === 'rows' || (i.type === 'address' && c.addresses.length > 1)).length;
+      const missingShops = ['B33', 'MMR', 'V3'].filter((k) => !has[k]).map((k) => this.shopName(k));
+      propSub = (propMissing ? 'Eine Pflichtangabe fehlt in allen Shops. Bitte ergänzen.' : (diffs ? diffs + ' Angaben waren unterschiedlich. Vorgeschlagen ist jeweils der neuste Stand.' : 'Alle Angaben sind vollständig.'))
+        + (missingShops.length ? ' In ' + missingShops.join(' und ') + ' wird der Kontakt neu angelegt.' : '');
+    }
+    const DLG = {
+      sync: { title: 'Für alle 3 Shops abgleichen', sub: '', primary: 'Speichern', secondary: 'Zurück', hasSecondary: true, on: () => this.saveSync(), sec: () => this.setState({ modal: null }), ok: canSave },
+      analyze: { title: 'Kontakt wird geprüft …', sub: 'Abgleich über Bogen33, Memorie.ch und Viadukt*3', primary: '', secondary: '', hasSecondary: false, footer: false, on: () => {}, ok: true },
+      proposal: { title: 'Vorschlag', sub: propSub, primary: propMissing ? 'Ergänzen' : 'Übernehmen', secondary: 'Anpassen', hasSecondary: !propMissing, on: () => (propMissing ? this.setState({ phase: 'edit' }) : this.saveSync()), sec: () => this.setState({ phase: 'edit' }), ok: true },
+      edit: { title: 'Kontakt bearbeiten', sub: s.editRow ? 'Kontakt in ' + scopeCodes.map((k) => this.shopName(k)).join(' und ') : '', primary: scopeLabel, secondary: 'Abbrechen', hasSecondary: true, on: () => this.saveEdit(), ok: scopeCodes.length > 0 },
+      view: { title: 'Kontakt', sub: 'In allen 3 Shops gleich gespeichert.', primary: 'Schliessen', secondary: '', hasSecondary: false, on: () => this.setState({ modal: null }), ok: true },
+      accounts: { title: 'Mehrere Kontakte gefunden', sub: (acctX ? acctX.name : '') + ' hat pro Shop eine andere Email. Welcher Kontakt gilt für diesen Auftrag?', primary: 'Kontakt übernehmen', secondary: 'Abbrechen', hasSecondary: true, on: () => this.saveAccount(), ok: !!s.acctPick },
+      new: { title: 'Kontakt erfassen', sub: 'Wird in allen 3 Shops angelegt.', primary: 'Speichern', secondary: 'Abbrechen', hasSecondary: true, on: () => this.saveNew(), ok: true }
+    };
+    const d = (s.modal === 'sync' ? DLG[s.phase === 'edit' ? 'sync' : s.phase] : DLG[s.modal]) || DLG.view;
+    const dlg = { primaryFlex: s.modal === 'edit' ? '2' : '1', title: d.title, sub: d.sub, hasSub: !!d.sub, primary: d.primary, secondary: d.secondary, hasSecondary: d.hasSecondary, hasFooter: d.footer !== false, onPrimary: d.on, onSecondary: d.sec || (() => this.setState({ modal: null })), disabled: !d.ok, primaryBg: d.ok ? '#191919' : '#bdbdbd' };
+
+    return {
+      g: this.guideVals(),
+      hasCust: !!c,
+      noCust: !c,
+      custBorder: s.custHint && !c ? '#ff781d' : '#191919',
+      custHint: s.custHint && !c,
+      query: s.query,
+      onQuery: (e) => this.setState({ query: e.target.value, focus: true }),
+      onFocus: () => this.setState({ focus: true }),
+      onBlur: () => this.later(() => this.setState({ focus: false }), 180),
+      onKeyDown: (e) => { if (e.key === 'Enter') this.onSearch(); if (e.key === 'Escape') this.setState({ focus: false }); },
+      onSearch: () => this.onSearch(),
+      showSuggest: !c && s.focus && !s.modal,
+      suggestions,
+      noMatches: suggestions.length === 0,
+      startNew: () => this.startNew(),
+      clearCustomer: () => this.clearCustomer(),
+      cust: c ? { emailFg: this.selIdx(c) < 0 ? '#cf8a5c' : '#757575', name: c.name, email: this.selIdx(c) < 0 ? c.addresses.length + ' verschiedene Emails' : ((c.addresses[this.selIdx(c)] || {}).rec || {}).email || c.email, initials: c.name.split(' ').filter((w) => w).map((w) => w.charAt(0)).slice(0, 2).join('').toUpperCase() } : { name: '', email: '', initials: '', emailFg: '#757575' },
+      addrRows,
+      hasStepLabel: !!(cur && cur.label),
+      stepLabel: cur ? cur.label : '',
+      stepCustom: !!(cur && cur.type === 'rows' && s.customOpen[cur.key]),
+      stepHasInput: !!(cur && cur.type === 'input'),
+      stepCustomValue: cur && cur.key ? (s.custom[cur.key] || '') : '',
+      onStepCustom: (e) => this.setState({ custom: Object.assign({}, this.state.custom, { [cur.key]: e.target.value }) }),
+      stepHasPills: !!(cur && cur.type === 'pills'),
+      stepPills: cur && cur.type === 'pills' ? cur.options.map((o) => ({ guide: 'pill-' + o, label: o, selected: s.answers[cur.key] === o, bg: s.answers[cur.key] === o ? '#191919' : '#ffffff', fg: s.answers[cur.key] === o ? '#ffffff' : '#191919', pick: () => this.setState({ answers: Object.assign({}, this.state.answers, { [cur.key]: o }) }) })) : [],
+      canBack: stepIdx > 0,
+      stepBack: () => this.setState({ step: Math.max(0, stepIdx - 1) }),
+      stepCount: stepList.length > 1 ? (stepIdx + 1) + ' / ' + stepList.length : '',
+      isFirstStep: !!cur && cur.type === 'addr' && !synced && !singleShop,
+      nextDisabled: !this.stepOk(cur),
+      nextBg: this.stepOk(cur) ? '#191919' : '#bdbdbd',
+      hasNote: !!(s.warn && c && !confirmed && !s.checking),
+      noteText: 'Zuerst Kontakt mit «Weiter» bestätigen.',
+      isOpen: !!c && !confirmed && !s.checking,
+      isChecking: !!c && !!s.checking,
+      isCollapsed: !!c && confirmed && !s.checking,
+      checkText: s.checking,
+      chosenAddr,
+      editCustomer: () => this.editCustomer(),
+      confirmCustomer: () => this.stepNext(),
+      orderRef: (el) => { this.orderEl = el; },
+      orderH: confirmed ? '48px' : '40px',
+      syncLabel: synced || singleShop ? 'Bearbeiten' : 'Abgleichen',
+      syncAction: () => (singleShop ? this.openEdit() : this.startCardSync()),
+      cardSelect: s.cardPhase === 'select',
+      cardAnalyze: s.cardPhase === 'analyze',
+      cardResult: s.cardPhase === 'result',
+      cardFinal: s.cardPhase === 'final',
+      finalAddr: (() => { if (!c) return { street: '', place: '' }; const g = c.addresses; const i = s.pending && s.pending.adresse !== undefined ? s.pending.adresse : (s.pick[c.id] || 0); const a = g[Math.min(i, g.length - 1)]; return { street: a.street, place: a.place }; })(),
+      saveAllLabel: c && ['B33', 'MMR', 'V3'].every((k) => c.addresses.some((a) => a.shops.indexOf(k) >= 0)) ? 'In allen Shops aktualisieren' : 'In allen Shops speichern',
+      saveAll: () => this.finalize(true),
+      finishOnly: () => this.finalize(false),
+      flags: (() => {
+        if (!c) return [];
+        const pl = (k, a, b) => k + ' ' + (k === 1 ? a : b);
+        const n = c.issues.length;
+        const out = [{ text: pl(c.same || 0, 'Feld einheitlich', 'Felder einheitlich'), ok: true, auto: false, warn: false, bg: '#e3efe3', fg: '#2f7a33' }];
+        if (c.auto) out.push({ text: pl(c.auto, 'Feld automatisch ergänzt', 'Felder automatisch ergänzt'), ok: false, auto: true, warn: false, bg: '#f1f1f1', fg: '#191919' });
+        if (n) out.push({ text: pl(n, 'Punkt zu klären', 'Punkte zu klären'), ok: false, auto: false, warn: true, bg: '#ffebdd', fg: '#a84a0c' });
+        return out;
+      })(),
+      popupFlags: c ? c.issues.length ? [{ text: c.issues.length + (c.issues.length === 1 ? ' Punkt zu klären' : ' Punkte zu klären'), ok: false, auto: false, warn: true, bg: '#ffebdd', fg: '#a84a0c' }] : [] : [],
+      openAdjust: () => this.setState({ modal: 'sync', phase: 'edit' }),
+      acceptCard: () => this.acceptCard(),
+      acceptLabel: 'Übernehmen',
+      onOrder: () => this.onOrder(),
+      reset: () => { this.clearTimers(); this.setState(this.initial()); },
+
+      modalOpen: !!s.modal,
+      closeModal: () => { this.clearTimers(); this.setState({ modal: null }); },
+      dlg,
+      isSync: s.modal === 'sync' && s.phase === 'edit' && !!c,
+      isAnalyze: s.modal === 'sync' && s.phase === 'analyze' && !!c,
+      isProposal: s.modal === 'sync' && s.phase === 'proposal' && !!c,
+      shopChecks,
+      propRows: s.modal === 'sync' && s.phase === 'proposal' && c ? this.proposalRows(c) : [],
+      blocks,
+      isView: s.modal === 'view' && !!c,
+      viewRows: s.modal === 'view' && c ? this.viewRows(c) : [],
+      isAccounts: s.modal === 'accounts',
+      accts,
+      isNew: s.modal === 'new',
+      isForm: s.modal === 'new' || s.modal === 'edit',
+      isEdit: s.modal === 'edit',
+      scopeTags,
+      anredePills,
+      formFields,
+      formError: s.formError
+    };
+  }
+}
+</script>
+</body>
+</html>
