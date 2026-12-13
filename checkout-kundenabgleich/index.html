@@ -21,7 +21,8 @@ input::placeholder{color:#8f8f8f}
 @keyframes h100float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .tour-launch:hover,.tour-next:hover{background:#4aa3d6 !important}
 .tour-row:hover{background:#f7f7f7 !important}
-@media (max-width: 1279px){.tour-launch,.tour-pick{top:calc(100% + 20px) !important;right:0 !important}}
+.tour-coach.on-modal{right:0 !important}
+@media (max-width: 1279px){.tour-launch,.tour-pick,.tour-coach{top:calc(100% + 20px) !important;right:0 !important}.tour-coach.on-modal{position:fixed !important;top:auto !important;bottom:24px !important;left:24px !important;right:auto !important}}
 @media (max-width: 1023px){.co-aside{max-width:none !important;margin-left:0 !important;margin-top:0 !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important}}
 </style>
@@ -208,6 +209,47 @@ Möbelhaus</span>
             </div>
           </div>
         </sc-if>
+        <sc-if value="{{g.showCoach}}" hint-placeholder-val="{{false}}">
+          <div role="status" aria-live="polite" class="tour-coach {{g.coachMod}}" style="position: absolute; top: 0; right: calc(100% + 24px); z-index: 40; width: 340px; max-width: calc(100vw - 48px); box-sizing: border-box; background: #ffffff; border: 0.85px solid #191919; border-radius: 23px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+              <span style="font-size: 12px; letter-spacing: 0.4px; color: #757575">{{g.head}}</span>
+              <button type="button" aria-label="Tour beenden" onClick="{{g.close}}" style="width: 30px; height: 30px; margin: -6px -8px -6px 0; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </div>
+            <div style="display: flex; gap: 4px">
+              <sc-for list="{{g.dots}}" as="d" hint-placeholder-count="6">
+                <span style="flex: 1; height: 3px; border-radius: 2px; background: {{d.bg}}"></span>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; animation: h100fade 0.2s ease-out">
+              <span style="font-size: 18px; line-height: 24px; color: {{g.doFg}}">{{g.doText}}</span>
+              <span style="font-size: 13px; line-height: 18px; color: #757575">{{g.why}}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <sc-if value="{{g.canBack}}" hint-placeholder-val="{{false}}">
+                <button type="button" onClick="{{g.back}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Zurück</button>
+              </sc-if>
+              <span style="flex: 1"></span>
+              <sc-if value="{{g.isLast}}" hint-placeholder-val="{{false}}">
+                <button type="button" onClick="{{g.openPicker}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Andere Tour</button>
+                <button type="button" onClick="{{g.close}}" style="height: 34px; padding: 0 16px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 12px">Fertig</button>
+              </sc-if>
+              <sc-if value="{{g.canSkip}}" hint-placeholder-val="{{true}}">
+                <button type="button" onClick="{{g.skip}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Überspringen</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{g.isLast}}" hint-placeholder-val="{{false}}">
+              <button type="button" class="tour-next" onClick="{{g.nextTour}}" style="height: 64px; width: 100%; padding: 0 20px 0 24px; border-radius: 999px; border: 0; background: #5baedd; color: #191919; box-shadow: 0 8px 28px rgba(91,174,221,0.45); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; animation: h100fade 0.25s ease-out">
+                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <span style="font-size: 12px; letter-spacing: 0.4px; opacity: 0.75">{{g.nextSub}}</span>
+                  <span style="font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{g.nextTitle}}</span>
+                </span>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+        </sc-if>
         <div style="position: relative; border: 0.85px solid {{custBorder}}; border-radius: 16px; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px">
             <sc-if value="{{noCust}}" hint-placeholder-val="{{true}}">
@@ -390,9 +432,15 @@ Möbelhaus</span>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 12px">
-          <button type="button" data-guide="order" ref="{{orderRef}}" onClick="{{onOrder}}" style="height: {{orderH}}; border-radius: 999px; border: 0.85px solid #191919; background: #191919; color: #ffffff; font-size: 16px; transition: height 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 10px">
-            Auftrag abschliessen
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-6.5 18-4.5-7-7-4.5L21 3z"></path></svg>
+          <button type="button" data-guide="order" ref="{{orderRef}}" onClick="{{onOrderMain}}" style="height: {{orderH}}; border-radius: 999px; border: 0.85px solid {{orderBg}}; background: {{orderBg}}; color: #ffffff; transition: height 0.2s ease, background 0.2s ease; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px">
+            <sc-if value="{{notOrdered}}" hint-placeholder-val="{{true}}">
+              Auftrag abschliessen
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-6.5 18-4.5-7-7-4.5L21 3z"></path></svg>
+            </sc-if>
+            <sc-if value="{{isOrdered}}" hint-placeholder-val="{{false}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+              Auftrag abgeschlossen
+            </sc-if>
           </button>
           <button type="button" onClick="{{onOrder}}" style="height: 40px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 16px">PDF Offerte schicken</button>
         </div>
@@ -556,54 +604,13 @@ Möbelhaus</span>
     </div>
   </sc-if>
   <sc-if value="{{g.spotOn}}" hint-placeholder-val="{{false}}">
-    <div aria-hidden="true" style="position: absolute; left: {{g.sx}}px; top: {{g.sy}}px; width: {{g.sw}}px; height: {{g.sh}}px; z-index: 45; pointer-events: none; border-radius: {{g.spotRadius}}; border: 2px solid #5baedd; box-shadow: 0 0 0 5px rgba(91,174,221,0.22); animation: h100pulse 1.4s ease-in-out infinite; transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease"></div>
+    <div aria-hidden="true" style="position: absolute; left: {{g.sx}}px; top: {{g.sy}}px; width: {{g.sw}}px; height: {{g.sh}}px; z-index: 60; pointer-events: none; border-radius: {{g.spotRadius}}; border: 2px solid #5baedd; box-shadow: 0 0 0 5px rgba(91,174,221,0.22); animation: h100pulse 1.4s ease-in-out infinite; transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease"></div>
     <sc-if value="{{g.showTag}}" hint-placeholder-val="{{false}}">
-      <div aria-hidden="true" style="position: absolute; left: {{g.lx}}px; top: {{g.ly}}px; transform: {{g.lt}}; z-index: 46; pointer-events: none; height: 26px; padding: 0 10px 0 12px; border-radius: 999px; background: #5baedd; color: #191919; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: left 0.25s ease, top 0.25s ease">{{g.tag}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{g.arrowRot}}"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+      <div aria-hidden="true" style="position: absolute; left: {{g.lx}}px; top: {{g.ly}}px; transform: {{g.lt}}; z-index: 61; pointer-events: none; height: 26px; padding: 0 10px 0 12px; border-radius: 999px; background: #5baedd; color: #191919; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: left 0.25s ease, top 0.25s ease">{{g.tag}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{g.arrowRot}}"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
     </sc-if>
   </sc-if>
 
 
-  <sc-if value="{{g.showCoach}}" hint-placeholder-val="{{false}}">
-    <div role="status" aria-live="polite" style="position: fixed; left: 24px; top: {{g.cTop}}; bottom: {{g.cBottom}}; z-index: 50; width: 360px; max-width: calc(100vw - 48px); box-sizing: border-box; background: #ffffff; border: 0.85px solid #191919; border-radius: 23px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
-        <span style="font-size: 12px; letter-spacing: 0.4px; color: #757575">{{g.head}}</span>
-        <button type="button" aria-label="Tour beenden" onClick="{{g.close}}" style="width: 30px; height: 30px; margin: -6px -8px -6px 0; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-        </button>
-      </div>
-      <div style="display: flex; gap: 4px">
-        <sc-for list="{{g.dots}}" as="d" hint-placeholder-count="6">
-          <span style="flex: 1; height: 3px; border-radius: 2px; background: {{d.bg}}"></span>
-        </sc-for>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px; animation: h100fade 0.2s ease-out">
-        <span style="font-size: 18px; line-height: 24px; color: {{g.doFg}}">{{g.doText}}</span>
-        <span style="font-size: 13px; line-height: 18px; color: #757575">{{g.why}}</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 8px">
-        <sc-if value="{{g.canBack}}" hint-placeholder-val="{{false}}">
-          <button type="button" onClick="{{g.back}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Zurück</button>
-        </sc-if>
-        <span style="flex: 1"></span>
-        <sc-if value="{{g.isLast}}" hint-placeholder-val="{{false}}">
-          <button type="button" onClick="{{g.openPicker}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Andere Tour</button>
-          <button type="button" onClick="{{g.close}}" style="height: 34px; padding: 0 16px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 12px">Fertig</button>
-        </sc-if>
-        <sc-if value="{{g.canSkip}}" hint-placeholder-val="{{true}}">
-          <button type="button" onClick="{{g.skip}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 0.85px solid #c4c4c4; background: #ffffff; font-size: 12px; color: #5c5c5c">Überspringen</button>
-        </sc-if>
-      </div>
-      <sc-if value="{{g.isLast}}" hint-placeholder-val="{{false}}">
-        <button type="button" class="tour-next" onClick="{{g.nextTour}}" style="height: 64px; width: 100%; padding: 0 20px 0 24px; border-radius: 999px; border: 0; background: #5baedd; color: #191919; box-shadow: 0 8px 28px rgba(91,174,221,0.45); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; animation: h100fade 0.25s ease-out">
-          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-            <span style="font-size: 12px; letter-spacing: 0.4px; opacity: 0.75">{{g.nextSub}}</span>
-            <span style="font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{g.nextTitle}}</span>
-          </span>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-        </button>
-      </sc-if>
-    </div>
-  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1290}}'>
@@ -617,7 +624,7 @@ class Component extends DCLogic {
   initial() {
     return {
       query: '', focus: false, custId: null, custHint: false, warn: false,
-      guide: { mode: null }, spot: null, pick: {}, synced: {}, chosen: {}, acct: {}, edits: {}, recOv: {}, editRow: false, pending: null, ef: {}, scope: { B33: true, MMR: true, V3: true }, confirmed: {}, checking: '', step: 0, phase: 'analyze', checkStep: 0, cardPhase: 'select',
+      guide: { mode: null }, spot: null, ordered: false, pick: {}, synced: {}, chosen: {}, acct: {}, edits: {}, recOv: {}, editRow: false, pending: null, ef: {}, scope: { B33: true, MMR: true, V3: true }, confirmed: {}, checking: '', step: 0, phase: 'analyze', checkStep: 0, cardPhase: 'select',
       modal: null, answers: {}, custom: {}, customOpen: {},
       acctFor: null, acctPick: null,
       nf: this.blankForm(), formError: false, created: null
@@ -630,7 +637,7 @@ class Component extends DCLogic {
   tours() {
     const done = (id) => (s) => !!s.checking || !!s.confirmed[id];
     const search = (txt) => ({ t: 'search', tag: 'Hier tippen', doText: txt || 'Tippe ins Suchfeld.', why: 'Hier findest du Kontakte aus Bogen33, Memorie.ch und Viadukt*3.', done: (s) => s.focus || !!s.custId });
-    const last = { t: 'order', tag: 'Nächster Schritt', doText: 'Kontakt bereit. Weiter geht es mit «Auftrag abschliessen».', why: 'Die Kundenbox ist zugeklappt. Mit dem Stift öffnest du sie jederzeit wieder.', last: true };
+    const last = { t: 'order', tag: 'Abschliessen', doText: 'Kontakt bereit. Tippe auf «Auftrag abschliessen».', why: '', last: true };
     return [
       { title: 'Schnell weiter', sub: 'Laura Brunner · Kontakt wählen', steps: [
         search(),
@@ -684,7 +691,9 @@ class Component extends DCLogic {
         { t: 'pen-V3', tag: 'Stift', doText: 'Tippe auf den Stift in der Viadukt*3-Zeile.', why: 'Der Stift öffnet genau den Kontakt dieses Shops.', done: (s) => s.modal === 'edit' },
         { t: 'ff-mobile', tag: 'Mobile ändern', doText: 'Ändere die Mobile auf +41 78 640 19 77.', why: 'Das ist die Nummer aus den anderen beiden Shops.', done: (s) => (s.ef.mobile || '').replace(/\s/g, '') === '+41786401977' },
         { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe «Nur in Viadukt*3 speichern».', why: 'Unter «Speichern in» wählst du, welche Shops geändert werden.', done: (s) => !s.modal },
-        { t: 'row-0', tag: 'Zusammengeführt', doText: 'Die zwei Zeilen sind jetzt eine.', why: 'Sind die Daten in allen Shops gleich, steht nur noch eine Zeile mit allen 3 Tags.', last: true }
+        { t: 'weiter', tag: 'Weiter', doText: 'Die zwei Zeilen sind jetzt eine. Tippe auf «Weiter».', why: 'Sind die Daten in allen Shops gleich, steht nur noch eine Zeile mit allen 3 Tags.', done: (s) => s.cardPhase === 'final' },
+        { t: 'finishOnly', tag: 'Abschliessen', doText: 'Tippe auf «Abschliessen».', why: 'Alle 3 Shops haben jetzt dieselben Angaben.', done: done('sandra') },
+        last
       ] },
       { title: 'Neuen Kontakt erfassen', sub: 'z. B. Nina Frei', steps: [
         { t: 'search', tag: 'Hier tippen', doText: 'Tippe «Nina Frei» ins Suchfeld.', why: 'Diesen Kontakt gibt es noch in keinem Shop.', done: (s) => s.query.trim().length >= 4 },
@@ -760,16 +769,14 @@ class Component extends DCLogic {
     const sp = s.spot;
     const finalAll = !!(tour && g.all && g.tour === T.length - 1);
     const POS = { weiter: 'below', 'dlg-primary': 'above', uebernehmen: 'below', 'pill-Herr': 'above', 'pen-V3': 'above', 'pen-MMR': 'above', saveAll: 'above' };
-    let pos = st ? (POS[st.t] || 'left') : 'left';
+    let pos = st ? (POS[st.t] || 'above') : 'above';
     if (pos === 'left' && sp && sp.x < 170) pos = 'below';
     const L = !sp ? { x: 0, y: 0, t: 'none', a: 'none' }
       : pos === 'left' ? { x: sp.x - 8, y: sp.y + sp.h / 2, t: 'translate(-100%, -50%)', a: 'none' }
       : pos === 'above' ? { x: sp.x + sp.w, y: sp.y - 6, t: 'translate(-100%, -100%)', a: 'rotate(90deg)' }
       : { x: sp.x + sp.w, y: sp.y + sp.h + 6, t: 'translate(-100%, 0)', a: 'rotate(-90deg)' };
-    const coachTop = !!(sp && sp.vy > (typeof window !== 'undefined' ? window.innerHeight : 900) * 0.55);
     return {
-      cTop: coachTop ? '24px' : 'auto',
-      cBottom: coachTop ? 'auto' : '24px',
+      coachMod: s.modal ? 'on-modal' : '',
       showLauncher: !g.mode,
       showPicker: g.mode === 'picker',
       showCoach: !!tour,
@@ -777,7 +784,7 @@ class Component extends DCLogic {
       close: () => { this.clearTimers(); this.scrolledFor = null; this.setState(Object.assign(this.initial(), { guide: { mode: null }, spot: null })); },
       nextSub: !tour ? '' : finalAll ? 'ALLE ' + T.length + ' TOUREN GESCHAFFT' : g.all ? 'WEITER · TOUR ' + (g.tour + 2) + ' / ' + T.length : 'NÄCHSTE TOUR',
       nextTitle: !tour ? '' : finalAll ? 'Fertig' : T[(g.tour + 1) % T.length].title,
-      nextTour: () => finalAll ? this.setState(Object.assign(this.initial(), { guide: { mode: null }, spot: null })) : this.startTour(((g.tour || 0) + 1) % T.length, g.all),
+      nextTour: () => this.advanceTour(),
       startAll: () => this.startTour(0, true),
       allSub: T.length + ' TOUREN NACHEINANDER',
       tours: T.map((x, i) => ({ num: i + 1, title: x.title, sub: x.sub, numBg: '#f3f3f3', numFg: '#191919', start: () => this.startTour(i) })),
@@ -785,7 +792,7 @@ class Component extends DCLogic {
       dots: tour ? tour.steps.map((_, i) => ({ bg: i <= g.i ? '#191919' : '#e3e3e3' })) : [],
       doText: st ? st.doText : '',
       doFg: st && st.last ? '#2f7a33' : '#191919',
-      why: st ? st.why : '',
+      why: !st ? '' : (st.last && st.t === 'order') ? (finalAll ? 'Damit sind alle Touren geschafft.' : 'Danach startet die nächste Tour: «' + T[(g.tour + 1) % T.length].title + '».') : st.why,
       canBack: !!tour && g.i > 0,
       back: () => this.setState({ guide: Object.assign({}, g, { i: Math.max(0, g.i - 1) }) }),
       isLast: !!(st && st.last),
@@ -1135,6 +1142,36 @@ class Component extends DCLogic {
     this.later(() => this.runCheck('Kontakt bereit'), 0);
   }
 
+  onOrderMain() {
+    const s = this.state;
+    if (s.ordered) return;
+    const g = s.guide || {};
+    const st = g.mode === 'tour' ? this.tours()[g.tour].steps[g.i] : null;
+    const c = this.cust();
+    const ready = !!(c && s.confirmed[c.id]);
+    if ((st && st.last) || (!st && ready)) {
+      this.clearTimers();
+      this.setState({ ordered: true, spot: null });
+      this.later(() => (st ? this.advanceTour() : this.resetIdle()), 1300);
+      return;
+    }
+    this.onOrder();
+  }
+
+  advanceTour() {
+    const g = this.state.guide || {};
+    const T = this.tours();
+    if (g.all && g.tour === T.length - 1) { this.resetIdle(); return; }
+    this.startTour(((g.tour || 0) + 1) % T.length, g.all);
+  }
+
+  resetIdle() {
+    this.clearTimers();
+    this.scrolledFor = null;
+    this.setState(Object.assign(this.initial(), { guide: { mode: null }, spot: null }));
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   onOrder() {
     const c = this.cust();
     if (!c) { this.setState({ custHint: true }); return; }
@@ -1356,6 +1393,10 @@ class Component extends DCLogic {
       confirmCustomer: () => this.stepNext(),
       orderRef: (el) => { this.orderEl = el; },
       orderH: confirmed ? '48px' : '40px',
+      orderBg: s.ordered ? '#439143' : '#191919',
+      isOrdered: !!s.ordered,
+      notOrdered: !s.ordered,
+      onOrderMain: () => this.onOrderMain(),
       syncLabel: synced || singleShop ? 'Bearbeiten' : 'Abgleichen',
       syncAction: () => (singleShop ? this.openEdit() : this.startCardSync()),
       cardSelect: s.cardPhase === 'select',
