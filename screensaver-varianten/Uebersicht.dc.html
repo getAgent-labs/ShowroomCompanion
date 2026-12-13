@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Übersicht – alle Screensaver-Varianten</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+input[type=range]{accent-color:#191919}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes roam{0%{transform:translate(-1100px,-560px)}25%{transform:translate(-280px,-260px)}50%{transform:translate(-940px,-160px)}75%{transform:translate(-180px,-640px)}100%{transform:translate(-660px,-80px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1200px; overflow: hidden; background: #ffffff; color: #191919; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 500">
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; height: 1200px; padding: 0 96px">
+<div style="height: 100px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.85px solid #191919">
+<img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 150px; height: 44px">
+<span style="font-size: 14px; color: #6b6b6b">Showroom Companion · Screensaver</span>
+</div>
+<h1 style="margin: 36px 0 6px; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.4px">Screensaver – alle Varianten</h1>
+<p style="margin: 0 0 32px; font-size: 16px; line-height: 22px; color: #6b6b6b">Variante antippen, um sie gross zu sehen. In der Grossansicht mit den Pfeilen, dem Slider oder den Kürzeln durch die Varianten blättern.</p>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px">
+<button type="button" onClick="{{o.Main}}" aria-label="A – Rotierende CTA (Figma-Layout) gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="Main" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">A</span><span style="font-size: 16px; line-height: 22px; color: #191919">Rotierende CTA (Figma-Layout)</span></div>
+</button>
+<button type="button" onClick="{{o.B_IconFeld}}" aria-label="B – Icon-Feld – ein Icon farbig gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="B_IconFeld" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">B</span><span style="font-size: 16px; line-height: 22px; color: #191919">Icon-Feld – ein Icon farbig</span></div>
+</button>
+<button type="button" onClick="{{o.B2_SatzFarbe}}" aria-label="B2 – Satz in Möbelfarbe gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="B2_SatzFarbe" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">B2</span><span style="font-size: 16px; line-height: 22px; color: #191919">Satz in Möbelfarbe</span></div>
+</button>
+<button type="button" onClick="{{o.D_IconZeichnen}}" aria-label="D – Icon zeichnet sich + Chip-Sync gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="D_IconZeichnen" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">D</span><span style="font-size: 16px; line-height: 22px; color: #191919">Icon zeichnet sich + Chip-Sync</span></div>
+</button>
+<button type="button" onClick="{{o.C2a_Zweispaltig}}" aria-label="C2·1 – Zweispaltig gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="C2a_Zweispaltig" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">C2·1</span><span style="font-size: 16px; line-height: 22px; color: #191919">Zweispaltig</span></div>
+</button>
+<button type="button" onClick="{{o.C2c_ShopLeiste}}" aria-label="C2·3 – Shop-Leiste unten gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="C2c_ShopLeiste" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">C2·3</span><span style="font-size: 16px; line-height: 22px; color: #191919">Shop-Leiste unten</span></div>
+</button>
+<button type="button" onClick="{{o.C2d_Stern}}" aria-label="C2·4 – CI-Stern gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="C2d_Stern" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">C2·4</span><span style="font-size: 16px; line-height: 22px; color: #191919">CI-Stern</span></div>
+</button>
+<button type="button" onClick="{{o.C2_LogoSplit}}" aria-label="C2 – Satz und Logos aufgeteilt gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="C2_LogoSplit" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">C2</span><span style="font-size: 16px; line-height: 22px; color: #191919">Satz und Logos aufgeteilt</span></div>
+</button>
+<button type="button" onClick="{{o.F_FarbTakeover}}" aria-label="F – Farb-Takeover gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="F_FarbTakeover" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">F</span><span style="font-size: 16px; line-height: 22px; color: #191919">Farb-Takeover</span></div>
+</button>
+<button type="button" onClick="{{o.G_SternPop}}" aria-label="G – Stern-Pop gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="G_SternPop" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">G</span><span style="font-size: 16px; line-height: 22px; color: #191919">Stern-Pop</span></div>
+</button>
+<button type="button" onClick="{{o.H_Laufband}}" aria-label="H – Laufband gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="H_Laufband" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">H</span><span style="font-size: 16px; line-height: 22px; color: #191919">Laufband</span></div>
+</button>
+<button type="button" onClick="{{o.F2_FarbTakeoverSortiment}}" aria-label="F2 – Farb-Takeover: ganzes Sortiment gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="F2_FarbTakeoverSortiment" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">F2</span><span style="font-size: 16px; line-height: 22px; color: #191919">Farb-Takeover: ganzes Sortiment</span></div>
+</button>
+<button type="button" onClick="{{o.J_MoebelDefilee}}" aria-label="J – Möbel-Defilee gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="J_MoebelDefilee" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">J</span><span style="font-size: 16px; line-height: 22px; color: #191919">Möbel-Defilee</span></div>
+</button>
+<button type="button" onClick="{{o.K_Scheinwerfer}}" aria-label="K – Scheinwerfer gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="K_Scheinwerfer" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">K</span><span style="font-size: 16px; line-height: 22px; color: #191919">Scheinwerfer</span></div>
+</button>
+<button type="button" onClick="{{o.L_FlipWand}}" aria-label="L – H100-Raster (ruhig) gross ansehen" style="display: flex; flex-direction: column; gap: 12px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 317px; height: 198px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22); transform-origin: 0 0"><dc-import name="L_FlipWand" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">L</span><span style="font-size: 16px; line-height: 22px; color: #191919">H100-Raster (ruhig)</span></div>
+</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isBig}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 1200px">
+<div style="flex: none; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; border-bottom: 0.85px solid #191919">
+<button type="button" onClick="{{back}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M13 4L7 11L13 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>Alle Varianten</button>
+<p style="margin: 0; font-size: 18px; line-height: 24px">{{cur.badge}} · {{cur.title}}<span style="color: #6b6b6b; margin-left: 10px">{{pos}}</span></p>
+<button type="button" onClick="{{restart}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer">Neu starten</button>
+</div>
+<div style="flex: 1; position: relative; display: flex; align-items: center; justify-content: center">
+<button type="button" onClick="{{prev}}" aria-label="Vorherige Variante" style="position: absolute; left: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4L7 11L14 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff">
+<sc-if value="{{show.Main}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.B_IconFeld}}" hint-placeholder-val="{{ false }}"><dc-import name="B_IconFeld" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.B2_SatzFarbe}}" hint-placeholder-val="{{ false }}"><dc-import name="B2_SatzFarbe" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.D_IconZeichnen}}" hint-placeholder-val="{{ false }}"><dc-import name="D_IconZeichnen" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.C2a_Zweispaltig}}" hint-placeholder-val="{{ false }}"><dc-import name="C2a_Zweispaltig" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.C2c_ShopLeiste}}" hint-placeholder-val="{{ false }}"><dc-import name="C2c_ShopLeiste" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.C2d_Stern}}" hint-placeholder-val="{{ false }}"><dc-import name="C2d_Stern" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.C2_LogoSplit}}" hint-placeholder-val="{{ false }}"><dc-import name="C2_LogoSplit" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.F_FarbTakeover}}" hint-placeholder-val="{{ false }}"><dc-import name="F_FarbTakeover" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.G_SternPop}}" hint-placeholder-val="{{ false }}"><dc-import name="G_SternPop" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.H_Laufband}}" hint-placeholder-val="{{ false }}"><dc-import name="H_Laufband" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.F2_FarbTakeoverSortiment}}" hint-placeholder-val="{{ false }}"><dc-import name="F2_FarbTakeoverSortiment" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.J_MoebelDefilee}}" hint-placeholder-val="{{ false }}"><dc-import name="J_MoebelDefilee" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.K_Scheinwerfer}}" hint-placeholder-val="{{ false }}"><dc-import name="K_Scheinwerfer" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.L_FlipWand}}" hint-placeholder-val="{{ false }}"><dc-import name="L_FlipWand" hint-size="1440px,900px"></dc-import></sc-if>
+</div>
+<button type="button" onClick="{{next}}" aria-label="Nächste Variante" style="position: absolute; right: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #191919; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4L15 11L8 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+</div>
+<div style="flex: none; height: 116px; box-sizing: border-box; padding: 14px 24px 18px; border-top: 0.85px solid #191919; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<label style="width: 760px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: #6b6b6b"><span style="min-width: 52px">{{pos}}</span><input type="range" min="1" max="15" value="{{idx1}}" onChange="{{slide}}" aria-label="Variante wählen" style="flex: 1"></label>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="15">
+<button type="button" onClick="{{c.pick}}" title="{{c.title}}" style="height: 34px; min-width: 46px; padding: 0 12px; border: 0.85px solid #191919; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px">{{c.badge}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1920, "height": 1200}}'>
+const V = [{"id": "Main", "badge": "A", "title": "Rotierende CTA (Figma-Layout)"}, {"id": "B_IconFeld", "badge": "B", "title": "Icon-Feld – ein Icon farbig"}, {"id": "B2_SatzFarbe", "badge": "B2", "title": "Satz in Möbelfarbe"}, {"id": "D_IconZeichnen", "badge": "D", "title": "Icon zeichnet sich + Chip-Sync"}, {"id": "C2a_Zweispaltig", "badge": "C2·1", "title": "Zweispaltig"}, {"id": "C2c_ShopLeiste", "badge": "C2·3", "title": "Shop-Leiste unten"}, {"id": "C2d_Stern", "badge": "C2·4", "title": "CI-Stern"}, {"id": "C2_LogoSplit", "badge": "C2", "title": "Satz und Logos aufgeteilt"}, {"id": "F_FarbTakeover", "badge": "F", "title": "Farb-Takeover"}, {"id": "G_SternPop", "badge": "G", "title": "Stern-Pop"}, {"id": "H_Laufband", "badge": "H", "title": "Laufband"}, {"id": "F2_FarbTakeoverSortiment", "badge": "F2", "title": "Farb-Takeover: ganzes Sortiment"}, {"id": "J_MoebelDefilee", "badge": "J", "title": "Möbel-Defilee"}, {"id": "K_Scheinwerfer", "badge": "K", "title": "Scheinwerfer"}, {"id": "L_FlipWand", "badge": "L", "title": "H100-Raster (ruhig)"}];
+class Component extends DCLogic {
+  state = { i: null };
+  componentWillUnmount() { clearTimeout(this.to); }
+  go(i) { this.setState({ i: (i + V.length) % V.length }); }
+  renderVals() {
+    const i = this.state.i, big = i !== null && i !== undefined;
+    const o = {}, show = {};
+    V.forEach((v, k) => { o[v.id] = () => this.go(k); show[v.id] = big && k === i; });
+    const cur = big ? V[i] : V[0];
+    return { isGrid: !big, isBig: big, o: o, show: show, cur: cur, pos: (big ? i + 1 : 1) + ' / ' + V.length, idx1: big ? i + 1 : 1,
+      back: () => this.setState({ i: null }),
+      prev: () => this.go(i - 1), next: () => this.go(i + 1),
+      restart: () => { const k = i; this.setState({ i: null }); clearTimeout(this.to); this.to = setTimeout(() => this.setState({ i: k }), 40); },
+      slide: (e) => this.go(Number(e.target.value) - 1),
+      chips: V.map((v, k) => ({ badge: v.badge, title: v.title, bg: k === i ? '#191919' : '#ffffff', fg: k === i ? '#ffffff' : '#191919', pick: () => this.go(k) })) };
+  }
+}
+</script>
+</body>
+</html>
