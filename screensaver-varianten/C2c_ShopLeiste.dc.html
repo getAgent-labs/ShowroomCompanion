@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>C2 Variante 3 – Shop-Leiste unten</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input::placeholder{color:#757575;opacity:1}
+a{color:#191919}a:hover{color:#000}
+
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; padding: 48px 24px 15px; display: flex; flex-direction: column; align-items: center; background: #ffffff; color: #191919; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 1240px">
+<p style="margin: 0; font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -0.3px; text-align: center">Entdecke das gesamte Sortiment von</p>
+<div style="margin-top: 21px; padding-right: 10px; padding-left: 10px; margin-right: 43px; margin-left: 43px; margin-bottom: 21px"><img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 356px; height: 104px"></div>
+<div style="box-sizing: border-box; width: 894px; display: flex; align-items: center; justify-content: space-between; padding: 22px 8px; border-top: 0.85px solid #191919; margin-bottom: 21px; padding-top: 0px; padding-bottom: 0px; margin-top: 21px">
+
+
+</div><div style="display: flex; align-items: center; gap: 64px; padding-right: 10px; padding-left: 10px; margin-right: 43px; margin-left: 43px; margin-top: 21px; margin-bottom: 21px">
+<img src="./assets/b33.svg" alt="Bogen33" style="display: block; width: 180px; height: 45px">
+<img src="./assets/v3.svg" alt="Viadukt*3" style="display: block; width: 254px; height: 40px">
+<img src="./assets/mmr.svg" alt="Memorie.ch" style="display: block; width: 196px; height: 53px">
+</div><div style="margin-top: 64px"><div style="display: flex; flex-direction: column; align-items: center; gap: 42px; width: 771px">
+<label style="box-sizing: border-box; width: 722px; height: 61px; display: flex; align-items: center; gap: 10px; padding: 4px 11px 4px 19px; background: #ffffff; border: 0.85px solid #000000; border-radius: 999px; box-shadow: 0 0 19px rgba(0,0,0,0.2); cursor: text">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M23 15C23 19.4183 19.4183 23 15 23C10.5817 23 7 19.4183 7 15C7 10.5817 10.5817 7 15 7C19.4183 7 23 10.5817 23 15Z" stroke="#191919" stroke-width="0.85"></path><path d="M20.5 20.5L26 26" stroke="#191919" stroke-width="0.85"></path></svg>
+<input type="search" aria-label="Suche" placeholder="Produkt, Designer, Objekt-ID..." style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-family: inherit; font-size: 14px; line-height: 18px; letter-spacing: 0.21px; font-weight: 500; color: #191919">
+</label>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 771px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="10">
+<button type="button" onClick="{{c.pick}}" style="box-sizing: border-box; height: 40px; padding: 9px 18px; border: 0.85px solid {{c.bd}}; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; font-size: 16px; line-height: 22px; letter-spacing: 0.24px; font-weight: 500; white-space: nowrap; transition: background .45s ease, color .45s ease, border-color .45s ease">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<button type="button" style="box-sizing: border-box; height: 40px; display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 18px; background: #191919; color: #ffffff; border: 0.85px solid #191919; border-radius: 999px; font-size: 16px; line-height: 22px; letter-spacing: 0.24px; font-weight: 500">Du hast bereits eine Merkliste? Jetzt PIN eingeben<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6391 6.00003C7.70503 6.00003 6.77465 6.37034 6.06534 7.11097C4.64858 8.59406 4.64305 10.9744 6.05981 12.4593L11.7306 18.4064C11.8687 18.5519 12.1285 18.5519 12.2667 18.4064C14.1588 16.4259 16.0453 14.4454 17.9374 12.4648C19.3542 10.9817 19.3542 8.59958 17.9374 7.11649C16.5207 5.63341 14.2011 5.63341 12.7844 7.11649L12.0014 7.92897L11.2184 7.11097C10.4538 6.3077 9.50685 5.99635 8.6391 6.00003Z" fill="#E52721" stroke="#E52721" stroke-width="0.85"></path></svg></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+const P = [{"pre":"Auf der Suche nach einer ","key":"Leuchte","post":"?","chip":"Lampen & Leuchten","icon":"Stehleuchte"},{"pre":"Welcher ","key":"Stuhl","post":" passt zu dir?","chip":"Stühle","icon":"Stuhl"},{"pre":"Ein ","key":"Sofa","post":" mit Geschichte gefällig?","chip":"Sofas","icon":"Sofa"},{"pre":"Zeit für deinen ","key":"Lieblingssessel","post":".","chip":"Sessel","icon":"Sessel"},{"pre":"Ein ","key":"Tisch","post":" für viele gute Abende?","chip":"Tische","icon":"Tisch"},{"pre":"","key":"Stauraum","post":" mit Charakter gesucht?","chip":"Schränke & Sideboards","icon":"Sideboard"},{"pre":"Bereit für den ","key":"Sommer","post":" draussen?","chip":"Gartenmöbel","icon":"Liege"},{"pre":"Das gewisse Etwas fürs ","key":"Regal","post":"?","chip":"Accessoires","icon":"Vase"},{"pre":"","key":"Design-Klassiker","post":" mit Vorleben.","chip":"Diverses","icon":"Hocker"},{"pre":"Finde dein nächstes ","key":"Lieblingsstück","post":".","chip":null,"icon":"Skulptur"}];
+const CHIPS = ["Stühle", "Tische", "Sofas", "Sessel", "Schränke & Sideboards", "Lampen & Leuchten", "Gartenmöbel", "Lamps", "Diverses", "Accessoires"];
+const SEL0 = null;
+const USE_CHIP_JUMP = false;
+class Component extends DCLogic {
+  state = { i: 0, cur: 'a', a: { i: 0, y: 0, o: 1, d: 0, tr: 'none' }, b: { i: 1, y: 70, o: 0, d: 1, tr: 'none' }, sel: SEL0, hot: null };
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }
+  start() { clearInterval(this.iv); this.iv = setInterval(() => this.go((this.state.i + 1) % P.length), (this.props.sekunden ?? 4) * 1000); }
+  go(n) {
+    const c = this.state.cur, x = c === 'a' ? 'b' : 'a';
+    this.setState({ [x]: { i: n, y: 70, o: 0, d: 1, tr: 'none' }, hot: null });
+    clearTimeout(this.to);
+    this.to = setTimeout(() => {
+      this.setState({ i: n, cur: x,
+        [c]: { ...this.state[c], y: -70, o: 0, tr: 'transform .7s cubic-bezier(.4,0,.2,1), opacity .5s ease, stroke-dashoffset 0s' },
+        [x]: { i: n, y: 0, o: 1, d: 0, tr: 'transform .75s cubic-bezier(.2,.7,.2,1) .2s, opacity .6s ease .2s, stroke-dashoffset 1.6s ease .35s' } });
+    }, 50);
+  }
+  jump(n) { if (n !== this.state.i) this.go(n); this.start(); }
+  slot(s, col) { const p = P[s.i]; return { pre: p.pre, key: p.key, post: p.post, y: s.y, o: s.o, tr: s.tr, d: s.d, col: col, icon: p.icon }; }
+  chipList(active, dark) {
+    return CHIPS.map((l) => { const on = l === active;
+      return { label: l, bg: on ? (dark ? '#ffffff' : '#191919') : (dark ? 'transparent' : '#ffffff'), fg: on ? (dark ? '#191919' : '#ffffff') : (dark ? '#ffffff' : '#191919'), bd: dark ? '#ffffff' : '#191919',
+        pick: () => { const k = P.findIndex((p) => p.chip === l); if (USE_CHIP_JUMP && k >= 0) { this.setState({ sel: null }); this.jump(k); return; } this.setState({ sel: this.state.sel === l ? null : l }); } }; });
+  }
+
+  componentDidMount() {}
+  renderVals() { return { chips: this.chipList(this.state.sel, false) }; }
+}
+</script>
+</body>
+</html>
