@@ -623,6 +623,7 @@ class Component extends DCLogic {
 
   initial() {
     return {
+      editGroup: null,
       query: '', focus: false, custId: null, custHint: false, warn: false,
       guide: { mode: null }, spot: null, ordered: false, pick: {}, synced: {}, chosen: {}, acct: {}, edits: {}, recOv: {}, editRow: false, pending: null, ef: {}, scope: { B33: true, MMR: true, V3: true }, confirmed: {}, checking: '', step: 0, phase: 'analyze', checkStep: 0, cardPhase: 'select',
       modal: null, answers: {}, custom: {}, customOpen: {},
@@ -677,12 +678,12 @@ class Component extends DCLogic {
         { t: 'saveAll', tag: 'Speichern', doText: 'Tippe «In allen Shops speichern».', why: 'Marco wird so auch in Bogen33 und Viadukt*3 angelegt.', done: done('marco') },
         last
       ] },
-      { title: 'Mehrere Emails', sub: 'Thomas Weber · Kontakt wählen', steps: [
+      { title: 'Privat und Geschäft', sub: 'Thomas Weber · 2 Konten in Bogen33', steps: [
         search(),
-        { t: 'sg-thomas', tag: 'Thomas wählen', doText: 'Wähle «Thomas Weber».', why: 'Bei ihm steht in Orange «3 verschiedene Emails».', done: (s) => s.custId === 'thomas' },
-        { t: 'row-1', tag: 'Kontakt wählen', doText: 'Wähle den Kontakt mit t.weber@gmail.com.', why: 'Jeder Shop hat einen eigenen Kontakt mit anderer Email. Nichts wird automatisch zusammengeführt.', done: (s) => s.pick.thomas === 1 },
-        { t: 'weiter', tag: 'Weiter', doText: 'Tippe auf «Weiter».', why: 'Die gewählte Email steht jetzt im Kopf der Box.', done: (s) => s.cardPhase === 'final' },
-        { t: 'saveAll', tag: 'Aktualisieren', doText: 'Tippe «In allen Shops aktualisieren».', why: 'Thomas existiert bereits in allen 3 Shops.', done: done('thomas') },
+        { t: 'sg-thomas', tag: 'Thomas wählen', doText: 'Wähle «Thomas Weber».', why: 'Bei ihm steht in Orange «2 Konten in Bogen33».', done: (s) => s.custId === 'thomas' },
+        { t: 'row-1', tag: 'Konto wählen', doText: 'Wähle das Geschäftskonto.', why: 'Thomas hat ein privates und ein geschäftliches Konto. Beide bleiben getrennt, du wählst nur, für welches der Auftrag ist.', done: (s) => s.pick.thomas === 1 },
+        { t: 'weiter', tag: 'Weiter', doText: 'Tippe auf «Weiter».', why: 'Im Kopf der Box steht jetzt die Geschäfts-Email.', done: (s) => s.cardPhase === 'final' },
+        { t: 'saveAll', tag: 'Speichern', doText: 'Tippe «In allen Shops speichern».', why: 'Das Geschäftskonto gibt es danach auch in Memorie.ch. Das Privatkonto bleibt unverändert.', done: done('thomas') },
         last
       ] },
       { title: 'Pro Shop bearbeiten', sub: 'Sandra Meier · andere Mobile in Viadukt*3', steps: [
@@ -777,7 +778,7 @@ class Component extends DCLogic {
       : { x: sp.x + sp.w, y: sp.y + sp.h + 6, t: 'translate(-100%, 0)', a: 'rotate(-90deg)' };
     return {
       coachMod: s.modal ? 'on-modal' : '',
-      showLauncher: !g.mode,
+      showLauncher: !g.mode && !s.modal,
       showPicker: g.mode === 'picker',
       showCoach: !!tour,
       openPicker: () => this.setState({ guide: { mode: 'picker' }, spot: null }),
@@ -849,18 +850,16 @@ class Component extends DCLogic {
       },
       thomas: {
         id: 'thomas', name: 'Thomas Weber', email: 'thomas.weber@bluewin.ch',
-        accountsList: [
-          { code: 'B33', id: '88403', email: 'thomas.weber@bluewin.ch' },
-          { code: 'MMR', id: '61257', email: 't.weber@gmail.com' },
-          { code: 'V3', id: '40918', email: 'weber@weber-architekten.ch' }
-        ],
+        multi: { shop: 'B33', count: 2 },
         addresses: [{ street: 'Zollikerstrasse 88', place: '8008 Zürich', shops: ['B33', 'MMR', 'V3'] }],
         records: {
-          B33: { anrede: 'Herr', firma: '', email: 'thomas.weber@bluewin.ch', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' },
-          MMR: { anrede: 'Herr', firma: '', email: 't.weber@gmail.com', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' },
-          V3: { anrede: 'Herr', firma: '', email: 'weber@weber-architekten.ch', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' }
+          B33: { kind: 'Privat', anrede: 'Herr', firma: '', email: 'thomas.weber@bluewin.ch', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' },
+          'B33+biz': { shop: 'B33', kind: 'Geschäftlich', anrede: 'Herr', firma: 'Weber Architekten AG', email: 'weber@weber-architekten.ch', mobile: '+41 44 382 17 40', street: 'Dufourstrasse 31', place: '8008 Zürich' },
+          MMR: { kind: 'Privat', anrede: 'Herr', firma: '', email: 'thomas.weber@bluewin.ch', mobile: '+41 79 233 51 06', street: 'Zollikerstrasse 88', place: '8008 Zürich' },
+          V3: { kind: 'Geschäftlich', anrede: 'Herr', firma: 'Weber Architekten AG', email: 'weber@weber-architekten.ch', mobile: '+41 44 382 17 40', street: 'Dufourstrasse 31', place: '8008 Zürich' }
         },
-        info: [['Anrede', 'Herr'], ['Mobile', '+41 79 233 51 06']],
+        order: ['B33', 'B33+biz', 'MMR', 'V3'],
+        info: [['Anrede', 'Herr']],
         issues: []
       },
       sandra: {
@@ -911,14 +910,18 @@ class Component extends DCLogic {
     let out = a ? Object.assign({}, base, { email: a.email }) : base;
     if (base.records) {
       const ov = s.recOv[s.custId] || {};
-      const order = base.order || Object.keys(base.records);
+      const order0 = base.order || Object.keys(base.records);
+      const order = order0.concat(Object.keys(ov).filter((k) => order0.indexOf(k) < 0));
       const groups = [];
       order.forEach((k) => {
-        const r = Object.assign({}, base.records[k], ov[k] || {});
+        const r = Object.assign({}, base.records[k] || {}, ov[k] || {});
+        const shop = r.shop || k;
         const key = [r.street, r.place, r.mobile, r.firma, r.anrede, r.email].join('|');
         const hit = groups.find((g) => g.key === key);
-        if (hit) hit.shops.push(k); else groups.push({ key, street: r.street, place: r.place, date: ov[k] ? 'heute' : r.date, rec: r, shops: [k] });
+        if (hit) { if (hit.shops.indexOf(shop) < 0) hit.shops.push(shop); hit.keys.push(k); }
+        else groups.push({ key, street: r.street, place: r.place, date: ov[k] ? 'heute' : r.date, rec: r, shops: [shop], keys: [k] });
       });
+      groups.forEach((g) => g.shops.sort((x, y) => ['B33', 'MMR', 'V3'].indexOf(x) - ['B33', 'MMR', 'V3'].indexOf(y)));
       out = Object.assign({}, out, { addresses: groups });
     }
     return out;
@@ -929,7 +932,7 @@ class Component extends DCLogic {
   matches(q) {
     const all = Object.values(this.customers());
     if (!q) return all;
-    return all.filter((x) => x.name.toLowerCase().indexOf(q) >= 0 || x.email.indexOf(q) >= 0 || (x.accountsList || []).some((a) => a.email.indexOf(q) >= 0));
+    return all.filter((x) => x.name.toLowerCase().indexOf(q) >= 0 || x.email.indexOf(q) >= 0 || Object.values(x.records || {}).some((r) => (r.email || '').indexOf(q) >= 0));
   }
 
   shopsText(codes) { return codes.length === 3 ? 'Alle 3 Shops' : codes.map((k) => this.shopName(k)).join(', '); }
@@ -939,7 +942,7 @@ class Component extends DCLogic {
 
   selIdx(c) {
     const p = this.state.pick[c.id];
-    if (p === undefined) return c.accountsList && c.addresses.length > 1 ? -1 : 0;
+    if (p === undefined) return (c.accountsList || c.multi) && c.addresses.length > 1 ? -1 : 0;
     return Math.min(p, c.addresses.length - 1);
   }
 
@@ -994,7 +997,7 @@ class Component extends DCLogic {
     const po = (v['PLZ / Ort'] || '').split(' ');
     const sc = codes ? { B33: codes.indexOf('B33') >= 0, MMR: codes.indexOf('MMR') >= 0, V3: codes.indexOf('V3') >= 0 } : { B33: true, MMR: true, V3: true };
     this.setState({
-      modal: 'edit', formError: false, scope: sc, editRow: !!codes,
+      modal: 'edit', formError: false, scope: sc, editRow: !!codes, editGroup: group && group.keys ? group : null,
       ef: { anrede: v['Anrede'] || '', first: v['Vorname'] || '', last: v['Name'] || '', firma: v['Firma'] || '', email: v['Email'] || '', mobile: v['Mobile'] || '', street: v['Strasse'] || '', zip: po[0] || '', city: po.slice(1).join(' ') }
     });
   }
@@ -1006,6 +1009,18 @@ class Component extends DCLogic {
     if (!e.first.trim() || !e.last.trim() || !e.email.trim()) { this.setState({ formError: true }); return; }
     if (!Object.values(s.scope).some((x) => x)) return;
     const codes = ['B33', 'MMR', 'V3'].filter((k) => s.scope[k]);
+    if (c.multi && s.editGroup) {
+      const g = s.editGroup;
+      const ov = Object.assign({}, s.recOv[c.id] || {});
+      const rec = { kind: (g.rec && g.rec.kind) || '', anrede: e.anrede, firma: e.firma, email: e.email, mobile: e.mobile, street: e.street, place: [e.zip, e.city].filter((x) => x).join(' ') };
+      codes.forEach((k) => {
+        const ki = g.shops.indexOf(k);
+        const key = ki >= 0 ? g.keys[g.keys.findIndex((x) => (x.split('+')[0]) === k)] : k + '+' + (rec.kind || 'acct');
+        ov[key] = Object.assign({}, rec, { shop: k });
+      });
+      this.setState({ modal: null, editGroup: null, recOv: Object.assign({}, s.recOv, { [c.id]: ov }) });
+      return;
+    }
     if (codes.length < 3) {
       const ov = Object.assign({}, s.recOv[c.id] || {});
       codes.forEach((k) => { ov[k] = { anrede: e.anrede, firma: e.firma, email: e.email, mobile: e.mobile, street: e.street, place: [e.zip, e.city].filter((x) => x).join(' ') }; });
@@ -1034,7 +1049,7 @@ class Component extends DCLogic {
   // inline steps: address first, then every open decision
   steps(c) {
     if (!c) return [];
-    return [{ type: 'addr', label: c.accountsList && c.addresses.length > 1 ? 'Welcher Kontakt gilt?' : '' }];
+    return [{ type: 'addr', label: c.multi && c.addresses.length > 1 ? 'Für welches Konto ist der Auftrag?' : (c.accountsList && c.addresses.length > 1 ? 'Welcher Kontakt gilt?' : '') }];
   }
 
   stepOk(st) {
@@ -1115,13 +1130,18 @@ class Component extends DCLogic {
     const upd = {};
     if (res) {
       const g = c.addresses[res.adresse || 0];
-      if (all && g && g.rec) {
+      if (all && g && g.rec && c.multi) {
+        const ov = Object.assign({}, s.recOv[c.id] || {});
+        ['B33', 'MMR', 'V3'].filter((k) => g.shops.indexOf(k) < 0).forEach((k) => { ov[k + '+' + (g.rec.kind || 'acct')] = Object.assign({}, g.rec, { shop: k }); });
+        upd.recOv = Object.assign({}, s.recOv, { [c.id]: ov });
+        upd.synced = Object.assign({}, s.synced, { [c.id]: true });
+      } else if (all && g && g.rec) {
         const r = { anrede: g.rec.anrede, firma: g.rec.firma, email: g.rec.email, mobile: g.rec.mobile, street: g.rec.street, place: g.rec.place };
         upd.recOv = Object.assign({}, s.recOv, { [c.id]: { B33: r, MMR: r, V3: r } });
         upd.synced = Object.assign({}, s.synced, { [c.id]: true });
       }
       upd.chosen = Object.assign({}, s.chosen, { [c.id]: res });
-      upd.pick = Object.assign({}, s.pick, { [c.id]: all ? 0 : (res.adresse || 0) });
+      upd.pick = Object.assign({}, s.pick, { [c.id]: all && !c.multi ? 0 : (res.adresse || 0) });
     }
     upd.pending = null;
     this.setState(upd);
@@ -1206,9 +1226,9 @@ class Component extends DCLogic {
     const suggestions = this.matches(q).map((x) => ({
       name: x.name,
       guide: 'sg-' + x.id,
-      email: x.accountsList ? x.accountsList.length + ' verschiedene Emails' : x.email,
-      multi: !!x.accountsList,
-      subFg: x.accountsList ? '#cf8a5c' : '#a6a6a6',
+      email: x.multi ? x.multi.count + ' Konten in ' + this.shopName(x.multi.shop) : x.email,
+      multi: !!x.multi,
+      subFg: x.multi ? '#cf8a5c' : '#a6a6a6',
       pick: () => this.pickCustomer(x.id)
     }));
 
@@ -1220,8 +1240,10 @@ class Component extends DCLogic {
       const LBL = { mobile: 'Mobile', firma: 'Firma', anrede: 'Anrede', email: 'Email' };
       const vary = groups.length > 1 ? Object.keys(LBL).filter((k) => { const vals = groups.map((g) => (g.rec ? g.rec[k] : '')).filter((x) => x); return new Set(vals).size > 1; }) : [];
       const diffOf = (g) => (g.rec ? vary.filter((k) => g.rec[k]).map((k) => LBL[k] + ' ' + g.rec[k]) : []);
+      const kindOf = (g) => (g.rec && g.rec.kind ? g.rec.kind : '');
       addrRows = groups.map((g, i) => ({
-        street: g.street, place: g.place, hasPlace: !!g.place, extra: diffOf(g).join(' · '), hasExtra: diffOf(g).length > 0,
+        street: c.multi ? kindOf(g) : g.street, place: c.multi ? g.street + ', ' + g.place : g.place, hasPlace: !!g.place,
+        extra: c.multi ? (g.rec ? (g.rec.firma ? g.rec.firma + ' · ' : '') + g.rec.email : '') : diffOf(g).join(' · '), hasExtra: c.multi ? true : diffOf(g).length > 0,
         missing: g.rec && !g.rec.anrede ? 'Anrede fehlt' : '', hasMissing: !!(g.rec && !g.rec.anrede),
         shopNames: g.shops.map((k) => this.shopName(k)).join(', '),
         tags: g.shops.map((k) => ({ code: k, bg: { B33: '#5baedd', MMR: '#f2acd2', V3: '#edba55' }[k] })),
@@ -1233,7 +1255,7 @@ class Component extends DCLogic {
       }));
     }
     const confirmed = !!(c && s.confirmed[c.id]);
-    const singleShop = !!c && !c.accountsList && c.id !== 'new' && (() => { const h = {}; c.addresses.forEach((a) => a.shops.forEach((k) => { h[k] = true; })); return Object.keys(h).length === 1; })();
+    const singleShop = !!c && !c.accountsList && !c.multi && c.id !== 'new' && (() => { const h = {}; c.addresses.forEach((a) => a.shops.forEach((k) => { h[k] = true; })); return Object.keys(h).length === 1; })();
     const stepList = this.steps(c);
     const stepIdx = Math.min(s.step, Math.max(stepList.length - 1, 0));
     const cur = stepList[stepIdx];
@@ -1256,7 +1278,7 @@ class Component extends DCLogic {
       if (cur.custom) addrRows.push({ guide: 'row-custom', penGuide: '', street: 'Andere Nummer', place: '', hasPlace: false, editable: false, shopNames: '', tags: [], choice: true, single: false, cursor: 'pointer', selected: cOpen, divider: '0', pick: () => this.setState({ customOpen: Object.assign({}, this.state.customOpen, { [cur.key]: true }) }) });
     } else if (cur && cur.type !== 'addr') addrRows = [];
     let chosenAddr = '';
-    if (c) { const g = this.addrGroups(c); const a = g[Math.max(0, this.selIdx(c))]; chosenAddr = a.street + (a.place ? ', ' + a.place : ''); }
+    if (c) { const g = this.addrGroups(c); const a = g[Math.max(0, this.selIdx(c))]; chosenAddr = (c.multi && a.rec && a.rec.kind ? a.rec.kind + ' · ' : '') + a.street + (a.place ? ', ' + a.place : ''); }
 
     // modal content
     const sh = (codes, date) => codes.map((k) => this.shopName(k)).join(', ') + (date ? ' · ' + date : '');
@@ -1366,7 +1388,7 @@ class Component extends DCLogic {
       noMatches: suggestions.length === 0,
       startNew: () => this.startNew(),
       clearCustomer: () => this.clearCustomer(),
-      cust: c ? { emailFg: this.selIdx(c) < 0 ? '#cf8a5c' : '#757575', name: c.name, email: this.selIdx(c) < 0 ? c.addresses.length + ' verschiedene Emails' : ((c.addresses[this.selIdx(c)] || {}).rec || {}).email || c.email, initials: c.name.split(' ').filter((w) => w).map((w) => w.charAt(0)).slice(0, 2).join('').toUpperCase() } : { name: '', email: '', initials: '', emailFg: '#757575' },
+      cust: c ? { emailFg: this.selIdx(c) < 0 ? '#cf8a5c' : '#757575', name: c.name, email: this.selIdx(c) < 0 ? (c.multi ? c.multi.count + ' Konten in ' + this.shopName(c.multi.shop) : c.addresses.length + ' verschiedene Emails') : ((c.addresses[this.selIdx(c)] || {}).rec || {}).email || c.email, initials: c.name.split(' ').filter((w) => w).map((w) => w.charAt(0)).slice(0, 2).join('').toUpperCase() } : { name: '', email: '', initials: '', emailFg: '#757575' },
       addrRows,
       hasStepLabel: !!(cur && cur.label),
       stepLabel: cur ? cur.label : '',
@@ -1404,7 +1426,7 @@ class Component extends DCLogic {
       cardResult: s.cardPhase === 'result',
       cardFinal: s.cardPhase === 'final',
       finalAddr: (() => { if (!c) return { street: '', place: '' }; const g = c.addresses; const i = s.pending && s.pending.adresse !== undefined ? s.pending.adresse : (s.pick[c.id] || 0); const a = g[Math.min(i, g.length - 1)]; return { street: a.street, place: a.place }; })(),
-      saveAllLabel: c && ['B33', 'MMR', 'V3'].every((k) => c.addresses.some((a) => a.shops.indexOf(k) >= 0)) ? 'In allen Shops aktualisieren' : 'In allen Shops speichern',
+      saveAllLabel: c && (c.multi ? ((c.addresses[(s.pending && s.pending.adresse) || 0] || {}).shops || []).length === 3 : ['B33', 'MMR', 'V3'].every((k) => c.addresses.some((a) => a.shops.indexOf(k) >= 0))) ? 'In allen Shops aktualisieren' : 'In allen Shops speichern',
       saveAll: () => this.finalize(true),
       finishOnly: () => this.finalize(false),
       flags: (() => {
