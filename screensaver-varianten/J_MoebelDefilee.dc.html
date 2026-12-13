@@ -32,8 +32,8 @@ a{color:#191919}a:hover{color:#000}
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: translateY({{a.y}}px); opacity: {{a.o}}; transition: {{a.tr}}"><span style="display: block; width: 1240px; font-size: 80px; line-height: 84px; font-weight: 700; letter-spacing: -0.5px; text-align: center; color: #000000">{{a.t}}</span></div>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: translateY({{b.y}}px); opacity: {{b.o}}; transition: {{b.tr}}"><span style="display: block; width: 1240px; font-size: 80px; line-height: 84px; font-weight: 700; letter-spacing: -0.5px; text-align: center; color: #000000">{{b.t}}</span></div>
 </div>
-<div style="position: relative; width: 1440px; height: 300px; flex: none; overflow: hidden; border-bottom: 2px solid #000000">
-<div style="position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 140px; width: max-content; padding-right: 140px; animation: walk 48s linear infinite">
+<div style="position: relative; width: 1440px; height: 327px; flex: none; overflow: hidden; border-bottom: 2px solid #000000">
+<div style="position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 140px; width: max-content; padding-right: 140px; animation: walk 48s linear infinite; margin-top: 57px; margin-bottom: 57px">
 <sc-for list="{{walkers}}" as="m" hint-placeholder-count="14">
 <div style="flex: none; width: {{m.pw}}px; height: {{m.ph}}px"><svg viewBox="{{m.vb}}" width="100%" height="100%" aria-hidden="true" style="display: block; overflow: visible"><sc-for list="{{m.paths}}" as="p" hint-placeholder-count="1"><path d="{{p.d}}" style="fill: {{p.f}}"></path></sc-for></svg></div>
 </sc-for>
