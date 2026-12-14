@@ -653,8 +653,7 @@ class Component extends DCLogic {
         { t: 'sg-laura', tag: 'Laura wählen', doText: 'Wähle «Laura Brunner».', why: 'Laura hat in Bogen33 und Viadukt*3 unterschiedliche Angaben.', done: (s) => s.custId === 'laura' },
         { t: 'abgleichen', tag: 'Abgleichen', doText: 'Tippe auf «Abgleichen».', why: 'Das System prüft alle 3 Shops und schlägt den neusten Stand vor.', done: (s) => s.cardPhase !== 'select' },
         { t: 'flags', tag: 'Wird geprüft', doText: 'Einen Moment, die Shops werden geprüft.', why: 'Danach siehst du, was einheitlich ist und was zu klären ist.', done: (s) => s.cardPhase === 'result', auto: true },
-        { t: 'uebernehmen', tag: 'Übernehmen', doText: 'Tippe auf «Übernehmen».', why: 'So übernimmst du den Vorschlag ohne weitere Klicks.', done: (s) => s.cardPhase === 'final' },
-        { t: 'saveAll', tag: 'Speichern', doText: 'Tippe «In allen Shops speichern».', why: 'Danach sind alle 3 Shops auf dem gleichen Stand.', done: done('laura') },
+        { t: 'uebernehmen', tag: 'Übernehmen', doText: 'Tippe auf «Übernehmen».', why: 'Der Vorschlag wird in allen 3 Shops gespeichert. Mehr ist nicht nötig.', done: done('laura') },
         last
       ] },
       { title: 'Vorschlag anpassen', sub: 'Laura Brunner · selbst auswählen', steps: [
@@ -664,8 +663,7 @@ class Component extends DCLogic {
         { t: 'flags', tag: 'Wird geprüft', doText: 'Einen Moment, die Shops werden geprüft.', why: 'Gleich erscheint der Vorschlag.', done: (s) => s.cardPhase === 'result', auto: true },
         { t: 'anpassen', tag: 'Anpassen', doText: 'Tippe auf «Anpassen».', why: 'Im Popup wählst du jede Angabe selbst.', done: (s) => s.modal === 'sync' },
         { t: 'opt-rec-1', tag: 'Anderer Kontakt', doText: 'Wähle den Kontakt aus Bogen33.', why: 'Vorausgewählt ist der neuste Kontakt. Du wählst immer einen ganzen Kontakt.', done: (s) => s.answers.adresse === 1 },
-        { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe auf «Speichern».', why: 'Dieser Kontakt gilt danach für den Auftrag.', done: (s) => s.cardPhase === 'final' },
-        { t: 'finishOnly', tag: 'Abschliessen', doText: 'Tippe auf «Abschliessen».', why: 'So gilt die Auswahl nur für diesen Auftrag. Die Shops bleiben unverändert.', done: done('laura') },
+        { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe auf «Speichern».', why: 'Dieser Kontakt gilt danach in allen 3 Shops und für den Auftrag.', done: done('laura') },
         last
       ] },
       { title: 'Angabe ergänzen', sub: 'Marco Keller · Anrede fehlt', steps: [
@@ -1042,8 +1040,8 @@ class Component extends DCLogic {
   }
 
   acceptCard() {
-    const c = this.cust();
-    this.toFinal({ adresse: 0 });
+    this.clearTimers();
+    this.finalize(true, { adresse: 0 });
   }
 
   // inline steps: address first, then every open decision
@@ -1118,15 +1116,16 @@ class Component extends DCLogic {
     const s = this.state;
     const c = this.cust();
     this.setState({ modal: null, warn: false });
-    this.toFinal({ adresse: s.answers.adresse || 0 });
+    this.clearTimers();
+    this.finalize(true, { adresse: s.answers.adresse || 0 });
   }
 
   toFinal(res) { this.clearTimers(); this.setState({ pending: res, cardPhase: 'final', warn: false }); }
 
-  finalize(all) {
+  finalize(all, direct) {
     const s = this.state;
     const c = this.cust();
-    const res = s.pending;
+    const res = direct || s.pending;
     const upd = {};
     if (res) {
       const g = c.addresses[res.adresse || 0];
