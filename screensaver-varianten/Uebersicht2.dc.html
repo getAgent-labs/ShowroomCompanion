@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Übersicht 2 – Screensaver nach Team-Feedback</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+input[type=range]{accent-color:#191919}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes roam{0%{transform:translate(-1100px,-560px)}25%{transform:translate(-280px,-260px)}50%{transform:translate(-940px,-160px)}75%{transform:translate(-180px,-640px)}100%{transform:translate(-660px,-80px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1200px; overflow: hidden; background: #ffffff; color: #191919; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 500">
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; height: 1200px; padding: 0 96px">
+<div style="height: 100px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.85px solid #191919">
+<img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 150px; height: 44px">
+<span style="font-size: 14px; color: #6b6b6b">Showroom Companion · Screensaver · Feedback-Runde</span>
+</div>
+<h1 style="margin: 36px 0 6px; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.4px">Screensaver – Feedback aus dem Team</h1>
+<p style="margin: 0 0 32px; font-size: 16px; line-height: 22px; color: #6b6b6b">Neue Varianten nach dem Team-Chat. Variante oder Kürzel antippen, um sie gross zu sehen; in der Grossansicht mit Pfeilen, Slider oder Kürzeln blättern.</p>
+<div style="display: flex; gap: 56px; align-items: flex-start">
+<div style="flex: none; width: 520px">
+<p style="margin: 0 0 14px; font-size: 13px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: #6b6b6b">Feedback aus dem Team-Chat</p>
+<ul style="margin: 0; padding: 0; list-style: none; border-bottom: 0.85px solid #191919">
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 0.85px solid #191919">
+<p style="margin: 0; font-size: 17px; line-height: 24px; color: #191919">«F2 gefällt, ist aber sehr deutschlastig – samstags versteht etwa die Hälfte der Kundschaft kein Deutsch.»</p>
+<div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 13px; color: #6b6b6b; margin-right: 4px">Umgesetzt in</span><button type="button" onClick="{{o.O_F2Zweisprachig}}" aria-label="Variante O öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">O</button><button type="button" onClick="{{o.P_F2Untertitel}}" aria-label="Variante P öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">P</button></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 0.85px solid #191919">
+<p style="margin: 0; font-size: 17px; line-height: 24px; color: #191919">«Visueller werden: mit den Kacheln und echten Produktbildern arbeiten.»</p>
+<div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 13px; color: #6b6b6b; margin-right: 4px">Umgesetzt in</span><button type="button" onClick="{{o.Q_RasterTextfeld}}" aria-label="Variante Q öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">Q</button><button type="button" onClick="{{o.R_ShopZeilenWechsel}}" aria-label="Variante R öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">R</button><button type="button" onClick="{{o.S_ShopZeilenFahrt}}" aria-label="Variante S öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">S</button></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 0.85px solid #191919">
+<p style="margin: 0; font-size: 17px; line-height: 24px; color: #191919">«Der Button in den Kacheln wirkt komisch.» → Button weglassen, Text direkt ins Feld, Deutsch und Englisch abwechselnd.</p>
+<div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 13px; color: #6b6b6b; margin-right: 4px">Umgesetzt in</span><button type="button" onClick="{{o.Q_RasterTextfeld}}" aria-label="Variante Q öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">Q</button><button type="button" onClick="{{o.R_ShopZeilenWechsel}}" aria-label="Variante R öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">R</button><button type="button" onClick="{{o.S_ShopZeilenFahrt}}" aria-label="Variante S öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">S</button></div>
+</li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-top: 0.85px solid #191919">
+<p style="margin: 0; font-size: 17px; line-height: 24px; color: #191919">«Mehr mit den Shops arbeiten: drei Linien, pro Linie ein Shop – Produkte durchfahren oder wechseln?»</p>
+<div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 13px; color: #6b6b6b; margin-right: 4px">Umgesetzt in</span><button type="button" onClick="{{o.R_ShopZeilenWechsel}}" aria-label="Variante R öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">R</button><button type="button" onClick="{{o.S_ShopZeilenFahrt}}" aria-label="Variante S öffnen" style="height: 28px; min-width: 36px; padding: 0 10px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; font-size: 13px; cursor: pointer">S</button></div>
+</li>
+</ul>
+</div>
+<div style="flex: 1; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 13px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: #6b6b6b">Neu nach dem Feedback</p>
+<div style="display: grid; grid-template-columns: repeat(3, 320px); gap: 28px 32px">
+<button type="button" onClick="{{o.O_F2Zweisprachig}}" aria-label="O – F2 zweisprachig – DE/EN im Wechsel gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 320px; height: 200px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22222); transform-origin: 0 0"><dc-import name="O_F2Zweisprachig" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">O</span><span style="font-size: 16px; line-height: 22px; color: #191919">F2 zweisprachig – DE/EN im Wechsel</span></div>
+</button>
+<button type="button" onClick="{{o.P_F2Untertitel}}" aria-label="P – F2 mit englischen Untertiteln gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 320px; height: 200px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22222); transform-origin: 0 0"><dc-import name="P_F2Untertitel" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">P</span><span style="font-size: 16px; line-height: 22px; color: #191919">F2 mit englischen Untertiteln</span></div>
+</button>
+<button type="button" onClick="{{o.Q_RasterTextfeld}}" aria-label="Q – Raster ohne Button – Text im Feld gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 320px; height: 200px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22222); transform-origin: 0 0"><dc-import name="Q_RasterTextfeld" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">Q</span><span style="font-size: 16px; line-height: 22px; color: #191919">Raster ohne Button – Text im Feld</span></div>
+</button>
+<button type="button" onClick="{{o.R_ShopZeilenWechsel}}" aria-label="R – Shop-Zeilen – Produkte wechseln gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 320px; height: 200px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22222); transform-origin: 0 0"><dc-import name="R_ShopZeilenWechsel" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">R</span><span style="font-size: 16px; line-height: 22px; color: #191919">Shop-Zeilen – Produkte wechseln</span></div>
+</button>
+<button type="button" onClick="{{o.S_ShopZeilenFahrt}}" aria-label="S – Shop-Zeilen – Produkte fahren durch gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 320px; height: 200px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22222); transform-origin: 0 0"><dc-import name="S_ShopZeilenFahrt" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">S</span><span style="font-size: 16px; line-height: 22px; color: #191919">Shop-Zeilen – Produkte fahren durch</span></div>
+</button>
+</div>
+<p style="margin: 0 0 14px; font-size: 13px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: #6b6b6b; margin-top: 36px">Zum Vergleich: vorher</p>
+<div style="display: grid; grid-template-columns: repeat(3, 320px); gap: 28px 32px">
+<button type="button" onClick="{{o.F2_FarbTakeoverSortiment}}" aria-label="F2 – Vorher: Farb-Takeover, nur Deutsch gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 320px; height: 200px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22222); transform-origin: 0 0"><dc-import name="F2_FarbTakeoverSortiment" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">F2</span><span style="font-size: 16px; line-height: 22px; color: #191919">Vorher: Farb-Takeover, nur Deutsch</span></div>
+</button>
+<button type="button" onClick="{{o.N_ProduktRaster}}" aria-label="N – Vorher: Produkt-Raster mit Button gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 320px; height: 200px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.22222); transform-origin: 0 0"><dc-import name="N_ProduktRaster" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 13px; line-height: 26px; text-align: center">N</span><span style="font-size: 16px; line-height: 22px; color: #191919">Vorher: Produkt-Raster mit Button</span></div>
+</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isBig}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 1200px">
+<div style="flex: none; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; border-bottom: 0.85px solid #191919">
+<button type="button" onClick="{{back}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M13 4L7 11L13 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>Alle Varianten</button>
+<p style="margin: 0; font-size: 18px; line-height: 24px">{{cur.badge}} · {{cur.title}}<span style="color: #6b6b6b; margin-left: 10px">{{pos}}</span></p>
+<button type="button" onClick="{{restart}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer">Neu starten</button>
+</div>
+<div style="flex: 1; position: relative; display: flex; align-items: center; justify-content: center">
+<button type="button" onClick="{{prev}}" aria-label="Vorherige Variante" style="position: absolute; left: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4L7 11L14 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff">
+<sc-if value="{{show.O_F2Zweisprachig}}" hint-placeholder-val="{{ false }}"><dc-import name="O_F2Zweisprachig" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.P_F2Untertitel}}" hint-placeholder-val="{{ false }}"><dc-import name="P_F2Untertitel" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.Q_RasterTextfeld}}" hint-placeholder-val="{{ false }}"><dc-import name="Q_RasterTextfeld" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.R_ShopZeilenWechsel}}" hint-placeholder-val="{{ false }}"><dc-import name="R_ShopZeilenWechsel" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.S_ShopZeilenFahrt}}" hint-placeholder-val="{{ false }}"><dc-import name="S_ShopZeilenFahrt" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.F2_FarbTakeoverSortiment}}" hint-placeholder-val="{{ false }}"><dc-import name="F2_FarbTakeoverSortiment" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.N_ProduktRaster}}" hint-placeholder-val="{{ false }}"><dc-import name="N_ProduktRaster" hint-size="1440px,900px"></dc-import></sc-if>
+</div>
+<button type="button" onClick="{{next}}" aria-label="Nächste Variante" style="position: absolute; right: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #191919; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4L15 11L8 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+</div>
+<div style="flex: none; height: 150px; box-sizing: border-box; padding: 14px 24px 18px; border-top: 0.85px solid #191919; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<p style="margin: 0; max-width: 1200px; font-size: 15px; line-height: 20px; color: #191919; text-align: center">{{cur.note}}</p>
+<label style="width: 760px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: #6b6b6b"><span style="min-width: 52px">{{pos}}</span><input type="range" min="1" max="7" value="{{idx1}}" onChange="{{slide}}" aria-label="Variante wählen" style="flex: 1"></label>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
+<button type="button" onClick="{{c.pick}}" title="{{c.title}}" style="height: 34px; min-width: 46px; padding: 0 12px; border: 0.85px solid #191919; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px">{{c.badge}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1920, "height": 1200}}'>
+const V = [{"id": "O_F2Zweisprachig", "badge": "O", "title": "F2 zweisprachig – DE/EN im Wechsel", "note": "Antwort auf «zu deutschlastig»: Jede Aussage erscheint zuerst auf Deutsch, dann auf Englisch – auch der Hinweis unten."}, {"id": "P_F2Untertitel", "badge": "P", "title": "F2 mit englischen Untertiteln", "note": "Antwort auf «zu deutschlastig»: Deutsch gross, Englisch als Untertitel – beide Sprachen gleichzeitig sichtbar."}, {"id": "Q_RasterTextfeld", "badge": "Q", "title": "Raster ohne Button – Text im Feld", "note": "Antwort auf «Button in den Kacheln wirkt komisch»: kein Button mehr, «Tippe, um zu stöbern» / «Tap to browse» steht direkt im Feld."}, {"id": "R_ShopZeilenWechsel", "badge": "R", "title": "Shop-Zeilen – Produkte wechseln", "note": "Antwort auf «3 Linien, pro Linie ein Shop»: Bogen33, Viadukt*3 und Memorie.ch je eine Zeile, alle Produkte wechseln gleichzeitig alle 5 s."}, {"id": "S_ShopZeilenFahrt", "badge": "S", "title": "Shop-Zeilen – Produkte fahren durch", "note": "Antwort auf «3 Linien, pro Linie ein Shop»: Die Produkte fahren langsam durch, die mittlere Zeile in Gegenrichtung."}, {"id": "F2_FarbTakeoverSortiment", "badge": "F2", "title": "Vorher: Farb-Takeover, nur Deutsch", "note": "Ausgangslage vor dem Feedback."}, {"id": "N_ProduktRaster", "badge": "N", "title": "Vorher: Produkt-Raster mit Button", "note": "Ausgangslage vor dem Feedback."}];
+class Component extends DCLogic {
+  state = { i: null };
+  componentWillUnmount() { clearTimeout(this.to); }
+  go(i) { this.setState({ i: (i + V.length) % V.length }); }
+  renderVals() {
+    const i = this.state.i, big = i !== null && i !== undefined;
+    const o = {}, show = {};
+    V.forEach((v, k) => { o[v.id] = () => this.go(k); show[v.id] = big && k === i; });
+    const cur = big ? V[i] : V[0];
+    return { isGrid: !big, isBig: big, o: o, show: show, cur: cur, pos: (big ? i + 1 : 1) + ' / ' + V.length, idx1: big ? i + 1 : 1,
+      back: () => this.setState({ i: null }),
+      prev: () => this.go(i - 1), next: () => this.go(i + 1),
+      restart: () => { const k = i; this.setState({ i: null }); clearTimeout(this.to); this.to = setTimeout(() => this.setState({ i: k }), 40); },
+      slide: (e) => this.go(Number(e.target.value) - 1),
+      chips: V.map((v, k) => ({ badge: v.badge, title: v.title, bg: k === i ? '#191919' : '#ffffff', fg: k === i ? '#ffffff' : '#191919', pick: () => this.go(k) })) };
+  }
+}
+</script>
+</body>
+</html>

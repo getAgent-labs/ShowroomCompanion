@@ -104,7 +104,13 @@ const GROUPS = [
     { id: 'J_MoebelDefilee', badge: 'J', title: 'Möbel-Defilee' },
     { id: 'K_Scheinwerfer', badge: 'K', title: 'Scheinwerfer' },
     { id: 'L_FlipWand', badge: 'L', title: 'H100-Raster (ruhig)' },
-    { id: 'N_ProduktRaster', badge: 'N', title: 'Produkt-Raster mit H100-Objekten' } ] }
+    { id: 'N_ProduktRaster', badge: 'N', title: 'Produkt-Raster mit H100-Objekten' } ] },
+  { title: 'Feedback-Runde Team: zweisprachig & Shop-Zeilen', items: [
+    { id: 'O_F2Zweisprachig', badge: 'O', title: 'F2 zweisprachig – DE/EN im Wechsel' },
+    { id: 'P_F2Untertitel', badge: 'P', title: 'F2 mit englischen Untertiteln' },
+    { id: 'Q_RasterTextfeld', badge: 'Q', title: 'Raster ohne Button – Text im Feld' },
+    { id: 'R_ShopZeilenWechsel', badge: 'R', title: 'Shop-Zeilen – Produkte wechseln' },
+    { id: 'S_ShopZeilenFahrt', badge: 'S', title: 'Shop-Zeilen – Produkte fahren durch' } ] }
 ];
 const ALL = GROUPS.flatMap((g) => g.items);
 const src = (v) => './' + v.id + '.dc.html';
