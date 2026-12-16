@@ -420,7 +420,6 @@ function renderPanel(){
     h += `<div class="inrow"><label class="pill ${S.focus==='cust'?'focus':''}"><input id="custIn" data-in="cust" value="${esc(S.custQuery)}" placeholder="Email Adresse / Kundenname" autocomplete="off" aria-label="Kunde suchen"></label><span class="circ">${ic('search',22)}</span></div>`;
     if(q){ h += `<div class="sugg" role="listbox">${hits.map((c,i)=>{const a=ADDRESSES.find(x=>x.id===c.addr);return `<button type="button" class="${i===S.hl?'hl':''}" data-a="pickCust" data-id="${c.id}"><span><span class="t1">${esc(c.name)}</span><span class="t2" style="display:block">${esc(c.email)} · ${esc(a.street)}, ${a.plz} ${esc(a.city)}</span></span></button>`;}).join('')}
       <button type="button" data-a="newCust"><span><span class="t1">+ Neuen Kunden erfassen</span><span class="t2" style="display:block">Lieferadresse mit Google-Places-Autocomplete</span></span></button></div>`; }
-    else h += `<div class="hint">${ic('info',13)} Tipp: «Keller», «Brunner», «Meier» oder «Kunz» eingeben.</div>`;
   } else {
     const c=S.customer;
     h += `<div class="cname"><div><div class="n">${esc(c.name)}</div><div class="e">${esc(c.email)}${c.phone?' · '+esc(c.phone):''}</div></div><button type="button" class="xbtn" data-a="clearCust" aria-label="Kunde entfernen">${ic('x',16)}</button></div><div class="div"></div>`;
@@ -446,8 +445,8 @@ function renderPanel(){
   // Lieferart
   const ready = S.customer && S.address && !S.editingAddr && !S.geocoding && ci.count;
   if(!ready){
-    const hint = !ci.count? 'Keine Artikel im Bereich «Kaufen».' : S.editingAddr&&S.address? 'Lieferkosten werden nach der Adresswahl automatisch neu berechnet.' : 'Zuerst Kunde mit Lieferadresse wählen – dann werden alle Lieferarten automatisch berechnet.';
-    h += `<div><div class="dd dis"><button type="button" class="ddh" disabled><span>Lieferart wählen</span>${ic('down')}</button></div><div class="hint">${ic('info',13)} ${hint}</div></div>`;
+    const hint = !ci.count? 'Keine Artikel im Bereich «Kaufen».' : S.editingAddr&&S.address? 'Lieferkosten werden nach der Adresswahl automatisch neu berechnet.' : '';
+    h += `<div><div class="dd dis"><button type="button" class="ddh" disabled><span>Lieferart wählen</span>${ic('down')}</button></div>${hint?`<div class="hint">${ic('info',13)} ${hint}</div>`:''}</div>`;
   } else if(S.ddOpen || !sel){
     h += `<div><div class="dd">${S.ddOpen?`<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('up')}</button>
       <div class="ddbody"><div class="detect">${ic('box',13)}<span>Erkannt im Warenkorb: ${ci.count} ${ci.count>1?'Stück':'Stück'}${ci.largest&&ci.largest.p?` · grösstes Objekt ${esc(short(ci.largest.p.name))} ${sorted(ci.largest.p.dims).join('×')} cm → Flash-Klasse ${ci.largest.c.label}`:''}${ci.boxes?` · ${ci.small.length} Kleinteile = ${ci.boxes} Paket${ci.boxes>1?'e':''}`:''}${ci.twoAuto?' · 2 Personen empfohlen':''}</span></div>
@@ -478,8 +477,8 @@ function renderPanel(){
     h += `</div></div>`;
   }
   h += `</div>`;
-  const canOrder = S.customer && sel && sel.total!=null;
-  h += `<div class="cta"><button type="button" class="btn dark" data-a="order" ${canOrder?'':'disabled'}>Auftrag abschliessen ${ic('send',18)}</button>${canOrder?'':`<div class="ctahint">Kunde und Lieferart wählen, um abzuschliessen</div>`}<button type="button" class="btn" data-a="pdf">PDF Offerte Schicken</button></div>`;
+  const canOrder = !!S.customer;
+  h += `<div class="cta"><button type="button" class="btn dark" data-a="order" ${canOrder?'':'disabled'}>Auftrag abschliessen ${ic('send',18)}</button>${canOrder?'':`<div class="ctahint">Kunde wählen, um abzuschliessen</div>`}<button type="button" class="btn" data-a="pdf">PDF Offerte Schicken</button></div>`;
   h += `</div>`;
   document.getElementById('panel').innerHTML = h;
 }
@@ -512,12 +511,13 @@ function renderLayer(){
       <div class="plist">${PRODUCTS.map(p=>{const inCart=S.cart.find(c=>c.id===p.id); const small=sorted(p.dims)[0]<=SMALL_MAX; return `<button type="button" class="pcard ${inCart&&!small?'in':''}" data-a="add" data-id="${p.id}"><span class="thumb"><img src="${p.img}" alt="" loading="lazy"></span><span><span class="n" style="display:block">${esc(p.name)}</span><span class="m" style="display:block">CHF ${fmt(p.price)} · ${p.dimTxt} cm · ${small?'Kleinteil':'Flash: '+classOf(p.dims).label}${!fits(p.dims,POST_MAX)?' · nicht per Post':''}${inCart?(small?' · im Warenkorb (+1)':' · im Warenkorb'):''}</span></span></button>`;}).join('')}</div></div></div>`;
   }
   if(S.modal==='order'){
-    const {res}=calc(); const sel=res[S.type];
+    const {res}=calc(); const sel=S.type&&res[S.type]&&res[S.type].ok?res[S.type]:null; const del=sel&&sel.total!=null?sel.total:0;
+    const delTxt = !sel? 'keine Lieferart gewählt' : sel.total==null? 'auf Anfrage' : chf(sel.total);
     h=`<div class="ov" data-a="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
       <div class="mhead"><h2 id="mt">Auftrag abgeschlossen</h2><button type="button" class="xbtn" data-a="closeModal" aria-label="Schliessen">${ic('x',18)}</button></div>
-      <p class="msub">Prototyp – so würde der Auftrag mit den automatisch berechneten Lieferkosten übergeben.</p>
-      <div class="lines"><div class="kv"><span class="l">Kunde</span><span>${esc(S.customer.name)}</span></div><div class="kv"><span class="l">Lieferadresse<span class="s">${esc(S.address.street)}, ${esc(S.address.plz)} ${esc(S.address.city)}</span></span><span>${COUNTRY[S.address.country]}</span></div>
-      <div class="kv"><span class="l">Artikel Kaufen (${cartInfo().count})</span><span>${chf(subtotal())}</span></div><div class="kv"><span class="l">${sel.label}</span><span>${chf(sel.total)}</span></div><div class="div" style="margin:2px 0"></div><div class="kv big"><span class="l">Total</span><span>${chf(subtotal()+sel.total)}</span></div></div>
+      <p class="msub">Prototyp – so würde der Auftrag übergeben. ${sel?'':'Ohne Lieferart: Lieferung kann später ergänzt werden (z.B. Abholung).'}</p>
+      <div class="lines"><div class="kv"><span class="l">Kunde</span><span>${esc(S.customer.name)}</span></div>${S.address?`<div class="kv"><span class="l">Lieferadresse<span class="s">${esc(S.address.street)}, ${esc(S.address.plz)} ${esc(S.address.city)}</span></span><span>${COUNTRY[S.address.country]}</span></div>`:''}
+      <div class="kv"><span class="l">Artikel Kaufen (${cartInfo().count})</span><span>${chf(subtotal())}</span></div><div class="kv"><span class="l">${sel?sel.label:'Lieferung'}</span><span>${delTxt}</span></div><div class="div" style="margin:2px 0"></div><div class="kv big"><span class="l">Total</span><span>${chf(subtotal()+del)}</span></div></div>
       <div style="margin-top:18px"><button type="button" class="btn sm dark" data-a="reset">Neuen Checkout starten</button></div></div></div>`;
   }
   if(S.toast) h+=`<div class="toast">${ic('check',16,'#fff')} ${esc(S.toast)}</div>`;
