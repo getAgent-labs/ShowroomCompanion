@@ -128,6 +128,14 @@ h1{font-size:24px;font-weight:500;text-align:center;margin:36px 0 34px}
 .btn.dark:disabled{background:#cfcfcf;border-color:#cfcfcf}
 .btn:not(.dark):hover{background:var(--sub)}
 .row2{display:flex;gap:8px}
+.cmt{display:flex;flex-direction:column;gap:6px}
+.ddbody .cmt{padding-top:12px;border-top:1px solid var(--line);margin-top:2px}
+.cmt .lr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cmt label{font-size:10px;color:var(--grey);letter-spacing:.4px}
+.cmt .gb{font-size:10px;color:var(--light);display:flex;align-items:center;gap:4px}
+.cmt textarea{border:.85px solid var(--ink);border-radius:16px;padding:10px 14px;font:inherit;font-size:14px;line-height:1.4;resize:vertical;min-height:62px;outline:0;background:#fff}
+.cmt textarea::placeholder{color:var(--light)}
+.cmt textarea:focus{border-width:1.5px;padding:9.3px 13.3px}
 .brkbox{margin-top:-2px}
 .brkh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:2px 0;font-size:13px;color:var(--muted);text-align:left}
 .brkh:hover span{text-decoration:underline;text-underline-offset:3px}
@@ -389,7 +397,7 @@ const INITIAL = () => ({
   ddOpen:false, type:null, opts:{fix:false, dispose:false}, twoOverride:null, euTariff:null,
   totalOpen:false, modal:null, helpOpen:false, lostType:null, geocoding:false,
   mode:'all', assign:{}, splitObj:null,
-  ordered:false, syncPick:0, brkOpen:false, custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
+  ordered:false, syncPick:0, brkOpen:false, comment:'', custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
 });
 let S = INITIAL();
 let manualDraft = {street:'',plz:'',city:'',country:'CH',km:''};
@@ -640,6 +648,9 @@ function renderEdit(){
     <div class="foot2"><button type="button" data-a="closeModal">Abbrechen</button><button type="button" class="pr" data-a="efSave" ${f.mode==='edit'&&!codes.length?'disabled':''}>${f.mode==='new'?'Speichern':scopeLabel}</button></div>
   </div></div>`;
 }
+function commentField(){
+  return `<div class="cmt"><div class="lr"><label for="cmtIn">KOMMENTAR</label><span class="gb">→ getBUTIK · Interner Kommentar</span></div><textarea id="cmtIn" data-in="comment" rows="2" placeholder="z.B. nur vormittags liefern, Lift vorhanden">${esc(S.comment)}</textarea></div>`;
+}
 function modeSwitch(){
   return `<div class="seg" role="group" aria-label="Lieferart gilt für"><button type="button" class="btn sm ${S.mode==='all'?'dark':''}" data-a="mode" data-k="all" aria-pressed="${S.mode==='all'}">Ganze Bestellung</button><button type="button" class="btn sm ${S.mode==='split'?'dark':''}" data-a="mode" data-k="split" aria-pressed="${S.mode==='split'}">Pro Objekt wählen</button></div>`;
 }
@@ -666,7 +677,7 @@ function splitSummary(D){
   D.groups.forEach(g=>{ const r=g.r; h+=`<button type="button" class="grp" data-a="editGroup" data-id="${g.items[0].id}"><span class="kv"><span class="l">${LABEL[g.k]}<span class="s">${g.items.map(itemName).map(esc).join(', ')}</span></span><span>${r&&r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></span></button>`; if(g.k==='flash'&&r&&r.ok) h+=`<div style="padding:2px 0 6px">${flashOptions(r, g.ci)}</div>`; });
   const openItems=S.cart.filter(c=>!S.assign[c.id]);
   if(openItems.length) h+=`<button type="button" class="grp" data-a="editGroup" data-id="${openItems[0].id}"><span class="kv"><span class="l" style="color:var(--warn)">Noch offen<span class="s">${openItems.map(itemName).map(esc).join(', ')}</span></span><span style="color:var(--warn)">wählen</span></span></button>`;
-  h+=`</div><div class="div" style="margin:0"></div><div class="kv big"><span class="l">Lieferkosten total</span><span>${D.total!=null?chf(D.total):'–'}</span></div>`;
+  h+=`</div><div class="div" style="margin:0"></div><div class="kv big"><span class="l">Lieferkosten total</span><span>${D.total!=null?chf(D.total):'–'}</span></div><div class="div" style="margin:0"></div>${commentField()}`;
   const eg=D.groups.find(g=>g.k==='eu'&&g.r&&g.r.ok); if(eg) h+= eg.r.total==null? euContact() : `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">EU-Tarif bearbeiten</button></div>`;
   return h+`</div></div>`;
 }
@@ -693,7 +704,7 @@ function renderPanel(){
     h += `<div><div class="dd dis"><button type="button" class="ddh" disabled><span>Lieferart wählen</span>${ic('down')}</button></div>${hint?`<div class="hint">${ic('info',13)} ${hint}</div>`:''}</div>`;
   } else if(S.ddOpen || (D.split ? !D.groups.length : !sel)){
     h += `<div><div class="dd">${S.ddOpen?`<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('up')}</button>
-      <div class="ddbody">${modeSwitch()}${D.split? optionsSplit() : ORDER.map(k=>{const r=res[k]; return `<button type="button" class="opt ${S.type===k?'on':''}" data-a="pickType" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span></span><span class="p">${r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></button>`;}).join('')}</div>`
+      <div class="ddbody">${modeSwitch()}${D.split? optionsSplit() : ORDER.map(k=>{const r=res[k]; return `<button type="button" class="opt ${S.type===k?'on':''}" data-a="pickType" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span></span><span class="p">${r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></button>`;}).join('')}${commentField()}</div>`
       : `<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('down')}</button>`}</div>
       ${!S.ddOpen&&S.lostType?`<div class="hint">${ic('info',13)} «${esc(S.lostType)}» ist für diese Adresse / diesen Warenkorb nicht verfügbar – bitte neu wählen.</div>`:''}</div>`;
   } else if(D.split){
@@ -703,12 +714,13 @@ function renderPanel(){
     h += sel.manual? `<span><span class="badge w">${ic('info',11)} ${sel.total==null?'Manuelle Eingabe nötig':'Manuell erfasst durch Staff'}</span></span>` : '';
     h += `<div class="div" style="margin:0"></div>`;
     if(sel.manual && sel.total==null){
-      h += euContact();
+      h += euContact() + `<div class="div" style="margin:0"></div>` + commentField();
     } else {
       if(sel.flash) h += flashOptions(sel, ci) + `<div class="div" style="margin:0"></div>`;
       h += `<div class="brkbox"><button type="button" class="brkh" data-a="brk" aria-expanded="${S.brkOpen}"><span>Berechnung (${sel.lines.length} Positionen)</span>${ic(S.brkOpen?'up':'down',16)}</button>${S.brkOpen?`<div class="lines brk">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>`:''}</div>
       <div class="kv big tot2"><span class="l">Lieferkosten</span><span>${chf(sel.total)}</span></div>`;
       if(sel.note) h += `<div class="note2 ${sel.note.w?'w':''}">${ic('info',13)}<span>${esc(sel.note.t)}</span></div>`;
+      h += `<div class="div" style="margin:0"></div>` + commentField();
       if(sel.manual) h += `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">Tarif bearbeiten</button></div>`;
     }
     h += `</div></div>`;
@@ -755,7 +767,7 @@ function renderLayer(){
       <div class="mhead"><h2 id="mt">Auftrag abgeschlossen</h2><button type="button" class="xbtn" data-a="closeModal" aria-label="Schliessen">${ic('x',18)}</button></div>
       <p class="msub">Prototyp – so würde der Auftrag übergeben. ${none?'Ohne Lieferart: Lieferung kann später ergänzt werden (z.B. Abholung).':''}</p>
       <div class="lines"><div class="kv"><span class="l">Kunde</span><span>${esc(S.customer.name)}</span></div>${S.address?`<div class="kv"><span class="l">Lieferadresse<span class="s">${esc(S.address.street)}, ${esc(S.address.plz)} ${esc(S.address.city)}</span></span><span>${COUNTRY[S.address.country]}</span></div>`:''}
-      <div class="kv"><span class="l">Artikel Kaufen (${cartInfo().count})</span><span>${chf(subtotal())}</span></div>${rows}<div class="div" style="margin:2px 0"></div><div class="kv big"><span class="l">Total</span><span>${chf(subtotal()+del)}</span></div></div>
+      <div class="kv"><span class="l">Artikel Kaufen (${cartInfo().count})</span><span>${chf(subtotal())}</span></div>${rows}<div class="div" style="margin:2px 0"></div><div class="kv big"><span class="l">Total</span><span>${chf(subtotal()+del)}</span></div>${S.comment.trim()?`<div class="kv" style="margin-top:6px"><span class="l">Interner Kommentar (getBUTIK)<span class="s" style="white-space:pre-line;color:var(--ink);font-size:13px;margin-top:4px">${esc(S.comment.trim())}</span></span></div>`:''}</div>
       <div style="margin-top:18px"><button type="button" class="btn sm dark" data-a="reset">Neuen Checkout starten</button></div></div></div>`;
   }
   if(S.modal==='edit' && S.ef) h=renderEdit();
@@ -886,6 +898,7 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('input', e=>{
   const k=e.target.dataset.in; if(!k) return; const v=e.target.value;
+  if(k==='comment'){ S.comment=v; return; }
   if(k==='cust'){ S.custQuery=v; S.focus='cust'; S.custFocus=true; S.custHint=false; render(); }
   else if(k==='ef-street'){ S.ef.street=v; S.ef.sugOpen=true; S.focus='ef-street'; renderLayer(); const el=document.querySelector('[data-in="ef-street"]'); if(el){ el.focus(); el.setSelectionRange(v.length,v.length); } }
   else if(k.startsWith('ef-')){ S.ef[k.slice(3)]=v; }
