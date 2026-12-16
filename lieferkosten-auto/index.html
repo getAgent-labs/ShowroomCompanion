@@ -292,6 +292,12 @@ const P = id => PRODUCTS.find(p=>p.id===id);
 const ADDRESSES = [
   {id:'zh-seefeld', street:'Seefeldstrasse 112', plz:'8008', city:'Zürich', country:'CH', km:4.1},
   {id:'zh-bahnhof', street:'Bahnhofstrasse 1', plz:'8001', city:'Zürich', country:'CH', km:1.6},
+  {id:'zh-badener', street:'Badenerstrasse 211', plz:'8003', city:'Zürich', country:'CH', km:2.0},
+  {id:'zh-seefeld45', street:'Seefeldstrasse 45', plz:'8008', city:'Zürich', country:'CH', km:3.6},
+  {id:'zh-raemi', street:'Rämistrasse 12', plz:'8001', city:'Zürich', country:'CH', km:2.4},
+  {id:'zh-zolliker', street:'Zollikerstrasse 88', plz:'8008', city:'Zürich', country:'CH', km:4.3},
+  {id:'zh-dufour', street:'Dufourstrasse 31', plz:'8008', city:'Zürich', country:'CH', km:3.1},
+  {id:'zh-hofacker', street:'Hofackerstrasse 8', plz:'8032', city:'Zürich', country:'CH', km:4.6},
   {id:'zh-oerlikon', street:'Schaffhauserstrasse 350', plz:'8050', city:'Zürich', country:'CH', km:5.8},
   {id:'gockhausen', street:'Dorfstrasse 10', plz:'8044', city:'Gockhausen', country:'CH', km:8.7},
   {id:'flughafen', street:'Flughofstrasse 61', plz:'8058', city:'Zürich-Flughafen', country:'CH', km:12.4},
@@ -310,19 +316,28 @@ const TAGC={B33:'#5baedd', MMR:'#f2acd2', V3:'#edba55'}, SHOPN={B33:'Bogen33', M
 const SHOPCODE={Bogen33:'B33', Memorie:'MMR', Viadukt:'V3'};
 const tagHtml = k => `<span class="tag" style="background:${TAGC[k]}">${k}</span>`;
 const A = id => ADDRESSES.find(a=>a.id===id);
-const rec = (o) => Object.assign({anrede:'', firma:'', email:'', mobile:''}, o);
+const rec = (o) => Object.assign({anrede:'', firma:'', email:'', mobile:'', kind:''}, o);
 const CUSTOMERS = [
-  {id:'c1', name:'Anna Keller', email:'anna.keller@gmx.ch', same:5, auto:1, issues:0, records:{
-    B33:rec({anrede:'Frau', email:'anna.keller@gmx.ch', mobile:'+41 79 412 33 08', a:A('zh-seefeld'), date:'11.10.2026'}),
-    MMR:rec({anrede:'Frau', email:'anna.keller@gmx.ch', mobile:'+41 79 412 33 08', a:A('zh-seefeld'), date:'11.10.2026'})}},
-  {id:'c2', name:'Marco Keller', email:'m.keller@bluewin.ch', same:3, auto:0, issues:1, records:{
-    MMR:rec({email:'m.keller@bluewin.ch', a:A('uster')})}},
-  {id:'c3', name:'Lea Brunner', email:'lea.brunner@icloud.com', same:3, auto:2, issues:2, order:['V3','B33'], records:{
-    V3:rec({anrede:'Frau', email:'lea.brunner@icloud.com', mobile:'+41 76 501 77 12', a:A('horgen'), date:'14.09.2026'}),
-    B33:rec({firma:'Studio Brunner GmbH', email:'lea.brunner@icloud.com', mobile:'+41 78 220 14 90', a:A('zh-oerlikon'), date:'02.05.2022'})}},
-  {id:'c4', name:'Thomas Meier', email:'t.meier@web.de', same:4, auto:0, issues:0, records:{
-    B33:rec({anrede:'Herr', email:'t.meier@web.de', mobile:'+49 176 4410 2290', a:A('loerrach')})}},
-  {id:'c5', name:'Sophie Kunz', email:'sophie.kunz@kunz.li', same:6, auto:0, issues:0, records:{
+  {id:'laura', name:'Laura Brunner', email:'laura.brunner@bluewin.ch', same:3, auto:2, issues:2, order:['V3','B33'], records:{
+    V3:rec({anrede:'Frau', email:'laura.brunner@bluewin.ch', mobile:'+41 79 412 33 18', a:A('zh-badener'), date:'14.09.2026'}),
+    B33:rec({firma:'Studio Brunner GmbH', email:'laura.brunner@bluewin.ch', mobile:'+41 76 555 02 41', a:A('zh-seefeld45'), date:'02.05.2022'})}},
+  {id:'marco', name:'Marco Keller', email:'marco.keller@gmx.ch', same:3, auto:0, issues:2, records:{
+    MMR:rec({email:'marco.keller@gmx.ch', a:A('zh-raemi')})}},
+  {id:'thomas', name:'Thomas Weber', email:'thomas.weber@bluewin.ch', multi:{shop:'B33', count:2}, same:4, auto:0, issues:0, order:['B33','B33+biz','MMR','V3'], records:{
+    B33:rec({kind:'Privat', anrede:'Herr', email:'thomas.weber@bluewin.ch', mobile:'+41 79 233 51 06', a:A('zh-zolliker')}),
+    'B33+biz':rec({shop:'B33', kind:'Geschäftlich', anrede:'Herr', firma:'Weber Architekten AG', email:'weber@weber-architekten.ch', mobile:'+41 44 382 17 40', a:A('zh-dufour')}),
+    MMR:rec({kind:'Privat', anrede:'Herr', email:'thomas.weber@bluewin.ch', mobile:'+41 79 233 51 06', a:A('zh-zolliker')}),
+    V3:rec({kind:'Geschäftlich', anrede:'Herr', firma:'Weber Architekten AG', email:'weber@weber-architekten.ch', mobile:'+41 44 382 17 40', a:A('zh-dufour')})}},
+  {id:'sandra', name:'Sandra Meier', email:'s.meier@sunrise.ch', same:5, auto:0, issues:1, records:{
+    B33:rec({anrede:'Frau', email:'s.meier@sunrise.ch', mobile:'+41 78 640 19 77', a:A('zh-hofacker'), date:'03.11.2026'}),
+    MMR:rec({anrede:'Frau', email:'s.meier@sunrise.ch', mobile:'+41 78 640 19 77', a:A('zh-hofacker'), date:'03.11.2026'}),
+    V3:rec({anrede:'Frau', email:'s.meier@sunrise.ch', mobile:'+41 44 381 22 10', a:A('zh-hofacker'), date:'12.01.2024'})}},
+  {id:'peter', name:'Peter Graf', email:'peter.graf@bluewin.ch', same:5, auto:1, issues:0, records:{
+    MMR:rec({anrede:'Herr', email:'peter.graf@bluewin.ch', mobile:'+41 79 318 44 02', a:A('uster')}),
+    V3:rec({anrede:'Herr', email:'peter.graf@bluewin.ch', mobile:'+41 79 318 44 02', a:A('uster')})}},
+  {id:'jonas', name:'Jonas Huber', email:'j.huber@web.de', same:4, auto:0, issues:0, records:{
+    B33:rec({anrede:'Herr', email:'j.huber@web.de', mobile:'+49 176 4410 2290', a:A('loerrach')})}},
+  {id:'sophie', name:'Sophie Kunz', email:'sophie.kunz@kunz.li', same:6, auto:0, issues:0, records:{
     B33:rec({anrede:'Frau', firma:'Kunz Interior AG', email:'sophie.kunz@kunz.li', mobile:'+423 791 22 10', a:A('vaduz')}),
     MMR:rec({anrede:'Frau', firma:'Kunz Interior AG', email:'sophie.kunz@kunz.li', mobile:'+423 791 22 10', a:A('vaduz')}),
     V3:rec({anrede:'Frau', firma:'Kunz Interior AG', email:'sophie.kunz@kunz.li', mobile:'+423 791 22 10', a:A('vaduz')})}}
@@ -366,7 +381,7 @@ const INITIAL = () => ({
   ddOpen:false, type:null, opts:{fix:false, dispose:false}, twoOverride:null, euTariff:null,
   totalOpen:false, modal:null, helpOpen:false, lostType:null, geocoding:false,
   mode:'all', assign:{}, splitObj:null,
-  custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
+  ordered:false, syncPick:0, custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
 });
 let S = INITIAL();
 let manualDraft = {street:'',plz:'',city:'',country:'CH',km:''};
@@ -541,12 +556,13 @@ function custGroups(c){
   const keys=order0.concat(Object.keys(ov).filter(k=>!order0.includes(k))); const groups=[];
   keys.forEach(k=>{ const r=Object.assign({}, c.records[k]||{}, ov[k]||{}); if(!r.a) return;
     const key=[r.a.street,r.a.plz,r.a.city,r.mobile,r.firma,r.anrede,r.email].join('|'); const g=groups.find(x=>x.key===key);
-    if(g){ if(!g.shops.includes(k)) g.shops.push(k); } else groups.push({key, rec:r, shops:[k], date: ov[k]?'heute':r.date}); });
+    const shop=r.shop||k.split('+')[0];
+    if(g){ if(!g.shops.includes(shop)) g.shops.push(shop); g.keys.push(k); } else groups.push({key, rec:r, shops:[shop], keys:[k], date: ov[k]?'heute':r.date}); });
   groups.forEach(g=>g.shops.sort((x,y)=>SHOPS.indexOf(x)-SHOPS.indexOf(y)));
   return groups;
 }
-const selIdx = gs => Math.max(0, Math.min(S.pick||0, gs.length-1));
-const chosenGroup = c => { const gs=custGroups(c); return gs[selIdx(gs)]; };
+const selIdx = gs => S.pick==null ? -1 : Math.max(0, Math.min(S.pick, gs.length-1));
+const chosenGroup = c => { const gs=custGroups(c); return gs[Math.max(0,selIdx(gs))]; };
 const isSynced = c => !c.issues || !!S.synced[c.id];
 const PEN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"/></svg>';
 const TICK = (s,w) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
@@ -557,25 +573,25 @@ function renderKunde(){
     const q=S.custQuery.trim().toLowerCase();
     const hits=CUSTOMERS.filter(x=>!q || x.name.toLowerCase().includes(q) || Object.values(x.records).some(r=>r.email.includes(q)));
     h+=`<div class="srch"><input id="custIn" data-in="cust" type="text" placeholder="Name, Email, Kontakt-ID" autocomplete="off" value="${esc(S.custQuery)}" aria-label="Kontakt suchen"><button type="button" class="go" data-a="custSearch" aria-label="Suchen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>`;
-    if(S.custFocus && !S.modal){ h+=`<div class="pop">${hits.length?'':'<p style="margin:12px 0 8px;font-size:13px;color:#757575">Keine Einträge</p>'}${hits.map(x=>`<button type="button" class="sg" data-a="pickCust" data-id="${x.id}"><span class="a">${esc(x.name)}</span><span class="b">${esc(x.email)}</span></button>`).join('')}<button type="button" class="newc" data-a="newCust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kontakt erfassen</button></div>`; }
+    if(S.custFocus && !S.modal){ h+=`<div class="pop">${hits.length?'':'<p style="margin:12px 0 8px;font-size:13px;color:#757575">Keine Einträge</p>'}${hits.map(x=>`<button type="button" class="sg" data-a="pickCust" data-id="${x.id}"><span class="a">${esc(x.name)}</span><span class="b" style="${x.multi?'color:#cf8a5c;display:flex;align-items:center;gap:4px':''}">${x.multi?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="10" rx="1.5"/><path d="M3.5 8l6.5 5 6.5-5"/><path d="M7 4h12.5A1.5 1.5 0 0121 5.5V13"/></svg>'+x.multi.count+' Konten in '+SHOPN[x.multi.shop]:esc(x.email)}</span></button>`).join('')}<button type="button" class="newc" data-a="newCust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kontakt erfassen</button></div>`; }
     h+=`</div>`;
     if(S.custHint) h+=`<p class="alert" role="alert">Zuerst Kontakt wählen.</p>`;
     return h+`</div>`;
   }
   const gs=custGroups(c), si=selIdx(gs), g=gs[si];
   const open=!S.confirmed && !S.checking, coll=S.confirmed && !S.checking;
-  h+=`<span class="who"><span class="av" aria-hidden="true">${esc(initials(custName(c)))}</span><span class="nm"><span class="n">${esc(custName(c))}</span><span class="e">${esc(g?g.rec.email||c.email:c.email)}</span></span></span>`;
+  h+=`<span class="who"><span class="av" aria-hidden="true">${esc(initials(custName(c)))}</span><span class="nm"><span class="n">${esc(custName(c))}</span><span class="e" style="${si<0?'color:#cf8a5c':''}">${esc(si<0?(c.multi?c.multi.count+' Konten in '+SHOPN[c.multi.shop]:gs.length+' verschiedene Emails'):(g?g.rec.email||c.email:c.email))}</span></span></span>`;
   if(coll) h+=`<button type="button" class="pen34" data-a="editCust" aria-label="Bearbeiten" title="Bearbeiten">${PEN}</button>`;
   if(open) h+=`<button type="button" class="x" data-a="clearCust" aria-label="Kunde entfernen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`;
   h+=`</div>`;
   if(open && S.cardPhase==='select'){
     const choice=gs.length>1; const LBL={mobile:'Mobile', firma:'Firma', anrede:'Anrede', email:'Email'};
     const vary=choice? Object.keys(LBL).filter(k=>new Set(gs.map(x=>x.rec[k]).filter(Boolean)).size>1):[];
-    h+=`<div class="sec">${gs.map((x,i)=>{ const diff=vary.filter(k=>x.rec[k]).map(k=>LBL[k]+' '+x.rec[k]).join(' · ');
-      return `<div class="ar" style="border-bottom:${i<gs.length-1?'.85px solid #e3e3e3':'0'}"><button type="button" class="pick" data-a="pickRow" data-i="${i}" ${choice?'':'disabled'} aria-pressed="${i===si}" aria-label="${esc(x.rec.a.street)}, ${esc(x.rec.a.plz)} ${esc(x.rec.a.city)} (${x.shops.map(k=>SHOPN[k]).join(', ')})">${choice?`<span class="rad" aria-hidden="true">${i===si?'<i></i>':''}</span>`:''}<span class="t"><span class="s1">${esc(x.rec.a.street)}</span><span class="s2">${esc(x.rec.a.plz)} ${esc(x.rec.a.city)}${x.rec.a.country!=='CH'?', '+COUNTRY[x.rec.a.country]:''}</span>${diff?`<span class="s3">${esc(diff)}</span>`:''}${!x.rec.anrede?'<span class="s4">Anrede fehlt</span>':''}</span></button><button type="button" class="pen" data-a="editRow" data-i="${i}" aria-label="Kontakt in ${x.shops.map(k=>SHOPN[k]).join(', ')} bearbeiten" title="Bearbeiten">${PEN}</button><span class="tags" aria-hidden="true">${x.shops.map(tagHtml).join('')}</span></div>`; }).join('')}</div>`;
+    h+=`<div class="sec">${c.multi&&gs.length>1?'<span style="padding-top:8px;font-size:12px;color:#757575">Für welches Konto ist der Auftrag?</span>':''}${gs.map((x,i)=>{ const diff=c.multi? [x.rec.firma, x.rec.email].filter(Boolean).join(' · ') : vary.filter(k=>x.rec[k]).map(k=>LBL[k]+' '+x.rec[k]).join(' · ');
+      return `<div class="ar" style="border-bottom:${i<gs.length-1?'.85px solid #e3e3e3':'0'}"><button type="button" class="pick" data-a="pickRow" data-i="${i}" ${choice?'':'disabled'} aria-pressed="${i===si}" aria-label="${esc(x.rec.a.street)}, ${esc(x.rec.a.plz)} ${esc(x.rec.a.city)} (${x.shops.map(k=>SHOPN[k]).join(', ')})">${choice?`<span class="rad" aria-hidden="true">${i===si?'<i></i>':''}</span>`:''}<span class="t"><span class="s1">${esc(c.multi?x.rec.kind:x.rec.a.street)}</span><span class="s2">${c.multi?esc(x.rec.a.street)+', ':''}${esc(x.rec.a.plz)} ${esc(x.rec.a.city)}${x.rec.a.country!=='CH'?', '+COUNTRY[x.rec.a.country]:''}</span>${diff?`<span class="s3">${esc(diff)}</span>`:''}${!x.rec.anrede?'<span class="s4">Anrede fehlt</span>':''}</span></button><button type="button" class="pen" data-a="editRow" data-i="${i}" aria-label="Kontakt in ${x.shops.map(k=>SHOPN[k]).join(', ')} bearbeiten" title="Bearbeiten">${PEN}</button><span class="tags" aria-hidden="true">${x.shops.map(tagHtml).join('')}</span></div>`; }).join('')}</div>`;
     if(S.warn) h+=`<p class="alert" role="alert">Zuerst Kontakt mit «Weiter» bestätigen.</p>`;
-    const shopsAll=new Set(gs.flatMap(x=>x.shops)); const single=shopsAll.size===1;
-    h+=`<div class="foot"><span class="cnt"></span>${!isSynced(c)&&!single?`<button type="button" class="b34" data-a="sync">Abgleichen</button>`:''}<button type="button" class="b34 dark" data-a="weiter">Weiter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+    const shopsAll=new Set(gs.flatMap(x=>x.shops)); const single=!c.multi && shopsAll.size===1;
+    h+=`<div class="foot"><span class="cnt"></span>${!isSynced(c)&&!single&&gs.length>1?`<button type="button" class="b34" data-a="sync">Abgleichen</button>`:''}<button type="button" class="b34 dark" data-a="weiter" ${si<0?'disabled style="background:#bdbdbd;border-color:#bdbdbd"':''}>Weiter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
   }
   if(open && S.cardPhase==='analyze'){
     const has=new Set(gs.flatMap(x=>x.shops));
@@ -595,7 +611,7 @@ function renderKunde(){
       <div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="b38" data-a="saveAll">${all?'In allen Shops aktualisieren':'In allen Shops speichern'}</button><button type="button" class="b38 dark" data-a="finishOnly">Abschliessen</button></div>`;
   }
   if(S.checking) h+=`<div class="checking" role="status"><span class="gc">${TICK(24,1.8)}</span><span style="font-size:14px;color:#2f7a33">${esc(S.checking)}</span></div>`;
-  if(coll && g) h+=`<div class="coll"><span class="gdot" aria-hidden="true">${TICK(12,2.6)}</span><span style="flex:1;min-width:0;font-size:14px;line-height:19px">${esc(g.rec.a.street)}, ${esc(g.rec.a.plz)} ${esc(g.rec.a.city)}${g.rec.a.country!=='CH'?', '+COUNTRY[g.rec.a.country]:''}${S.geocoding?' <span class="pulse" style="font-size:11px;color:#a6a6a6">· Google Maps …</span>':''}</span></div>`;
+  if(coll && g) h+=`<div class="coll"><span class="gdot" aria-hidden="true">${TICK(12,2.6)}</span><span style="flex:1;min-width:0;font-size:14px;line-height:19px">${c.multi&&g.rec.kind?esc(g.rec.kind)+' · ':''}${esc(g.rec.a.street)}, ${esc(g.rec.a.plz)} ${esc(g.rec.a.city)}${g.rec.a.country!=='CH'?', '+COUNTRY[g.rec.a.country]:''}${S.geocoding?' <span class="pulse" style="font-size:11px;color:#a6a6a6">· Google Maps …</span>':''}</span></div>`;
   return h+`</div>`;
 }
 function renderEdit(){
@@ -692,7 +708,7 @@ function renderPanel(){
     h += `</div></div>`;
   }
   h += `</div>`;
-  h += `<div class="cta"><button type="button" class="btn dark" data-a="order" style="height:${S.confirmed?'48px':'40px'};transition:height .2s ease">Auftrag abschliessen ${ic('send',18)}</button><button type="button" class="btn" data-a="pdf">PDF Offerte Schicken</button></div>`;
+  h += `<div class="cta"><button type="button" class="btn dark" data-a="order" style="height:${S.confirmed?'48px':'40px'};transition:height .2s ease,background .2s ease;${S.ordered?'background:#439143;border-color:#439143':''}">${S.ordered?TICK(18,2)+' Auftrag abgeschlossen':'Auftrag abschliessen '+ic('send',18)}</button><button type="button" class="btn" data-a="pdf">PDF Offerte Schicken</button></div>`;
   h += `</div>`;
   document.getElementById('panel').innerHTML = h;
 }
@@ -737,11 +753,20 @@ function renderLayer(){
       <div style="margin-top:18px"><button type="button" class="btn sm dark" data-a="reset">Neuen Checkout starten</button></div></div></div>`;
   }
   if(S.modal==='edit' && S.ef) h=renderEdit();
+  if(S.modal==='sync'){ const c=baseCust(); const gs=custGroups(c);
+    h=`<div class="ov2" data-a="closeModal"><div class="m2" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+      <button type="button" class="cls" data-a="closeModal" aria-label="Schliessen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div><h2 id="mt">Für alle 3 Shops abgleichen</h2></div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:-8px">${c.issues?`<div class="flag" style="display:flex;align-items:center;gap:8px;min-height:30px;padding:0 10px;border-radius:10px;font-size:12px;background:#ffebdd;color:#a84a0c"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.1"/></svg><span>${c.issues} ${c.issues===1?'Punkt':'Punkte'} zu klären</span></div>`:''}</div>
+      <div role="group" aria-label="Welcher Kontakt soll in allen Shops gelten?" style="display:flex;flex-direction:column"><span style="font-size:12px;color:#757575;padding-bottom:2px">Welcher Kontakt soll in allen Shops gelten?</span>
+      ${gs.map((g,k)=>`<button type="button" data-a="syncPick" data-i="${k}" aria-pressed="${S.syncPick===k}" style="width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:.85px solid #e3e3e3;text-align:left"><span aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;border-radius:999px;border:.85px solid #191919;display:flex;align-items:center;justify-content:center">${S.syncPick===k?'<span style="width:10px;height:10px;border-radius:999px;background:#191919"></span>':''}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;line-height:20px">${esc(g.rec.a.street)}, ${esc(g.rec.a.plz)} ${esc(g.rec.a.city)}</span><span style="font-size:12px;line-height:16px;color:#757575">${[g.shops.map(x=>SHOPN[x]).join(', ')+(g.date?' · '+g.date:''), g.rec.mobile?'Mobile '+esc(g.rec.mobile):''].filter(Boolean).join(' · ')}</span></span></button>`).join('')}</div>
+      <div class="foot2"><button type="button" data-a="closeModal">Zurück</button><button type="button" class="pr" style="flex:1" data-a="syncSave">Speichern</button></div>
+    </div></div>`; }
   if(S.toast) h+=`<div class="toast">${ic('check',16,'#fff')} ${esc(S.toast)}</div>`;
   L.innerHTML=h;
   const help=document.getElementById('help');
   help.innerHTML = `${S.helpOpen?`<div class="helpcard" role="dialog" aria-label="Testanleitung"><h3>So testest du den Prototyp</h3>
-    <ul><li>Kontakt suchen (z.B. «Keller», «Brunner»), Shop-Kontakt wählen, «Weiter» → «Abschliessen» oder «In allen Shops speichern».</li><li>Danach <b>Lieferart wählen</b>: alle Preise sind schon berechnet – ganze Bestellung oder pro Objekt.</li><li>Adresse ändern: Stift → «Strasse» mit Google-Places-Vorschlägen (z.B. «Uster», «Bern», «Lörrach»).</li><li>Links Produkte hinzufügen oder entfernen: die Preise passen sich sofort an.</li><li>Ausland → nur EU / Ausland, Kontakt oder Tarif manuell.</li></ul>
+    <ul><li>Kontakt suchen (z.B. «Laura», «Marco», «Thomas», «Sandra», «Peter»), Shop-Kontakt wählen, «Weiter» → «Abschliessen» oder «In allen Shops speichern».</li><li>Danach <b>Lieferart wählen</b>: alle Preise sind schon berechnet – ganze Bestellung oder pro Objekt.</li><li>Adresse ändern: Stift → «Strasse» mit Google-Places-Vorschlägen (z.B. «Uster», «Bern», «Lörrach»).</li><li>Links Produkte hinzufügen oder entfernen: die Preise passen sich sofort an.</li><li>Ausland → nur EU / Ausland, Kontakt oder Tarif manuell.</li></ul>
     <span class="lab">SCHNELL-ADRESSEN (KUNDE WIRD GESETZT)</span><div class="quick">${[['zh-seefeld','Zürich Seefeld'],['flughafen','Flughafen (Z3)'],['uster','Uster (Z5)'],['wermatswil','Wermatswil (via Uster)'],['bern','Bern'],['vaduz','Vaduz FL'],['loerrach','Lörrach DE']].map(([id,l])=>`<button type="button" data-a="quick" data-id="${id}">${l}</button>`).join('')}</div>
     <div class="hint" style="padding:10px 0 0">${ic('info',13)} Adressen, Distanzen und Geocoding sind Demo-Daten. Im Produkt kommen sie von Google Maps. Regeln: SCD-135 + SCD-234.</div></div>`:''}
     <button type="button" class="helpbtn" data-a="help" aria-expanded="${S.helpOpen}">${ic('help',18)} Testanleitung</button>`;
@@ -770,16 +795,18 @@ function revalidateType(){
 let timers=[]; function clearTimers(){ timers.forEach(clearTimeout); timers=[]; } function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
 function selectCustomer(id){
   clearTimers(); S.custId=id; const c=baseCust();
-  Object.assign(S,{customer:{name:custName(c), email:c.email, phone:''}, custQuery:'', custFocus:false, focus:null, pick:0, cardPhase:'select', confirmed:false, checking:'', custHint:false, warn:false, address:null, type:null, assign:{}, ddOpen:false, euTariff:null, lostType:null});
+  Object.assign(S,{customer:{name:custName(c), email:c.email, phone:''}, custQuery:'', custFocus:false, focus:null, pick:(c.multi&&custGroups(c).length>1)?null:0, cardPhase:'select', confirmed:false, checking:'', custHint:false, warn:false, address:null, type:null, assign:{}, ddOpen:false, euTariff:null, lostType:null});
 }
-function saveAllShops(c){ const g=chosenGroup(c); const r=Object.assign({}, g.rec); S.recOv[c.id]={B33:r, MMR:r, V3:r}; S.synced[c.id]=true; S.pick=0; }
+function saveAllShops(c){ const g=chosenGroup(c); const r=Object.assign({}, g.rec); delete r.shop;
+  if(c.multi){ const ov=Object.assign({}, S.recOv[c.id]||{}); SHOPS.filter(k=>!g.shops.includes(k)).forEach(k=>{ ov[k+'+'+(r.kind||'acct')]=Object.assign({}, r, {shop:k}); }); S.recOv[c.id]=ov; S.synced[c.id]=true; S.pick=custGroups(c).findIndex(x=>x.rec.kind===r.kind&&x.rec.a.street===r.a.street); return; }
+  S.recOv[c.id]={B33:r, MMR:r, V3:r}; S.synced[c.id]=true; S.pick=0; }
 function finalize(text){
   const c=baseCust(); const g=chosenGroup(c); clearTimers(); S.cardPhase='select'; S.checking=text; S.warn=false; render();
   later(()=>{ S.checking=''; S.confirmed=true; S.customer={name:custName(c), email:g.rec.email||c.email, phone:g.rec.mobile||''}; setAddress(g.rec.a); }, 900);
 }
 function openEdit(c, g, row){
   const nm=custName(c).split(' '); const r=g?g.rec:{};
-  S.ef={mode:'edit', row, anrede:r.anrede||'', first:nm[0]||'', last:nm.slice(1).join(' '), firma:r.firma||'', email:r.email||c.email, mobile:r.mobile||'', street:r.a?r.a.street:'', plz:r.a?r.a.plz:'', city:r.a?r.a.city:'', a:r.a||null,
+  S.ef={mode:'edit', row, keys:g?g.keys:null, kind:r.kind||'', anrede:r.anrede||'', first:nm[0]||'', last:nm.slice(1).join(' '), firma:r.firma||'', email:r.email||c.email, mobile:r.mobile||'', street:r.a?r.a.street:'', plz:r.a?r.a.plz:'', city:r.a?r.a.city:'', a:r.a||null,
     scope: row&&g? {B33:g.shops.includes('B33'), MMR:g.shops.includes('MMR'), V3:g.shops.includes('V3')} : {B33:true,MMR:true,V3:true}, err:false};
   S.modal='edit';
 }
@@ -790,8 +817,10 @@ function saveEdit(){
   const name=(f.first+' '+f.last).trim();
   if(f.mode==='new'){ S.tmpCust={id:'tmp', name, email:r.email, same:0, auto:0, issues:0, records:{B33:r, MMR:r, V3:r}}; selectCustomer('tmp'); S.modal=null; S.ef=null; finalize('Kontakt bereit'); return true; }
   const c=baseCust(); S.nameOv[c.id]=name; const codes=SHOPS.filter(k=>f.scope[k]);
-  const ov=Object.assign({}, S.recOv[c.id]||{}); codes.forEach(k=>{ ov[k]=r; }); S.recOv[c.id]=ov; S.modal=null; S.ef=null;
-  if(codes.length===3){ S.synced[c.id]=true; S.pick=0; finalize('Kontakt bereit'); return true; }
+  const ov=Object.assign({}, S.recOv[c.id]||{});
+  codes.forEach(k=>{ if(c.multi){ r.kind=f.kind; const key=(f.keys||[]).find(x=>x.split('+')[0]===k) || (k+'+'+(f.kind||'acct')); ov[key]=Object.assign({}, r, {shop:k}); } else ov[k]=r; });
+  S.recOv[c.id]=ov; S.modal=null; S.ef=null;
+  if(codes.length===3 && !c.multi){ S.synced[c.id]=true; S.pick=0; finalize('Kontakt bereit'); return true; }
   S.cardPhase='select'; return false;
 }
 function toast(t){ S.toast=t; renderLayer(); clearTimeout(toast._t); toast._t=setTimeout(()=>{S.toast=null; renderLayer();},2200); }
@@ -832,17 +861,19 @@ document.addEventListener('click', e=>{
     case 'editRow': { const c=baseCust(); const g=custGroups(c)[+t.dataset.i]; openEdit(c,g,true); break; }
     case 'weiter': clearTimers(); S.cardPhase='final'; S.warn=false; break;
     case 'sync': clearTimers(); S.cardPhase='analyze'; S.checkStep=0; [1,2,3].forEach(k=>later(()=>{S.checkStep=k; render();},400*k)); later(()=>{S.cardPhase='result'; render();},400*3+350); break;
-    case 'adjust': { const c=baseCust(); openEdit(c, custGroups(c)[0], false); break; }
-    case 'accept': { const c=baseCust(); S.pick=0; saveAllShops(c); finalize('Kontakt in allen Shops gespeichert'); return; }
-    case 'saveAll': { const c=baseCust(); saveAllShops(c); finalize('Kontakt in allen Shops gespeichert'); return; }
-    case 'finishOnly': finalize('Kontakt übernommen'); return;
+    case 'adjust': S.syncPick=0; S.modal='sync'; break;
+    case 'syncPick': S.syncPick=+t.dataset.i; break;
+    case 'syncSave': { const c=baseCust(); S.pick=S.syncPick; S.modal=null; saveAllShops(c); finalize('Kontakt bereit'); return; }
+    case 'accept': { const c=baseCust(); S.pick=0; saveAllShops(c); finalize('Kontakt bereit'); return; }
+    case 'saveAll': { const c=baseCust(); saveAllShops(c); finalize('Kontakt bereit'); return; }
+    case 'finishOnly': finalize('Kontakt bereit'); return;
     case 'editCust': S.confirmed=false; S.cardPhase='select'; break;
     case 'efAnrede': S.ef.anrede=t.dataset.k; break;
     case 'efScope': S.ef.scope[t.dataset.k]=!S.ef.scope[t.dataset.k]; break;
     case 'efPick': { const a=A(id); Object.assign(S.ef,{a, street:a.street, plz:a.plz, city:a.city, sugOpen:false}); S.focus=null; break; }
     case 'efSave': if(saveEdit()) return; break;
-    case 'order': if(!S.custId){ S.custHint=true; } else if(!S.confirmed){ S.warn=true; S.cardPhase='select'; } else S.modal='order'; break;
-    case 'quick': { const ex=CUSTOMERS.find(c=>Object.values(c.records).some(r=>r.a.id===id)); if(ex){ selectCustomer(ex.id); S.pick=Math.max(0,custGroups(ex).findIndex(g=>g.rec.a.id===id)); } else { S.tmpCust={id:'tmp', name:'Testkunde', email:'test@h100.ch', same:3, auto:0, issues:0, records:{B33:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)}), MMR:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)}), V3:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)})}}; selectCustomer('tmp'); } S.helpOpen=false; finalize('Kontakt übernommen'); return; }
+    case 'order': if(S.ordered) break; if(!S.custId){ S.custHint=true; } else if(!S.confirmed){ S.warn=true; S.cardPhase='select'; } else { S.ordered=true; render(); later(()=>{ S.modal='order'; render(); },700); return; } break;
+    case 'quick': { const ex=CUSTOMERS.find(c=>!c.multi&&Object.values(c.records).some(r=>r.a.id===id)); if(ex){ selectCustomer(ex.id); S.pick=Math.max(0,custGroups(ex).findIndex(g=>g.rec.a.id===id)); } else { S.tmpCust={id:'tmp', name:'Testkunde', email:'test@h100.ch', same:3, auto:0, issues:0, records:{B33:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)}), MMR:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)}), V3:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)})}}; selectCustomer('tmp'); } S.helpOpen=false; finalize('Kontakt bereit'); return; }
   }
   render();
 });
