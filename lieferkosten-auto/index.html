@@ -487,11 +487,12 @@ function calc(items=S.cart){
       lines: tariff==null?null:[['Verpackung', R.euPackaging],['Tarif (manuell)', tariff]],
       note:{t:'Zoll-/Frachtpapiere ausfüllen'}};
   })();
+  res.comment={label:'Kommentar', ok:true, total:0, comment:true, short:'gemäss Kommentar', lines:[]};
   return {res, ci};
 }
-const ORDER=['oneMan','twoMan','flash','post','eu'];
+const ORDER=['oneMan','twoMan','flash','post','eu','comment'];
 function short(n){ return n.split(',')[0]; }
-const LABEL={oneMan:'1-Mann Lieferung', twoMan:'2-Mann Lieferung', flash:'Flash Lieferung', post:'Postversand (CH)', eu:'EU / Ausland'};
+const LABEL={comment:'Kommentar', oneMan:'1-Mann Lieferung', twoMan:'2-Mann Lieferung', flash:'Flash Lieferung', post:'Postversand (CH)', eu:'EU / Ausland'};
 const itemName = c => short(P(c.id).name)+(c.qty>1?` (${c.qty})`:'');
 function splitGroups(){
   return ORDER.map(k=>{ const items=S.cart.filter(c=>S.assign[c.id]===k); if(!items.length) return null; return {k, items, r:calc(items).res[k], ci:cartInfo(items)}; }).filter(Boolean);
@@ -561,7 +562,6 @@ function renderCart(){
   </div>
   <div class="group res"><div class="ghead"><span class="gtitle">${ic('cal',28)} Reservieren</span><span class="chips"><span class="chipbtn">Zeitraum ${ic('down',14)}</span></span></div>
     ${S.reserved.map(c=>item(c,'res')).join('')}
-    <div class="resnote">${ic('info',14)} Reservierte Objekte fliessen nicht in die Lieferkosten ein.</div>
   </div>`;
 }
 
@@ -648,6 +648,7 @@ function renderEdit(){
     <div class="foot2"><button type="button" data-a="closeModal">Abbrechen</button><button type="button" class="pr" data-a="efSave" ${f.mode==='edit'&&!codes.length?'disabled':''}>${f.mode==='new'?'Speichern':scopeLabel}</button></div>
   </div></div>`;
 }
+const priceTxt = (r, inc) => !r.ok ? '—' : r.comment ? '' : (r.total==null||r.price===null) ? 'auf Anfrage' : (inc&&r.inc?'+ ':'')+chf(r.price!=null?r.price:r.total);
 function commentField(){
   return `<div class="cmt"><div class="lr"><label for="cmtIn">KOMMENTAR</label><span class="gb">→ getBUTIK · Interner Kommentar</span></div><textarea id="cmtIn" data-in="comment" rows="2" placeholder="z.B. nur vormittags liefern, Lift vorhanden">${esc(S.comment)}</textarea></div>`;
 }
@@ -657,7 +658,7 @@ function modeSwitch(){
 function optionsSplit(){
   const id=S.splitObj, o=splitOptions(id);
   let h=`<div class="objsel"><label for="objSel">OBJEKT</label><select id="objSel" data-in="obj">${S.cart.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(itemName(c))} – ${S.assign[c.id]?LABEL[S.assign[c.id]]:'noch offen'}</option>`).join('')}</select></div>`;
-  h += ORDER.map(k=>{const r=o[k]; if(!r) return ''; const on=S.assign[id]===k; return `<button type="button" class="opt ${on?'on':''}" data-a="assign" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span></span><span class="p">${r.ok?(r.price==null?'auf Anfrage':(r.inc?'+ ':'')+chf(r.price)):'—'}</span></button>`;}).join('');
+  h += ORDER.map(k=>{const r=o[k]; if(!r) return ''; const on=S.assign[id]===k; return `<button type="button" class="opt ${on?'on':''}" data-a="assign" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span></span><span class="p">${priceTxt(r,true)}</span></button>${k==='comment'&&on?`<div style="padding:0 0 12px">${commentField()}</div>`:''}`;}).join('');
   const open=S.cart.filter(c=>!S.assign[c.id]).length;
   if(S.cart.some(c=>S.assign[c.id])) h += `<div style="text-align:right;padding-top:8px"><button type="button" class="lnk g" data-a="dd">Übersicht</button></div>`;
   return h;
@@ -674,10 +675,10 @@ function euContact(){
 function splitSummary(D){
   let h=`<div class="dd"><button type="button" class="ddh" data-a="dd"><span>Lieferart · pro Objekt</span><span class="r">${D.total!=null?chf(D.total):'–'} ${ic('down')}</span></button><div class="sel">`;
   h+=`${D.open?`<span><span class="badge w">${ic('info',11)} ${D.open} Objekt${D.open>1?'e':''} ohne Lieferart</span></span>`:''}<div class="div" style="margin:0"></div><div class="lines">`;
-  D.groups.forEach(g=>{ const r=g.r; h+=`<button type="button" class="grp" data-a="editGroup" data-id="${g.items[0].id}"><span class="kv"><span class="l">${LABEL[g.k]}<span class="s">${g.items.map(itemName).map(esc).join(', ')}</span></span><span>${r&&r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></span></button>`; if(g.k==='flash'&&r&&r.ok) h+=`<div style="padding:2px 0 6px">${flashOptions(r, g.ci)}</div>`; });
+  D.groups.forEach(g=>{ const r=g.r; h+=`<button type="button" class="grp" data-a="editGroup" data-id="${g.items[0].id}"><span class="kv"><span class="l">${LABEL[g.k]}<span class="s">${g.items.map(itemName).map(esc).join(', ')}</span></span><span>${r&&r.ok?(r.comment?'':(r.total!=null?chf(r.total):'auf Anfrage')):'—'}</span></span></button>`; if(g.k==='flash'&&r&&r.ok) h+=`<div style="padding:2px 0 6px">${flashOptions(r, g.ci)}</div>`; if(g.k==='comment') h+=`<div style="padding:2px 0 6px">${commentField()}</div>`; });
   const openItems=S.cart.filter(c=>!S.assign[c.id]);
   if(openItems.length) h+=`<button type="button" class="grp" data-a="editGroup" data-id="${openItems[0].id}"><span class="kv"><span class="l" style="color:var(--warn)">Noch offen<span class="s">${openItems.map(itemName).map(esc).join(', ')}</span></span><span style="color:var(--warn)">wählen</span></span></button>`;
-  h+=`</div><div class="div" style="margin:0"></div><div class="kv big"><span class="l">Lieferkosten total</span><span>${D.total!=null?chf(D.total):'–'}</span></div><div class="div" style="margin:0"></div>${commentField()}`;
+  h+=`</div><div class="div" style="margin:0"></div><div class="kv big"><span class="l">Lieferkosten total</span><span>${D.total!=null?chf(D.total):'–'}</span></div>`;
   const eg=D.groups.find(g=>g.k==='eu'&&g.r&&g.r.ok); if(eg) h+= eg.r.total==null? euContact() : `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">EU-Tarif bearbeiten</button></div>`;
   return h+`</div></div>`;
 }
@@ -690,7 +691,7 @@ function renderPanel(){
   let h = '';
   // TOTAL
   h += `<div class="card tot"><button type="button" class="totrow" data-a="total" aria-expanded="${S.totalOpen}"><span>TOTAL</span><span class="r">${fmt(total)} ${ic(S.totalOpen?'up':'down')}</span></button>
-    <div class="totsub">${delivery!=null?`inkl. Lieferung CHF ${fmt(delivery)}${D.pending?' + Ausland auf Anfrage':''}${D.open?` · ${D.open} Objekt${D.open>1?'e':''} ohne Lieferart`:''}`: S.address? (D.pending?'zzgl. Lieferung (auf Anfrage)':'zzgl. Lieferung'):''}</div>
+    <div class="totsub">${(!D.split&&sel&&sel.comment)?'Lieferung gemäss Kommentar':delivery!=null?`inkl. Lieferung CHF ${fmt(delivery)}${D.pending?' + Ausland auf Anfrage':''}${D.open?` · ${D.open} Objekt${D.open>1?'e':''} ohne Lieferart`:''}`: S.address? (D.pending?'zzgl. Lieferung (auf Anfrage)':'zzgl. Lieferung'):''}</div>
     ${S.totalOpen?`<div class="totbreak"><div class="kv"><span class="l">Artikel Kaufen (${ci.count})</span><span>${chf(subtotal())}</span></div><div class="kv"><span class="l">Lieferung${D.split?' · pro Objekt':(sel?' · '+sel.label:'')}</span><span>${delivery!=null?chf(delivery):'–'}</span></div><div class="kv muted"><span class="l">Reservierungen (nicht im Total)</span><span>${S.reserved.length}</span></div></div>`:''}
   </div>`;
   // Completion
@@ -704,23 +705,24 @@ function renderPanel(){
     h += `<div><div class="dd dis"><button type="button" class="ddh" disabled><span>Lieferart wählen</span>${ic('down')}</button></div>${hint?`<div class="hint">${ic('info',13)} ${hint}</div>`:''}</div>`;
   } else if(S.ddOpen || (D.split ? !D.groups.length : !sel)){
     h += `<div><div class="dd">${S.ddOpen?`<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('up')}</button>
-      <div class="ddbody">${modeSwitch()}${D.split? optionsSplit() : ORDER.map(k=>{const r=res[k]; return `<button type="button" class="opt ${S.type===k?'on':''}" data-a="pickType" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span></span><span class="p">${r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></button>`;}).join('')}${commentField()}</div>`
+      <div class="ddbody">${modeSwitch()}${D.split? optionsSplit() : ORDER.map(k=>{const r=res[k]; return `<button type="button" class="opt ${S.type===k?'on':''}" data-a="pickType" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span></span><span class="p">${priceTxt(r)}</span></button>`;}).join('')}</div>`
       : `<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('down')}</button>`}</div>
       ${!S.ddOpen&&S.lostType?`<div class="hint">${ic('info',13)} «${esc(S.lostType)}» ist für diese Adresse / diesen Warenkorb nicht verfügbar – bitte neu wählen.</div>`:''}</div>`;
   } else if(D.split){
     h += splitSummary(D);
   } else {
-    h += `<div class="dd"><button type="button" class="ddh" data-a="dd"><span style="display:flex;align-items:center;gap:8px"><span class="opt on" style="padding:0;border:0;width:auto"><span class="rad"></span></span>${sel.label}</span><span class="r">${sel.total!=null?chf(sel.total):'auf Anfrage'} ${ic('down')}</span></button><div class="sel">`;
+    h += `<div class="dd"><button type="button" class="ddh" data-a="dd"><span style="display:flex;align-items:center;gap:8px"><span class="opt on" style="padding:0;border:0;width:auto"><span class="rad"></span></span>${sel.label}</span><span class="r">${sel.comment?'':(sel.total!=null?chf(sel.total):'auf Anfrage')} ${ic('down')}</span></button><div class="sel">`;
     h += sel.manual? `<span><span class="badge w">${ic('info',11)} ${sel.total==null?'Manuelle Eingabe nötig':'Manuell erfasst durch Staff'}</span></span>` : '';
-    h += `<div class="div" style="margin:0"></div>`;
-    if(sel.manual && sel.total==null){
-      h += euContact() + `<div class="div" style="margin:0"></div>` + commentField();
+    if(!sel.comment) h += `<div class="div" style="margin:0"></div>`;
+    if(sel.comment){
+      h += commentField();
+    } else if(sel.manual && sel.total==null){
+      h += euContact();
     } else {
       if(sel.flash) h += flashOptions(sel, ci) + `<div class="div" style="margin:0"></div>`;
       h += `<div class="brkbox"><button type="button" class="brkh" data-a="brk" aria-expanded="${S.brkOpen}"><span>Berechnung (${sel.lines.length} Positionen)</span>${ic(S.brkOpen?'up':'down',16)}</button>${S.brkOpen?`<div class="lines brk">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>`:''}</div>
       <div class="kv big tot2"><span class="l">Lieferkosten</span><span>${chf(sel.total)}</span></div>`;
       if(sel.note) h += `<div class="note2 ${sel.note.w?'w':''}">${ic('info',13)}<span>${esc(sel.note.t)}</span></div>`;
-      h += `<div class="div" style="margin:0"></div>` + commentField();
       if(sel.manual) h += `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">Tarif bearbeiten</button></div>`;
     }
     h += `</div></div>`;
@@ -760,8 +762,8 @@ function renderLayer(){
   }
   if(S.modal==='order'){
     const D=deliveryInfo(); const del=D.total||0; let rows; const none = D.split? !D.groups.length : !D.sel;
-    if(D.split){ rows = D.groups.map(g=>`<div class="kv"><span class="l">${LABEL[g.k]}<span class="s">${g.items.map(itemName).map(esc).join(', ')}</span></span><span>${g.r&&g.r.ok&&g.r.total!=null?chf(g.r.total):'auf Anfrage'}</span></div>`).join('') + (D.open?`<div class="kv"><span class="l">Ohne Lieferart</span><span>${D.open} Objekt${D.open>1?'e':''}</span></div>`:''); }
-    else { const sel=D.sel; rows=`<div class="kv"><span class="l">${sel?sel.label:'Lieferung'}</span><span>${!sel?'keine Lieferart gewählt':sel.total==null?'auf Anfrage':chf(sel.total)}</span></div>`; }
+    if(D.split){ rows = D.groups.map(g=>`<div class="kv"><span class="l">${LABEL[g.k]}<span class="s">${g.items.map(itemName).map(esc).join(', ')}</span></span><span>${g.k==='comment'?'gemäss Kommentar':g.r&&g.r.ok&&g.r.total!=null?chf(g.r.total):'auf Anfrage'}</span></div>`).join('') + (D.open?`<div class="kv"><span class="l">Ohne Lieferart</span><span>${D.open} Objekt${D.open>1?'e':''}</span></div>`:''); }
+    else { const sel=D.sel; rows=`<div class="kv"><span class="l">${sel?(sel.comment?'Lieferung':sel.label):'Lieferung'}</span><span>${!sel?'keine Lieferart gewählt':sel.comment?'gemäss Kommentar':sel.total==null?'auf Anfrage':chf(sel.total)}</span></div>`; }
     if(none && D.split) rows=`<div class="kv"><span class="l">Lieferung</span><span>keine Lieferart gewählt</span></div>`;
     h=`<div class="ov" data-a="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
       <div class="mhead"><h2 id="mt">Auftrag abgeschlossen</h2><button type="button" class="xbtn" data-a="closeModal" aria-label="Schliessen">${ic('x',18)}</button></div>
@@ -847,6 +849,7 @@ document.addEventListener('click', e=>{
   const t=e.target.closest('[data-a]'); if(!t) return;
   if(t.dataset.a==='closeModal' && (t.classList.contains('ov')||t.classList.contains('ov2')) && e.target.closest('[data-stop]')) return;
   const a=t.dataset.a, id=t.dataset.id;
+  if(S.focus==='comment') S.focus=null;
   switch(a){
     case 'inc': { const c=S.cart.find(x=>x.id==id); c.qty++; revalidateType(); break; }
     case 'dec': { const c=S.cart.find(x=>x.id==id); if(c.qty>1) c.qty--; else S.cart=S.cart.filter(x=>x.id!=id); revalidateType(); break; }
@@ -857,12 +860,12 @@ document.addEventListener('click', e=>{
     case 'manualSave': { const d=manualDraft; S.modal=null; setAddress({id:'manual',street:d.street,plz:d.plz.trim(),city:d.city,country:d.country,km:parseFloat(String(d.km).replace(',','.'))||0,manual:true}); return; }
     case 'dd': S.ddOpen=!S.ddOpen; S.lostType=null; break;
     case 'brk': S.brkOpen=!S.brkOpen; break;
-    case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; break;
+    case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; if(S.type==='comment') S.focus='comment'; break;
     case 'mode': { const m=t.dataset.k; if(m===S.mode) break;
       if(m==='split'){ S.assign={}; if(S.type) S.cart.forEach(c=>S.assign[c.id]=S.type); S.splitObj=(S.cart.find(c=>!S.assign[c.id])||S.cart[0]||{}).id; }
       else { const ks=[...new Set(S.cart.map(c=>S.assign[c.id]))]; S.type = ks.length===1&&ks[0]? ks[0] : null; const {res}=calc(); if(S.type&&!(res[S.type]&&res[S.type].ok)) S.type=null; }
       S.mode=m; S.ddOpen=true; S.lostType=null; break; }
-    case 'assign': { S.assign[S.splitObj]=t.dataset.k; S.lostType=null; const next=S.cart.find(c=>!S.assign[c.id]); if(next) S.splitObj=next.id; else S.ddOpen=false; break; }
+    case 'assign': { S.assign[S.splitObj]=t.dataset.k; S.lostType=null; if(t.dataset.k==='comment'){ S.focus='comment'; break; } const next=S.cart.find(c=>!S.assign[c.id]); if(next) S.splitObj=next.id; else S.ddOpen=false; break; }
     case 'editGroup': S.splitObj=+id; S.ddOpen=true; break;
     case 'opt': S.opts[t.dataset.k]=!S.opts[t.dataset.k]; break;
     case 'two': { const ci=S.mode==='split'? cartInfo(S.cart.filter(c=>S.assign[c.id]==='flash')) : cartInfo(); const cur=twoPersons(ci); S.twoOverride = (!cur===!!ci.twoAuto)? null : !cur; break; }
