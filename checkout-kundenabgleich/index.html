@@ -308,6 +308,73 @@ Möbelhaus</span>
             </sc-if>
           </sc-if>
 
+          <sc-if value="{{inlinePanel}}" hint-placeholder-val="{{false}}">
+            <div data-guide="inline-panel" style="display: flex; flex-direction: column; gap: 14px; animation: h100fade 0.2s ease-out">
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 15px; line-height: 20px">{{dlg.title}}</span>
+                <sc-if value="{{dlg.hasSub}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; line-height: 16px; color: #757575">{{dlg.sub}}</span></sc-if>
+              </div>
+              <sc-if value="{{inlineSync}}" hint-placeholder-val="{{false}}">
+                <sc-for list="{{popupFlags}}" as="fl" hint-placeholder-count="1">
+                  <div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 10px; border-radius: 10px; background: {{fl.bg}}; color: {{fl.fg}}; font-size: 12px">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5.5M12 16.3v.1"></path></svg>
+                    <span>{{fl.text}}</span>
+                  </div>
+                </sc-for>
+                <sc-for list="{{blocks}}" as="b" hint-placeholder-count="1">
+                  <div role="group" aria-label="{{b.label}}" style="display: flex; flex-direction: column">
+                    <span style="font-size: 12px; color: #757575; padding-bottom: 2px">{{b.label}}</span>
+                    <sc-for list="{{b.rows}}" as="o" hint-placeholder-count="2">
+                      <button type="button" data-guide="{{o.guide}}" onClick="{{o.pick}}" aria-pressed="{{o.selected}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; border-bottom: 0.85px solid #e3e3e3; background: none; color: #191919; text-align: left">
+                        <span aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 0.85px solid #191919; display: flex; align-items: center; justify-content: center">
+                          <sc-if value="{{o.selected}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: #191919"></span></sc-if>
+                        </span>
+                        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                          <span style="font-size: 14px; line-height: 19px">{{o.main}}</span>
+                          <span style="font-size: 12px; line-height: 16px; color: #757575">{{o.sub}}</span>
+                        </span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <sc-if value="{{inlineEdit}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; gap: 6px">
+                  <sc-for list="{{anredePills}}" as="ap" hint-placeholder-count="3">
+                    <button type="button" data-guide="{{ap.guide}}" onClick="{{ap.pick}}" aria-pressed="{{ap.pressed}}" style="flex: 1; height: 36px; border-radius: 999px; border: 0.85px solid #191919; background: {{ap.bg}}; color: {{ap.fg}}; font-size: 13px">{{ap.label}}</button>
+                  </sc-for>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                  <sc-for list="{{formFields}}" as="ff" hint-placeholder-count="6">
+                    <label data-guide="{{ff.guide}}" style="grid-column: {{ff.col}}; display: flex; flex-direction: column; gap: 1px; padding: 6px 12px; border: 0.85px solid {{ff.border}}; border-radius: 14px; min-width: 0">
+                      <span style="font-size: 11px; color: #757575">{{ff.label}}</span>
+                      <input type="{{ff.type}}" value="{{ff.value}}" onChange="{{ff.set}}" style="border: 0; padding: 0; height: 20px; font-size: 14px; background: transparent; width: 100%; min-width: 0">
+                    </label>
+                  </sc-for>
+                </div>
+                <sc-if value="{{formError}}" hint-placeholder-val="{{false}}">
+                  <p role="alert" style="margin: 0; font-size: 12px; color: #b0261c">Vorname, Name und Email ausfüllen.</p>
+                </sc-if>
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 12px; color: #757575">Speichern in</span>
+                  <div role="group" aria-label="Speichern in" style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{scopeTags}}" as="t" hint-placeholder-count="3">
+                      <button type="button" data-guide="{{t.guide}}" role="checkbox" onClick="{{t.toggle}}" aria-checked="{{t.on}}" style="height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 12px 0 9px; border-radius: 999px; border: 0.85px solid {{t.border}}; background: {{t.bg}}; color: #191919; font-size: 13px">
+                        <span aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; box-sizing: border-box; border-radius: 5px; border: 0.85px solid #191919; background: {{t.boxBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center">
+                          <sc-if value="{{t.on}}" hint-placeholder-val="{{true}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                        </span>
+                        {{t.name}}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <button type="button" data-guide="dlg-primary" onClick="{{dlg.onPrimary}}" disabled="{{dlg.disabled}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 0.85px solid {{dlg.primaryBg}}; background: {{dlg.primaryBg}}; color: #ffffff; font-size: 14px">{{dlg.primary}}</button>
+                <button type="button" onClick="{{dlg.onSecondary}}" style="height: 40px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 14px">{{dlg.secondary}}</button>
+              </div>
+            </div>
+          </sc-if>
           <sc-if value="{{isOpen}}" hint-placeholder-val="{{false}}">
           <sc-if value="{{cardSelect}}" hint-placeholder-val="{{true}}">
             <div style="display: flex; flex-direction: column; border-top: 0.85px solid #191919; padding-top: 4px">
@@ -661,7 +728,7 @@ class Component extends DCLogic {
         { t: 'sg-laura', tag: 'Laura wählen', doText: 'Wähle «Laura Brunner».', why: 'Laura hat in Bogen33 und Viadukt*3 unterschiedliche Angaben.', done: (s) => s.custId === 'laura' },
         { t: 'abgleichen', tag: 'Abgleichen', doText: 'Tippe auf «Abgleichen».', why: 'Das System prüft zuerst alle 3 Shops.', done: (s) => s.cardPhase !== 'select' },
         { t: 'flags', tag: 'Wird geprüft', doText: 'Einen Moment, die Shops werden geprüft.', why: 'Gleich erscheint der Vorschlag.', done: (s) => s.cardPhase === 'result', auto: true },
-        { t: 'anpassen', tag: 'Anpassen', doText: 'Tippe auf «Anpassen».', why: 'Im Popup wählst du jede Angabe selbst.', done: (s) => s.modal === 'sync' },
+        { t: 'anpassen', tag: 'Anpassen', doText: 'Tippe auf «Anpassen».', why: 'Direkt in der Kundenbox wählst du selbst, welcher Kontakt gilt.', done: (s) => s.modal === 'sync' },
         { t: 'opt-rec-1', tag: 'Anderer Kontakt', doText: 'Wähle den Kontakt aus Bogen33.', why: 'Vorausgewählt ist der neuste Kontakt. Du wählst immer einen ganzen Kontakt.', done: (s) => s.answers.adresse === 1 },
         { t: 'dlg-primary', tag: 'Speichern', doText: 'Tippe auf «Speichern».', why: 'Dieser Kontakt gilt danach in allen 3 Shops und für den Auftrag.', done: done('laura') },
         last
@@ -775,7 +842,7 @@ class Component extends DCLogic {
       : pos === 'above' ? { x: sp.x + sp.w, y: sp.y - 6, t: 'translate(-100%, -100%)', a: 'rotate(90deg)' }
       : { x: sp.x + sp.w, y: sp.y + sp.h + 6, t: 'translate(-100%, 0)', a: 'rotate(-90deg)' };
     return {
-      coachMod: s.modal ? 'on-modal' : '',
+      coachMod: s.modal && s.modal !== 'edit' && s.modal !== 'sync' ? 'on-modal' : '',
       showLauncher: !g.mode && !s.modal,
       showPicker: g.mode === 'picker',
       showCoach: !!tour,
@@ -1220,6 +1287,7 @@ class Component extends DCLogic {
     const s = this.state;
     const c = this.cust();
     const synced = this.isSynced(c);
+    const inlineOn = s.modal === 'edit' || (s.modal === 'sync' && s.phase === 'edit');
 
     const q = s.query.trim().toLowerCase();
     const suggestions = this.matches(q).map((x) => ({
@@ -1326,7 +1394,7 @@ class Component extends DCLogic {
     const formFields = [
       fld('first', 'Vorname *', 'span 1', 'text', true), fld('last', 'Name *', 'span 1', 'text', true),
       fld('firma', 'Firma', 'span 2', 'text', false),
-      fld('email', 'Email *', 'span 1', 'email', true), fld('mobile', 'Mobile', 'span 1', 'tel', false),
+      fld('email', 'Email *', 'span 2', 'email', true), fld('mobile', 'Mobile', 'span 2', 'tel', false),
       fld('street', 'Strasse', 'span 2', 'text', false),
       fld('zip', 'PLZ', 'span 1', 'text', false), fld('city', 'Ort', 'span 1', 'text', false)
     ];
@@ -1420,10 +1488,13 @@ class Component extends DCLogic {
       onOrderMain: () => this.onOrderMain(),
       syncLabel: synced || singleShop ? 'Bearbeiten' : 'Abgleichen',
       syncAction: () => (singleShop ? this.openEdit() : this.startCardSync()),
-      cardSelect: s.cardPhase === 'select',
-      cardAnalyze: s.cardPhase === 'analyze',
-      cardResult: s.cardPhase === 'result',
-      cardFinal: s.cardPhase === 'final',
+      cardSelect: s.cardPhase === 'select' && !inlineOn,
+      cardAnalyze: s.cardPhase === 'analyze' && !inlineOn,
+      cardResult: s.cardPhase === 'result' && !inlineOn,
+      cardFinal: s.cardPhase === 'final' && !inlineOn,
+      inlinePanel: inlineOn && !!c,
+      inlineSync: s.modal === 'sync' && s.phase === 'edit' && !!c,
+      inlineEdit: s.modal === 'edit',
       finalAddr: (() => { if (!c) return { street: '', place: '' }; const g = c.addresses; const i = s.pending && s.pending.adresse !== undefined ? s.pending.adresse : (s.pick[c.id] || 0); const a = g[Math.min(i, g.length - 1)]; return { street: a.street, place: a.place }; })(),
       saveAllLabel: c && (c.multi ? ((c.addresses[(s.pending && s.pending.adresse) || 0] || {}).shops || []).length === 3 : ['B33', 'MMR', 'V3'].every((k) => c.addresses.some((a) => a.shops.indexOf(k) >= 0))) ? 'In allen Shops aktualisieren' : 'In allen Shops speichern',
       saveAll: () => this.finalize(true),
@@ -1444,7 +1515,7 @@ class Component extends DCLogic {
       onOrder: () => this.onOrder(),
       reset: () => { this.clearTimers(); this.setState(this.initial()); },
 
-      modalOpen: !!s.modal,
+      modalOpen: !!s.modal && !inlineOn,
       closeModal: () => { this.clearTimers(); this.setState({ modal: null }); },
       dlg,
       isSync: s.modal === 'sync' && s.phase === 'edit' && !!c,
