@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showroom Companion – Lieferkosten automatisch (SCD-234)</title>
+<style>
+:root{--ink:#191919;--muted:#6b6b6b;--grey:#8f8f8f;--light:#adadad;--line:#e1e1e1;--sub:#f5f5f5;--green:#e9f0e6;--chip:#d5e5cf;--blue:#e8f2fa;--chipb:#cfe5f4;--okbg:#e6f0e4;--ok:#2e6b38;--warnbg:#fff1e8;--warn:#c4521a;--accent:#5baedd}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:.15px;-webkit-font-smoothing:antialiased;min-width:1180px}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed}
+input::placeholder{color:var(--light)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:inherit}
+svg{display:block;flex-shrink:0}
+.ico{width:20px;height:20px}
+/* header */
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:.85px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.05);position:sticky;top:0;background:#fff;z-index:20}
+.round{width:40px;height:40px;border-radius:999px;background:#f2f2f2;display:flex;align-items:center;justify-content:center}
+.staff{display:flex;align-items:center;gap:14px;color:var(--grey);font-size:14px}.staff u{text-underline-offset:3px}
+.tag-proto{font-size:12px;color:var(--muted);border:.85px solid var(--line);border-radius:999px;padding:5px 12px}
+/* layout */
+.wrap{display:flex;gap:56px;padding:0 24px 80px;max-width:1440px;margin:0 auto;align-items:flex-start}
+.left{flex:1;min-width:0;max-width:929px}
+.right{width:372px;flex-shrink:0;position:sticky;top:94px;padding-top:24px}
+h1{font-size:24px;font-weight:500;text-align:center;margin:36px 0 34px}
+/* cart */
+.group{border-radius:18px;padding:12px 16px 8px;margin-bottom:24px}
+.group.buy{background:var(--green)}.group.res{background:var(--blue)}
+.ghead{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;border-bottom:.85px solid #c9cfc6}
+.group.res .ghead{border-color:#c4d3de}
+.gtitle{display:flex;align-items:center;gap:12px;font-size:24px}
+.chips{display:flex;gap:8px}
+.chipbtn{height:30px;padding:0 12px;border-radius:999px;background:var(--chip);font-size:12px;display:flex;align-items:center;gap:8px}
+.group.res .chipbtn{background:var(--chipb)}
+.item{display:flex;gap:24px;padding:22px 8px;border-bottom:.85px solid #c9cfc6}
+.group.res .item{border-color:#c4d3de}
+.item:last-of-type{border-bottom:0}
+.thumb{width:115px;height:115px;border-radius:12px;background:#fff;border:.85px solid #d9d9d9;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.ibody{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.iname{font-size:17px;line-height:1.25}
+.imeta{font-size:12px;color:var(--light)}
+.irow{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+.price{font-size:15px;min-width:96px}
+.qty{height:34px;border:.85px solid var(--ink);border-radius:999px;display:flex;align-items:center;gap:6px;padding:0 6px}
+.qty button{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:999px}
+.qty button:hover{background:rgba(0,0,0,.06)}
+.qty span{min-width:18px;text-align:center;font-size:15px}
+.dimchip{font-size:11px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dimchip b{font-weight:500;color:var(--ink)}
+.addrow{display:flex;justify-content:center;padding:14px 0 10px}
+.addbtn{height:36px;padding:0 16px;border-radius:999px;border:.85px dashed var(--ink);font-size:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6)}
+.addbtn:hover{background:#fff}
+.empty{padding:26px 8px;color:var(--muted);font-size:14px}
+.resnote{font-size:12px;color:var(--muted);padding:2px 8px 10px;display:flex;gap:6px;align-items:center}
+/* panel */
+.card{border:.85px solid var(--ink);border-radius:24px;background:#fff;padding:18px}
+.tot{margin-bottom:23px}
+.totrow{display:flex;justify-content:space-between;align-items:center;font-size:20px;width:100%;text-align:left}
+.totrow .r{display:flex;align-items:center;gap:12px}
+.totsub{font-size:12px;color:var(--grey);text-align:right;margin-top:4px}
+.totbreak{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px;font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.3}
+.kv .l{flex:1}
+.kv.big{font-size:16px}
+.kv .s{display:block;font-size:11px;color:var(--grey);margin-top:2px}
+.kv.muted{color:var(--muted)}
+.box{border:.85px solid var(--ink);border-radius:12px;padding:12px 16px;background:#fff}
+.stack{display:flex;flex-direction:column;gap:18px}
+.btitle{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:10px}
+.inrow{display:flex;gap:8px;align-items:center;position:relative}
+.pill{flex:1;height:40px;border:.85px solid var(--ink);border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff}
+.pill.focus{border-width:1.5px;padding:0 15.3px}
+.pill input{border:0;outline:0;flex:1;min-width:0;font-size:14px;background:transparent;padding:0}
+.circ{width:40px;height:40px;border-radius:999px;border:.85px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
+.sugg{border:.85px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden;background:#fff}
+.sugg button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 12px;border-top:1px solid var(--line)}
+.sugg button:first-child{border-top:0}
+.sugg button:hover,.sugg button.hl{background:var(--sub)}
+.sugg .t1{font-size:14px}.sugg .t2{font-size:11px;color:var(--grey);margin-top:1px}
+.powered{font-size:10px;color:var(--light);text-align:right;margin-top:6px}
+.cname{display:flex;justify-content:space-between;align-items:flex-start}
+.cname .n{font-size:15px}.cname .e{font-size:11px;color:var(--grey);margin-top:2px}
+.xbtn{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:999px}.xbtn:hover{background:var(--sub)}
+.div{height:1px;background:var(--line);margin:10px 0}
+.lab{font-size:10px;color:var(--grey);letter-spacing:.4px}
+.addr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.addr .a{font-size:14px;line-height:1.35;margin-top:3px}
+.lnk{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.lnk.g{color:var(--grey);font-size:12px}
+.chipok{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--okbg);color:var(--ok);font-size:11px;margin-top:10px}
+.chipok.w{background:var(--warnbg);color:var(--warn)}
+.info{font-size:12px;margin-top:6px;line-height:1.35}
+.hint{display:flex;gap:6px;align-items:flex-start;font-size:11px;color:var(--grey);padding:6px 4px 0;line-height:1.35}
+.dd{border:.85px solid var(--ink);border-radius:12px;background:#fff}
+.dd.dis{border-color:#c9c9c9;color:#bdbdbd}
+.ddh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 16px;font-size:16px;text-align:left}
+.ddh .r{display:flex;align-items:center;gap:10px}
+.dd.dis .ddh{cursor:not-allowed}
+.ddbody{padding:0 16px 12px}
+.detect{display:flex;gap:6px;align-items:flex-start;background:var(--sub);border-radius:8px;padding:7px 8px;font-size:11px;color:var(--muted);line-height:1.35;margin-bottom:4px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border-top:1px solid var(--line);text-align:left}
+.opt .rad{width:16px;height:16px;border-radius:999px;border:1px solid var(--ink);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.opt.on .rad{background:var(--ink)}.opt.on .rad::after{content:"";width:6px;height:6px;border-radius:9px;background:#fff}
+.opt .m{flex:1;min-width:0}.opt .t{font-size:15px}.opt .s{font-size:11px;color:var(--grey);margin-top:2px;line-height:1.3}
+.opt .p{font-size:14px;white-space:nowrap}
+.opt:disabled{color:#bdbdbd}.opt:disabled .rad{border-color:#cfcfcf}.opt:disabled .s{color:#c6c6c6}
+.opt:not(:disabled):hover{background:linear-gradient(90deg,transparent,var(--sub) 8%,var(--sub) 92%,transparent)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:3px 8px 3px 6px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+.badge.w{background:var(--warnbg);color:var(--warn)}
+.sel{display:flex;flex-direction:column;gap:12px;padding:0 16px 14px}
+.lines{display:flex;flex-direction:column;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;font-size:13px;width:100%;text-align:left}
+.chk .b{width:16px;height:16px;border-radius:4px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chk.on .b{background:var(--ink)}
+.chk .l{flex:1}.chk .p{color:var(--grey)}
+.chk .auto{font-size:10px;color:var(--ok);background:var(--okbg);border-radius:999px;padding:2px 7px;margin-left:6px}
+.note{display:flex;gap:8px;align-items:flex-start;border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.4;background:var(--sub);color:var(--muted)}
+.note.w{background:var(--warnbg);color:var(--warn)}
+.warnbox{background:var(--warnbg);border-radius:10px;padding:10px 12px;font-size:11px;line-height:1.45}
+.warnbox b{display:block;font-weight:500;color:var(--warn);font-size:13px;margin-bottom:4px}
+.btn{height:40px;border-radius:999px;border:.85px solid var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;width:100%;background:#fff;text-decoration:none}
+.btn.sm{height:36px;font-size:13px}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:disabled{background:#cfcfcf;border-color:#cfcfcf}
+.btn:not(.dark):hover{background:var(--sub)}
+.row2{display:flex;gap:8px}
+.cta{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.ctahint{font-size:11px;color:var(--grey);text-align:center;margin-top:-4px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(25,25,25,.45);display:flex;align-items:center;justify-content:center;z-index:50;animation:fade .15s}
+.modal{width:460px;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:24px;padding:24px;border:.85px solid var(--ink)}
+.modal.wide{width:720px}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mhead h2{font-size:20px;font-weight:500;margin:0}
+.msub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.4}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:11px;color:var(--grey);letter-spacing:.3px}
+.field input,.field select{height:40px;border:.85px solid var(--ink);border-radius:999px;padding:0 16px;font-size:14px;background:#fff;outline:0}
+.fgrid{display:grid;grid-template-columns:120px 1fr;gap:0 10px}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{display:flex;gap:12px;align-items:center;border:.85px solid var(--line);border-radius:14px;padding:8px;text-align:left;width:100%}
+.pcard:hover{border-color:var(--ink)}
+.pcard .thumb{width:64px;height:64px;border-radius:10px}
+.pcard .n{font-size:13px;line-height:1.25}.pcard .m{font-size:11px;color:var(--grey);margin-top:4px}
+.pcard.in{opacity:.45;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;z-index:60;animation:fade .2s;display:flex;gap:8px;align-items:center}
+.help{position:fixed;left:24px;bottom:24px;z-index:30}
+.helpbtn{height:40px;padding:0 16px 0 12px;border-radius:999px;background:var(--accent);display:flex;align-items:center;gap:8px;font-size:14px}
+.helpcard{position:absolute;left:0;bottom:52px;width:420px;background:#fff;border:.85px solid var(--ink);border-radius:20px;padding:18px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.helpcard h3{font-size:16px;font-weight:500;margin:0 0 8px}
+.helpcard ul{margin:6px 0 12px;padding-left:18px}
+.helpcard li{margin-bottom:4px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{font-size:12px;border:.85px solid var(--ink);border-radius:999px;padding:5px 10px}
+.quick button:hover{background:var(--sub)}
+.spin{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ok);border-right-color:transparent;border-radius:99px;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:16px">
+    <a class="round" href="../" aria-label="Zurück zur Übersicht"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="tag-proto">Prototyp · SCD-234 Lieferkosten automatisch</span>
+  </div>
+  <div class="staff"><u>Staff</u><button type="button" data-a="reset" aria-label="Zurücksetzen" title="Alles zurücksetzen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></button></div>
+</header>
+<div class="wrap">
+  <section class="left"><h1 id="title">Deine Auswahl</h1><div id="cart"></div></section>
+  <aside class="right" id="panel"></aside>
+</div>
+<div id="layer"></div>
+<div class="help" id="help"></div>
+
+<script>
+/* ============================================================
+   Daten (Produkte aus der H100-Objekt-DB, Adressen = Mock für Google Maps)
+   ============================================================ */
+const IMG = id => `../screensaver-varianten/assets/prod/${id}.jpg`;
+const PRODUCTS = [
+  {id:17645, shop:'Bogen33', name:'Zeta Ledersessel, Paul Tuttle für Strässle, 1970', price:215000, dims:[67,72,80], dimTxt:'B67 × H72 × T80', img:IMG(17645)},
+  {id:15174, shop:'Bogen33', name:'LC 2 Fauteuil, Le Corbusier, Cassina', price:385000, dims:[77,67,67], dimTxt:'B77 × H67 × T67', img:IMG(15174)},
+  {id:17417, shop:'Bogen33', name:'George Nelson Coconut Chair, Vitra, Vintage', price:295000, dims:[105,81,80], dimTxt:'B105 × H81 × T80', img:IMG(17417)},
+  {id:16994, shop:'Bogen33', name:'2er-Sofa von Hans Eichenberger, 1960er/1970er', price:265000, dims:[143,80,74], dimTxt:'L143 × B80 × H74', img:IMG(16994)},
+  {id:14355, shop:'Bogen33', name:'Ledersofa Palisander, Bernt Petersen', price:850000, dims:[187,72,70], dimTxt:'B187 × H72 × T70', img:IMG(14355)},
+  {id:18173, shop:'Bogen33', name:'Arne Vodder Sideboard, Sibast, Teak, 1960er', price:795000, dims:[225,88,47], dimTxt:'L225 × B47 × H88', img:IMG(18173)},
+  {id:18188, shop:'Bogen33', name:'Esstisch Column, Otto Zapf 1967', price:245000, dims:[127,127,72], dimTxt:'Ø127 × H72', img:IMG(18188)},
+  {id:17633, shop:'Bogen33', lamp:true, name:'Stehleuchte Polifemo, Artemide, Vintage', price:145000, dims:[54,215,30], dimTxt:'B54 × H215 × Ø30', img:IMG(17633)},
+  {id:18260, shop:'Bogen33', lamp:true, name:'Nørregaard Oslo Pendelleuchte, Poulsen', price:79000, dims:[60,60,85], dimTxt:'Ø60 × H85', img:IMG(18260)},
+  {id:17573, shop:'Bogen33', lamp:true, name:'Space Age Bogenleuchte, 1960er Jahre', price:65000, dims:[80,125,25], dimTxt:'B80 × H125 × Ø25', img:IMG(17573)},
+  {id:13414, shop:'Bogen33', name:'Biergläser, 1960er Jahre', price:600, dims:[6,6,14], dimTxt:'H14 × Ø6', img:'https://www.bogen33.ch/photo/data//bierglaeser-1960er-jahre-diverses-kl-diverses-939-81639-2.jpg'},
+  {id:6509, shop:'Memorie', name:'BD Barcelona Shiva Vase, Ettore Sottsass', price:23900, dims:[17,23,7], dimTxt:'B17 × H23 × T7', img:'https://www.memorie.ch/photo/data//bd-barcelona-shiva-vase-von-ettore-sottsass-ettore-sottsass-bd-barcelona-vase-keramik-wohnmoebel-399-77677-2.jpg'}
+];
+const P = id => PRODUCTS.find(p=>p.id===id);
+
+/* Mock-Geocoding: im Produkt liefert Google Maps PLZ, Land, Stadtgrenze und Fahrdistanz ab Lager (Hohlstrasse 100) */
+const ADDRESSES = [
+  {id:'zh-seefeld', street:'Seefeldstrasse 112', plz:'8008', city:'Zürich', country:'CH', km:4.1},
+  {id:'zh-bahnhof', street:'Bahnhofstrasse 1', plz:'8001', city:'Zürich', country:'CH', km:1.6},
+  {id:'zh-oerlikon', street:'Schaffhauserstrasse 350', plz:'8050', city:'Zürich', country:'CH', km:5.8},
+  {id:'gockhausen', street:'Dorfstrasse 10', plz:'8044', city:'Gockhausen', country:'CH', km:8.7},
+  {id:'flughafen', street:'Flughofstrasse 61', plz:'8058', city:'Zürich-Flughafen', country:'CH', km:12.4},
+  {id:'adliswil', street:'Zürichstrasse 5', plz:'8134', city:'Adliswil', country:'CH', km:9.2},
+  {id:'erlenbach', street:'Seestrasse 80', plz:'8703', city:'Erlenbach ZH', country:'CH', km:11.3},
+  {id:'horgen', street:'Seestrasse 100', plz:'8810', city:'Horgen', country:'CH', km:19.6},
+  {id:'uster', street:'Bahnhofstrasse 20', plz:'8610', city:'Uster', country:'CH', km:18},
+  {id:'wermatswil', street:'Hauptstrasse 5', plz:'8615', city:'Wermatswil', country:'CH', km:21.4},
+  {id:'bern', street:'Bahnhofstrasse 3', plz:'3011', city:'Bern', country:'CH', km:124.7},
+  {id:'vaduz', street:'Städtle 1', plz:'9490', city:'Vaduz', country:'LI', km:111.5},
+  {id:'loerrach', street:'Bahnhofstrasse 4', plz:'79539', city:'Lörrach', country:'DE', km:88},
+  {id:'paris', street:'Rue de Rivoli 10', plz:'75001', city:'Paris', country:'FR', km:610}
+];
+const COUNTRY = {CH:'Schweiz', LI:'Liechtenstein', DE:'Deutschland', FR:'Frankreich', IT:'Italien', AT:'Österreich', XX:'Anderes Land'};
+const CUSTOMERS = [
+  {id:'c1', name:'Anna Keller', email:'anna.keller@gmx.ch', phone:'079 412 33 08', addr:'zh-seefeld'},
+  {id:'c2', name:'Marco Keller', email:'m.keller@bluewin.ch', phone:'078 220 14 90', addr:'uster'},
+  {id:'c3', name:'Lea Brunner', email:'lea.brunner@icloud.com', phone:'076 501 77 12', addr:'horgen'},
+  {id:'c4', name:'Thomas Meier', email:'t.meier@web.de', phone:'+49 176 4410 2290', addr:'loerrach'},
+  {id:'c5', name:'Sophie Kunz', email:'sophie.kunz@kunz.li', phone:'+423 791 22 10', addr:'vaduz'}
+];
+
+/* ============================================================
+   Regeln (SCD-135 + Kommentare SCD-234) – alles in Rappen
+   ============================================================ */
+const R = {
+  oneMan:{base:12000, perKm:200}, twoMan:{base:24000, perKm:300},
+  flashBase:5000, vat:0.081, extraPackage:500, extraPiece:3000, optFix:1000, optDispose:2500,
+  flashZones:{1:{std:1700,van:2200,furn:6200},2:{std:2700,van:3200,furn:8200},3:{std:3200,van:3700,furn:10200},4:{std:4200,van:4700,furn:11200},5:{std:5200,van:5700,furn:13200}},
+  post:{small:5000, large:8000}, euPackaging:5000,
+  contact:{mail:'info@h100.ch', tel:'+41 44 400 00 33', telHref:'+41444000033'}
+};
+const CLASS = [ // Flash-Grössenklassen, Masse absteigend sortiert
+  {key:'std', label:'Standard', max:[80,60,40]},
+  {key:'van', label:'Lieferwagen', max:[150,120,120]},
+  {key:'furn', label:'Möbel', max:[400,200,200]}
+];
+const POST_MAX=[100,60,60], SMALL_MAX=30, SMALL_PER_BOX=20, TWO_PERSON_CM=180;
+const sorted = d => [...d].sort((a,b)=>b-a);
+const fits = (d,max) => sorted(d).every((v,i)=>v<=max[i]);
+const classOf = d => CLASS.find(c=>fits(d,c.max)) || {key:'over', label:'Übergrösse'};
+const isStadtZuerich = a => a.country==='CH' && +a.plz>=8001 && +a.plz<=8099 && !['8044','8058'].includes(a.plz);
+function flashZone(a){
+  if(a.country!=='CH') return null;
+  const special={'8044':{z:2},'8058':{z:3},'8134':{z:2},'8703':{z:3},'8810':{z:4},'8610':{z:5},'8615':{z:5,via:'Uster'}};
+  if(special[a.plz]) return special[a.plz];
+  if(+a.plz>=8001 && +a.plz<=8064) return {z:1};
+  return null;
+}
+
+/* ============================================================
+   State
+   ============================================================ */
+const INITIAL = () => ({
+  cart:[{id:17645,qty:1},{id:15174,qty:1},{id:13414,qty:6}],
+  reserved:[{id:17417,qty:1}],
+  customer:null, address:null, custQuery:'', addrQuery:'', editingAddr:false, focus:null, hl:0,
+  ddOpen:false, type:null, opts:{fix:false, dispose:false}, twoOverride:null, euTariff:null,
+  totalOpen:false, modal:null, helpOpen:false, lostType:null, geocoding:false
+});
+let S = INITIAL();
+let manualDraft = {street:'',plz:'',city:'',country:'CH',km:''};
+let euDraft = '';
+
+/* ============================================================
+   Berechnung
+   ============================================================ */
+const sum = a => a.reduce((x,y)=>x+y,0);
+function units(){ const u=[]; S.cart.forEach(c=>{const p=P(c.id); for(let i=0;i<c.qty;i++) u.push(p);}); return u; }
+function cartInfo(){
+  const u = units();
+  const small = u.filter(p=>sorted(p.dims)[0]<=SMALL_MAX);
+  const big = u.filter(p=>sorted(p.dims)[0]>SMALL_MAX);
+  const boxes = Math.ceil(small.length/SMALL_PER_BOX);
+  const rank = {std:0,van:1,furn:2,over:3};
+  const bigCls = big.map(p=>({p,c:classOf(p.dims)}));
+  const boxCls = boxes? [{p:null,c:CLASS[0]}] : [];
+  const all = [...bigCls, ...boxCls];
+  const largest = all.sort((a,b)=>rank[b.c.key]-rank[a.c.key] || (b.p?sorted(b.p.dims)[0]:0)-(a.p?sorted(a.p.dims)[0]:0))[0] || null;
+  const twoAuto = big.find(p=>!p.lamp && classOf(p.dims).key==='furn' && sorted(p.dims)[0]>=TWO_PERSON_CM) || null;
+  const notPostable = big.filter(p=>!fits(p.dims,POST_MAX));
+  return {u, small, big, boxes, bigCls, largest, twoAuto, notPostable, count:u.length};
+}
+const subtotal = () => sum(S.cart.map(c=>P(c.id).price*c.qty));
+const twoPersons = ci => S.twoOverride ?? !!ci.twoAuto;
+
+function calc(){
+  const a=S.address, ci=cartInfo(), res={};
+  if(!a || !ci.count) return {res, ci};
+  const domestic = a.country==='CH' || a.country==='LI';
+  const city = isStadtZuerich(a);
+  const km = Math.round(a.km);
+  // 1-Mann / 2-Mann
+  [['oneMan','1-Mann Lieferung'],['twoMan','2-Mann Lieferung']].forEach(([k,label])=>{
+    if(!domestic){ res[k]={label, ok:false, why:'Nur Schweiz & Liechtenstein'}; return; }
+    const r=R[k]; const dist = city?0:km*r.perKm;
+    res[k]={label, ok:true, total:r.base+dist,
+      short: city?'Stadt Zürich · Pauschale':`${km} km ab Lager × CHF ${r.perKm/100}.–/km`,
+      lines:[[city?'Grundpauschale Stadt Zürich':'Grundpauschale', r.base], city?['Distanzzuschlag','entfällt','Adresse liegt in der Stadt Zürich']:['Distanzzuschlag', dist, `${km} km × CHF ${r.perKm/100}.–/km · einfache Strecke ab Lager (Google Maps)`]],
+      note: k==='oneMan'?{t:'Bis Bordsteinkante · Hilfe beim Hochtragen (Verantwortung Kunde) · keine Montage'}:{t:'Nur in Ausnahmefällen anbieten · inkl. Hochtragen und Entsorgung Verpackungsmaterial',w:true}};
+  });
+  // Flash
+  (()=>{
+    const label='Flash Lieferung'; const zi=flashZone(a);
+    if(!domestic){ res.flash={label, ok:false, why:'Nur Zonen 1–5 (Raum Zürich)'}; return; }
+    if(!zi){ res.flash={label, ok:false, why:`PLZ ${a.plz} nicht in der Flash-Zonenliste · Offerte auf Anfrage`}; return; }
+    const over = ci.bigCls.find(x=>x.c.key==='over');
+    if(over){ res.flash={label, ok:false, why:`${short(over.p.name)} ist grösser als 400×200×200 cm · manuelle Offerte`}; return; }
+    const zone=R.flashZones[zi.z], L=ci.largest; const lines=[];
+    const basePrice = zone[L.c.key];
+    lines.push([`Flash Zone ${zi.z} · ${L.c.label}`, basePrice, L.p?`Grösstes Objekt: ${short(L.p.name)} ${sorted(L.p.dims).join('×')} cm`:`${ci.small.length} Kleinteile in ${ci.boxes} Paket${ci.boxes>1?'en':''}`]);
+    let flash = basePrice;
+    const extraPieces = ci.big.length - (L.p?1:0);
+    const extraBoxes = ci.boxes - (L.p?0:1);
+    if(extraPieces>0){ const v=extraPieces*R.extraPiece; flash+=v; lines.push([`+ ${extraPieces} weitere${extraPieces>1?'':'s'} Möbelstück${extraPieces>1?'e':''}`, v, `${extraPieces} × CHF 30.–`]); }
+    if(extraBoxes>0){ const v=extraBoxes*R.extraPackage; flash+=v; lines.push([`+ ${extraBoxes} Paket${extraBoxes>1?'e':''} (${ci.small.length} Kleinteile)`, v, `${extraBoxes} × CHF 5.– · bis ${SMALL_PER_BOX} Kleinteile pro Paket`]); }
+    const two = twoPersons(ci);
+    if(two){ lines.push(['2 Personen nötig (× 2)', flash, ci.twoAuto&&S.twoOverride===null?`Automatisch erkannt: ${short(ci.twoAuto.name)} ${sorted(ci.twoAuto.dims)[0]} cm`:'Manuell gesetzt']); flash*=2; }
+    if(S.opts.fix){ flash+=R.optFix; lines.push(['Fixtermin / pünktliche Lieferung', R.optFix]); }
+    if(S.opts.dispose){ flash+=R.optDispose; lines.push(['Entsorgung (bis 100 kg)', R.optDispose]); }
+    lines.push(['Basispreis Kurier H100', R.flashBase]);
+    const net = flash + R.flashBase; const vat = Math.round(net*R.vat);
+    lines.push(['MWST 8.1 %', vat]);
+    const window = zi.z<=1?'2-h-Zeitfenster':zi.z<=3?'3-h-Zeitfenster':'4-h-Zeitfenster';
+    const parts=[]; if(ci.big.length) parts.push(`${L.c.label}${extraPieces>0?` + ${extraPieces} Möbelstück${extraPieces>1?'e':''}`:''}`); else parts.push('Standard'); if(ci.boxes && ci.big.length) parts.push(`${ci.boxes} Paket${ci.boxes>1?'e':''}`);
+    res.flash={label, ok:true, total:net+vat, short:`Zone ${zi.z}${zi.via?' (via '+zi.via+')':''} · ${parts.join(' + ')}${two?' · 2 Personen':''}`, lines, zone:zi,
+      note:{t:`Zone ${zi.z}: ${window} · Ware muss verpackt sein · Flash-Tarife exkl. MWST${zi.via?` · PLZ ${a.plz} nicht in der Flash-Liste, Zone über Nachbarort ${zi.via} – bitte prüfen`:''}`, w:!!zi.via}, flash:true, two};
+  })();
+  // Postversand
+  (()=>{
+    const label='Postversand (CH)';
+    if(!domestic){ res.post={label, ok:false, why:'Nur Schweiz & Liechtenstein'}; return; }
+    if(ci.notPostable.length){ const p=ci.notPostable[0]; res.post={label, ok:false, why:`Nicht möglich – ${short(p.name)} über Paket-Limit (100×60×60 cm)`}; return; }
+    const lines=[]; let t=0;
+    if(ci.boxes){ const v=ci.boxes*R.post.small; t+=v; lines.push([`Paketgrösse Kleinwaren × ${ci.boxes}`, v, `${ci.small.length} Kleinteile · CHF 50.– pro Paket`]); }
+    if(ci.big.length){ const v=ci.big.length*R.post.large; t+=v; lines.push([`Grosses Paket × ${ci.big.length}`, v, ci.big.map(p=>short(p.name)).join(', ')+' · CHF 80.– pro Paket']); }
+    res.post={label, ok:true, total:t, short:[ci.boxes?`${ci.boxes}× Kleinwaren`:null, ci.big.length?`${ci.big.length}× grosses Paket`:null].filter(Boolean).join(' + '), lines, note:{t:'Tracking-Nummer per E-Mail an den Kunden senden'}};
+  })();
+  // EU / Ausland
+  (()=>{
+    const label='EU / Ausland';
+    if(domestic){ res.eu={label, ok:false, why:'Nur bei Lieferadresse ausserhalb CH / FL'}; return; }
+    const tariff=S.euTariff;
+    res.eu={label, ok:true, manual:true, total: tariff==null?null:R.euPackaging+tariff, short: tariff==null?'Manuelle Abklärung · Kontakt oder Tarif erfassen':'Tarif manuell erfasst',
+      lines: tariff==null?null:[['Mind. Verpackungskosten', R.euPackaging],['Tarif Post.ch / Spedition (manuell)', tariff]],
+      note:{t:'Zoll-/Frachtpapiere ausfüllen · Tracking-Nummer per E-Mail an Kunde senden'}};
+  })();
+  return {res, ci};
+}
+const ORDER=['oneMan','twoMan','flash','post','eu'];
+function short(n){ return n.split(',')[0]; }
+
+/* ============================================================
+   Format
+   ============================================================ */
+const fmt = r => { const v=(r/100).toFixed(2); const [i,d]=v.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g,'’')+'.'+d; };
+const chf = r => 'CHF '+fmt(r);
+const chfLine = r => typeof r==='string'? r : (r%100===0? `CHF ${fmt(r).slice(0,-3)}.–` : chf(r));
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const I = {
+  down:'<path d="M5 9l7 7 7-7"/>', up:'<path d="M5 15l7-7 7 7"/>', user:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5.5 20.5v-2.5a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2.5"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>', send:'<path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5-7.5-4L21 3z"/>',
+  pin:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>', phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>', trash:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13M10.5 10.5v6M13.5 10.5v6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>', cart:'<path d="M3 4h2l2.4 11h10.2L20 7.5H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="16" cy="16" r="3"/><path d="M16 14.6v1.6l1 .7"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/>'
+};
+const ic = (k,s=20,c='currentColor',w=1.4) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+/* ============================================================
+   Render
+   ============================================================ */
+function renderCart(){
+  const ci=cartInfo();
+  document.getElementById('title').textContent = `Deine Auswahl (${S.cart.length+S.reserved.length})`;
+  const item = (c,kind) => { const p=P(c.id); const cl=classOf(p.dims); const small=sorted(p.dims)[0]<=SMALL_MAX;
+    return `<div class="item"><div class="thumb"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="ibody"><div class="iname">${esc(p.name)}</div><div class="imeta">${p.shop} | Vintage | ${p.id}</div>
+    <div class="irow"><span class="price">CHF ${fmt(p.price)}</span>
+      <span class="qty">${kind==='buy'?`<button type="button" data-a="dec" data-id="${p.id}" aria-label="Weniger">${ic(c.qty>1?'minus':'trash',16)}</button><span>${c.qty}</span><button type="button" data-a="inc" data-id="${p.id}" aria-label="Mehr">${ic('plus',16)}</button>`:`<span>${c.qty}</span>`}</span>
+      <span class="dimchip" title="Aus der Objekt-DB – steuert die Lieferberechnung">${ic('box',13)} ${p.dimTxt} cm · <b>${kind==='buy'?(small?'Kleinteil':'Flash: '+cl.label):'wird nicht geliefert'}</b></span>
+    </div></div></div>`; };
+  document.getElementById('cart').innerHTML = `
+  <div class="group buy"><div class="ghead"><span class="gtitle">${ic('cart',28)} Kaufen</span><span class="chips"><span class="chipbtn">Kommentar ${ic('down',14)}</span><span class="chipbtn">Status (1) ${ic('down',14)}</span><span class="chipbtn">Services (1) ${ic('down',14)}</span></span></div>
+    ${S.cart.length? S.cart.map(c=>item(c,'buy')).join('') : '<div class="empty">Keine Artikel zum Kaufen – Lieferkosten können nicht berechnet werden.</div>'}
+    <div class="addrow"><button type="button" class="addbtn" data-a="picker">${ic('plus',16)} Produkt hinzufügen (Lieferberechnung testen)</button></div>
+  </div>
+  <div class="group res"><div class="ghead"><span class="gtitle">${ic('cal',28)} Reservieren</span><span class="chips"><span class="chipbtn">Zeitraum ${ic('down',14)}</span></span></div>
+    ${S.reserved.map(c=>item(c,'res')).join('')}
+    <div class="resnote">${ic('info',14)} Reservierte Objekte fliessen nicht in die Lieferkosten ein.</div>
+  </div>`;
+}
+
+function renderPanel(){
+  const {res, ci} = calc();
+  const sel = S.type && res[S.type] && res[S.type].ok ? res[S.type] : null;
+  const delivery = sel && sel.total!=null ? sel.total : null;
+  const total = subtotal() + (delivery||0);
+  let h = '';
+  // TOTAL
+  h += `<div class="card tot"><button type="button" class="totrow" data-a="total" aria-expanded="${S.totalOpen}"><span>TOTAL</span><span class="r">${fmt(total)} ${ic(S.totalOpen?'up':'down')}</span></button>
+    <div class="totsub">${delivery!=null?`inkl. Lieferung CHF ${fmt(delivery)}`: S.address? (sel&&sel.manual?'zzgl. Lieferung (auf Anfrage)':'zzgl. Lieferung'):''}</div>
+    ${S.totalOpen?`<div class="totbreak"><div class="kv"><span class="l">Artikel Kaufen (${ci.count})</span><span>${chf(subtotal())}</span></div><div class="kv"><span class="l">Lieferung${sel?' · '+sel.label:''}</span><span>${delivery!=null?chf(delivery):'–'}</span></div><div class="kv muted"><span class="l">Reservierungen (nicht im Total)</span><span>${S.reserved.length}</span></div></div>`:''}
+  </div>`;
+  // Completion
+  h += `<div class="card"><div class="stack">`;
+  // Kunde
+  h += `<div class="box"><div class="btitle">${ic('user',24)} KUNDE</div>`;
+  if(!S.customer){
+    const q=S.custQuery.trim().toLowerCase();
+    const hits = q? CUSTOMERS.filter(c=>(c.name+' '+c.email).toLowerCase().includes(q)) : [];
+    h += `<div class="inrow"><label class="pill ${S.focus==='cust'?'focus':''}"><input id="custIn" data-in="cust" value="${esc(S.custQuery)}" placeholder="Email Adresse / Kundenname" autocomplete="off" aria-label="Kunde suchen"></label><span class="circ">${ic('search',22)}</span></div>`;
+    if(q){ h += `<div class="sugg" role="listbox">${hits.map((c,i)=>{const a=ADDRESSES.find(x=>x.id===c.addr);return `<button type="button" class="${i===S.hl?'hl':''}" data-a="pickCust" data-id="${c.id}"><span><span class="t1">${esc(c.name)}</span><span class="t2" style="display:block">${esc(c.email)} · ${esc(a.street)}, ${a.plz} ${esc(a.city)}</span></span></button>`;}).join('')}
+      <button type="button" data-a="newCust"><span><span class="t1">+ Neuen Kunden erfassen</span><span class="t2" style="display:block">Lieferadresse mit Google-Places-Autocomplete</span></span></button></div>`; }
+    else h += `<div class="hint">${ic('info',13)} Tipp: «Keller», «Brunner», «Meier» oder «Kunz» eingeben.</div>`;
+  } else {
+    const c=S.customer;
+    h += `<div class="cname"><div><div class="n">${esc(c.name)}</div><div class="e">${esc(c.email)}${c.phone?' · '+esc(c.phone):''}</div></div><button type="button" class="xbtn" data-a="clearCust" aria-label="Kunde entfernen">${ic('x',16)}</button></div><div class="div"></div>`;
+    if(S.editingAddr || !S.address){
+      const q=S.addrQuery.trim().toLowerCase(); const toks=q.split(/\s+/).filter(Boolean);
+      const hits = toks.length? ADDRESSES.filter(a=>{const s=`${a.street} ${a.plz} ${a.city} ${COUNTRY[a.country]}`.toLowerCase(); return toks.every(t=>s.includes(t));}).slice(0,5):[];
+      h += `<div class="addr" style="align-items:center;margin-bottom:8px"><span class="lab">LIEFERADRESSE</span>${S.address?`<button type="button" class="lnk g" data-a="cancelAddr">Abbrechen</button>`:''}</div>
+      <div class="inrow"><label class="pill ${S.focus==='addr'?'focus':''}">${ic('pin',18)}<input id="addrIn" data-in="addr" value="${esc(S.addrQuery)}" placeholder="Strasse, Nr., PLZ, Ort" autocomplete="off" aria-label="Lieferadresse"></label></div>`;
+      if(toks.length){ h += `<div class="sugg">${hits.map((a,i)=>`<button type="button" class="${i===S.hl?'hl':''}" data-a="pickAddr" data-id="${a.id}">${ic('pin',16,'#8f8f8f')}<span><span class="t1">${esc(a.street)}</span><span class="t2" style="display:block">${a.plz} ${esc(a.city)}, ${COUNTRY[a.country]}</span></span></button>`).join('')}
+        <button type="button" data-a="manualAddr">${ic('edit',16,'#8f8f8f')}<span><span class="t1">${hits.length?'Andere Adresse manuell erfassen':'Keine Treffer – Adresse manuell erfassen'}</span><span class="t2" style="display:block">Nur nötig, wenn Google Maps die Adresse nicht findet</span></span></button></div><div class="powered">Vorschläge via Google Places Autocomplete (Demo-Daten)</div>`; }
+      else h += `<div class="hint">${ic('info',13)} Tipp: «Uster», «Horgen», «Bern», «Vaduz», «Lörrach» oder «Seefeld».</div>`;
+    } else {
+      const a=S.address; const dom=a.country==='CH'||a.country==='LI'; const z=flashZone(a);
+      h += `<div class="addr"><div><div class="lab">LIEFERADRESSE</div><div class="a">${esc(a.street)}<br>${esc(a.plz)} ${esc(a.city)}, ${COUNTRY[a.country]}</div></div><button type="button" class="lnk" data-a="editAddr">Ändern</button></div>`;
+      if(S.geocoding) h += `<span class="chipok"><span class="spin"></span> Google Maps prüft Adresse …</span>`;
+      else {
+        h += a.manual? `<span class="chipok w">${ic('info',13)} Manuell erfasst · nicht verifiziert</span>` : dom? `<span class="chipok">${ic('check',13)} Adresse verifiziert · Google Maps</span>` : `<span class="chipok w">${ic('info',13)} Ausland erkannt · Google Maps</span>`;
+        h += `<div class="info">${dom? `${isStadtZuerich(a)?'Stadt Zürich':'Ausserhalb Stadt Zürich'} · ${a.km.toFixed(1).replace('.0','')} km ab Lager (Hohlstrasse 100) · ${z?`Flash-Zone ${z.z}${z.via?' (via '+z.via+')':''}`:'keine Flash-Zone'}${a.country==='LI'?' · Liechtenstein wie CH':''}` : 'Keine automatische Berechnung – Lieferung ins Ausland wird manuell abgeklärt.'}</div>`;
+      }
+    }
+  }
+  h += `</div>`;
+  // Lieferart
+  const ready = S.customer && S.address && !S.editingAddr && !S.geocoding && ci.count;
+  if(!ready){
+    const hint = !ci.count? 'Keine Artikel im Bereich «Kaufen».' : S.editingAddr&&S.address? 'Lieferkosten werden nach der Adresswahl automatisch neu berechnet.' : 'Zuerst Kunde mit Lieferadresse wählen – dann werden alle Lieferarten automatisch berechnet.';
+    h += `<div><div class="dd dis"><button type="button" class="ddh" disabled><span>Lieferart wählen</span>${ic('down')}</button></div><div class="hint">${ic('info',13)} ${hint}</div></div>`;
+  } else if(S.ddOpen || !sel){
+    h += `<div><div class="dd">${S.ddOpen?`<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('up')}</button>
+      <div class="ddbody"><div class="detect">${ic('box',13)}<span>Erkannt im Warenkorb: ${ci.count} ${ci.count>1?'Stück':'Stück'}${ci.largest&&ci.largest.p?` · grösstes Objekt ${esc(short(ci.largest.p.name))} ${sorted(ci.largest.p.dims).join('×')} cm → Flash-Klasse ${ci.largest.c.label}`:''}${ci.boxes?` · ${ci.small.length} Kleinteile = ${ci.boxes} Paket${ci.boxes>1?'e':''}`:''}${ci.twoAuto?' · 2 Personen empfohlen':''}</span></div>
+      ${ORDER.map(k=>{const r=res[k]; return `<button type="button" class="opt ${S.type===k?'on':''}" data-a="pickType" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span><span class="s" style="display:block">${esc(r.ok?r.short:r.why)}</span></span><span class="p">${r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></button>`;}).join('')}
+      <div class="hint" style="padding:8px 0 0">${ic('pin',12)} Live berechnet für ${esc(S.address.plz)} ${esc(S.address.city)} – passt sich automatisch an Adresse und Warenkorb an.</div></div>`
+      : `<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('down')}</button>`}</div>
+      ${!S.ddOpen?`<div class="hint">${ic('info',13)} ${S.lostType?`«${esc(S.lostType)}» ist für diese Adresse / diesen Warenkorb nicht verfügbar – bitte neu wählen.`:'Preise werden aus Adresse + Warenkorb automatisch berechnet.'}</div>`:''}</div>`;
+  } else {
+    h += `<div class="dd"><button type="button" class="ddh" data-a="dd"><span style="display:flex;align-items:center;gap:8px"><span class="opt on" style="padding:0;border:0;width:auto"><span class="rad"></span></span>${sel.label}</span><span class="r">${sel.total!=null?chf(sel.total):'auf Anfrage'} ${ic('down')}</span></button><div class="sel">`;
+    h += sel.manual? `<span><span class="badge w">${ic('info',11)} ${sel.total==null?'Manuelle Eingabe nötig':'Manuell erfasst durch Staff'}</span></span>` : `<span><span class="badge">${ic('check',11)} Automatisch berechnet · Adresse + Warenkorb</span></span>`;
+    h += `<div class="div" style="margin:0"></div>`;
+    if(sel.manual && sel.total==null){
+      h += `<div class="warnbox"><b>Manuelle Abklärung nötig</b>Wir liefern grundsätzlich nur in die Schweiz und nach Liechtenstein. Kleinere Objekte per Paket (Zoll-/Frachtpapiere nötig), grössere Objekte via externe Spedition.</div>
+      <div class="row2"><a class="btn sm" href="tel:${R.contact.telHref}">${ic('phone',16)} ${R.contact.tel}</a><a class="btn sm" href="mailto:${R.contact.mail}?subject=${encodeURIComponent('Lieferanfrage Ausland – '+S.customer.name)}">${ic('mail',16)} ${R.contact.mail}</a></div>
+      <button type="button" class="btn sm" data-a="euModal">Tarif manuell erfassen (Staff)</button>`;
+    } else {
+      h += `<div class="lines">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}${l[2]?`<span class="s">${esc(l[2])}</span>`:''}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>
+      <div class="div" style="margin:0"></div><div class="kv big"><span class="l">Lieferkosten</span><span>${chf(sel.total)}</span></div>`;
+      if(sel.flash){
+        h += `<div class="lines"><span class="lab">OPTIONEN</span>
+        <button type="button" class="chk ${sel.two?'on':''}" data-a="two"><span class="b">${sel.two?ic('check',12,'#fff',2):''}</span><span class="l">2 Personen nötig${ci.twoAuto&&S.twoOverride===null?'<span class="auto">automatisch</span>':''}</span><span class="p">× 2</span></button>
+        <button type="button" class="chk ${S.opts.fix?'on':''}" data-a="opt" data-k="fix"><span class="b">${S.opts.fix?ic('check',12,'#fff',2):''}</span><span class="l">Fixtermin / pünktliche Lieferung</span><span class="p">+ CHF 10.–</span></button>
+        <button type="button" class="chk ${S.opts.dispose?'on':''}" data-a="opt" data-k="dispose"><span class="b">${S.opts.dispose?ic('check',12,'#fff',2):''}</span><span class="l">Entsorgung (bis 100 kg)</span><span class="p">+ CHF 25.–</span></button></div>`;
+      }
+      if(sel.note) h += `<div class="note ${sel.note.w?'w':''}">${ic('info',14)}<span>${esc(sel.note.t)}</span></div>`;
+      if(sel.manual) h += `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">Tarif bearbeiten</button></div>`;
+    }
+    h += `</div></div>`;
+  }
+  h += `</div>`;
+  const canOrder = S.customer && sel && sel.total!=null;
+  h += `<div class="cta"><button type="button" class="btn dark" data-a="order" ${canOrder?'':'disabled'}>Auftrag abschliessen ${ic('send',18)}</button>${canOrder?'':`<div class="ctahint">Kunde und Lieferart wählen, um abzuschliessen</div>`}<button type="button" class="btn" data-a="pdf">PDF Offerte Schicken</button></div>`;
+  h += `</div>`;
+  document.getElementById('panel').innerHTML = h;
+}
+
+function renderLayer(){
+  const L=document.getElementById('layer'); let h='';
+  if(S.modal==='eu'){
+    const v=parseFloat(String(euDraft).replace(',','.')); const ok=!isNaN(v)&&v>0;
+    h=`<div class="ov" data-a="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+      <div class="mhead"><h2 id="mt">EU / Ausland – Tarif erfassen</h2><button type="button" class="xbtn" data-a="closeModal" aria-label="Schliessen">${ic('x',18)}</button></div>
+      <p class="msub">Lieferung nach ${esc(S.address.city)} (${COUNTRY[S.address.country]}). Tarif auf post.ch oder bei der Spedition abfragen und hier eintragen.</p>
+      <div class="field"><label for="euIn">TARIF GEMÄSS POST.CH / SPEDITION (CHF)</label><input id="euIn" data-in="eu" inputmode="decimal" placeholder="z.B. 280.00" value="${esc(euDraft)}"></div>
+      <div class="lines" style="margin:14px 0 18px"><div class="kv"><span class="l">Mind. Verpackungskosten</span><span>CHF 50.–</span></div><div class="kv"><span class="l">Tarif</span><span id="euT">${ok?chf(Math.round(v*100)):'–'}</span></div><div class="div" style="margin:2px 0"></div><div class="kv big"><span class="l">Lieferkosten</span><span id="euSum">${ok?chf(5000+Math.round(v*100)):'–'}</span></div></div>
+      <div class="row2"><button type="button" class="btn sm" data-a="closeModal">Abbrechen</button><button type="button" class="btn sm dark" data-a="euSave" id="euSave" ${ok?'':'disabled'}>Übernehmen</button></div></div></div>`;
+  }
+  if(S.modal==='manual'){
+    const d=manualDraft; const ok=d.street&&d.plz&&d.city&&(d.country!=='CH'&&d.country!=='LI'||parseFloat(d.km)>0);
+    h=`<div class="ov" data-a="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+      <div class="mhead"><h2 id="mt">Adresse manuell erfassen</h2><button type="button" class="xbtn" data-a="closeModal" aria-label="Schliessen">${ic('x',18)}</button></div>
+      <p class="msub">Google Maps hat die Adresse nicht gefunden. PLZ bestimmt Stadt Zürich und Flash-Zone, die Distanz (einfache Strecke ab Lager) bitte selbst eintragen.</p>
+      <div class="field"><label>STRASSE, NR.</label><input data-in="m-street" value="${esc(d.street)}"></div>
+      <div class="fgrid"><div class="field"><label>PLZ</label><input data-in="m-plz" inputmode="numeric" value="${esc(d.plz)}"></div><div class="field"><label>ORT</label><input data-in="m-city" value="${esc(d.city)}"></div></div>
+      <div class="fgrid"><div class="field"><label>LAND</label><select data-in="m-country">${Object.entries(COUNTRY).map(([k,v])=>`<option value="${k}" ${d.country===k?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>DISTANZ AB LAGER (KM)</label><input data-in="m-km" inputmode="decimal" placeholder="nur CH / FL" value="${esc(d.km)}"></div></div>
+      <div class="row2" style="margin-top:8px"><button type="button" class="btn sm" data-a="closeModal">Abbrechen</button><button type="button" class="btn sm dark" data-a="manualSave" id="mSave" ${ok?'':'disabled'}>Adresse übernehmen</button></div></div></div>`;
+  }
+  if(S.modal==='picker'){
+    h=`<div class="ov" data-a="closeModal"><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+      <div class="mhead"><h2 id="mt">Produkt hinzufügen</h2><button type="button" class="xbtn" data-a="closeModal" aria-label="Schliessen">${ic('x',18)}</button></div>
+      <p class="msub">Objekte aus der H100-Objekt-DB mit echten Massen. Jedes Objekt ändert die Lieferberechnung (Flash-Klasse, Pakete, Post-Limit, 2 Personen).</p>
+      <div class="plist">${PRODUCTS.map(p=>{const inCart=S.cart.find(c=>c.id===p.id); const small=sorted(p.dims)[0]<=SMALL_MAX; return `<button type="button" class="pcard ${inCart&&!small?'in':''}" data-a="add" data-id="${p.id}"><span class="thumb"><img src="${p.img}" alt="" loading="lazy"></span><span><span class="n" style="display:block">${esc(p.name)}</span><span class="m" style="display:block">CHF ${fmt(p.price)} · ${p.dimTxt} cm · ${small?'Kleinteil':'Flash: '+classOf(p.dims).label}${!fits(p.dims,POST_MAX)?' · nicht per Post':''}${inCart?(small?' · im Warenkorb (+1)':' · im Warenkorb'):''}</span></span></button>`;}).join('')}</div></div></div>`;
+  }
+  if(S.modal==='order'){
+    const {res}=calc(); const sel=res[S.type];
+    h=`<div class="ov" data-a="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+      <div class="mhead"><h2 id="mt">Auftrag abgeschlossen</h2><button type="button" class="xbtn" data-a="closeModal" aria-label="Schliessen">${ic('x',18)}</button></div>
+      <p class="msub">Prototyp – so würde der Auftrag mit den automatisch berechneten Lieferkosten übergeben.</p>
+      <div class="lines"><div class="kv"><span class="l">Kunde</span><span>${esc(S.customer.name)}</span></div><div class="kv"><span class="l">Lieferadresse<span class="s">${esc(S.address.street)}, ${esc(S.address.plz)} ${esc(S.address.city)}</span></span><span>${COUNTRY[S.address.country]}</span></div>
+      <div class="kv"><span class="l">Artikel Kaufen (${cartInfo().count})</span><span>${chf(subtotal())}</span></div><div class="kv"><span class="l">${sel.label}</span><span>${chf(sel.total)}</span></div><div class="div" style="margin:2px 0"></div><div class="kv big"><span class="l">Total</span><span>${chf(subtotal()+sel.total)}</span></div></div>
+      <div style="margin-top:18px"><button type="button" class="btn sm dark" data-a="reset">Neuen Checkout starten</button></div></div></div>`;
+  }
+  if(S.toast) h+=`<div class="toast">${ic('check',16,'#fff')} ${esc(S.toast)}</div>`;
+  L.innerHTML=h;
+  const help=document.getElementById('help');
+  help.innerHTML = `${S.helpOpen?`<div class="helpcard" role="dialog" aria-label="Testanleitung"><h3>So testest du den Prototyp</h3>
+    <ul><li>Kunde suchen (z.B. «Keller»), dann <b>Lieferart wählen</b>: alle Preise sind schon berechnet.</li><li>Adresse <b>«Ändern»</b> → Vorschlag wählen: Preise passen sich sofort an (Distanz, Zone, Land).</li><li>Links Produkte hinzufügen oder entfernen: Flash-Klasse, Pakete, Post-Limit und «2 Personen» ändern sich automatisch.</li><li>Ausland → nur EU / Ausland, Kontakt oder Tarif manuell (einziges Popup).</li></ul>
+    <span class="lab">SCHNELL-ADRESSEN (KUNDE WIRD GESETZT)</span><div class="quick">${[['zh-seefeld','Zürich Seefeld'],['flughafen','Flughafen (Z3)'],['uster','Uster (Z5)'],['wermatswil','Wermatswil (via Uster)'],['bern','Bern'],['vaduz','Vaduz FL'],['loerrach','Lörrach DE']].map(([id,l])=>`<button type="button" data-a="quick" data-id="${id}">${l}</button>`).join('')}</div>
+    <div class="hint" style="padding:10px 0 0">${ic('info',13)} Adressen, Distanzen und Geocoding sind Demo-Daten. Im Produkt kommen sie von Google Maps. Regeln: SCD-135 + SCD-234.</div></div>`:''}
+    <button type="button" class="helpbtn" data-a="help" aria-expanded="${S.helpOpen}">${ic('help',18)} Testanleitung</button>`;
+}
+
+function render(){
+  renderCart(); renderPanel(); renderLayer();
+  if(S.focus){ const el=document.querySelector(`[data-in="${S.focus}"]`); if(el){ el.focus(); const n=el.value.length; try{el.setSelectionRange(n,n);}catch(e){} } }
+}
+
+/* ============================================================
+   Aktionen
+   ============================================================ */
+function setAddress(a){
+  const prev = S.type; S.address=a; S.editingAddr=false; S.addrQuery=''; S.focus=null; S.euTariff=null; S.ddOpen=false; S.lostType=null;
+  S.geocoding=true; render();
+  setTimeout(()=>{ S.geocoding=false; const {res}=calc();
+    if(prev && !(res[prev]&&res[prev].ok)){ S.lostType=res[prev]?res[prev].label:null; S.type=null; }
+    if(!S.type) S.ddOpen=true;
+    render(); }, 550);
+}
+function revalidateType(){ const {res}=calc(); if(S.type && !(res[S.type]&&res[S.type].ok)){ S.lostType=res[S.type]?res[S.type].label:null; S.type=null; } }
+function toast(t){ S.toast=t; renderLayer(); clearTimeout(toast._t); toast._t=setTimeout(()=>{S.toast=null; renderLayer();},2200); }
+
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-a]'); if(!t) return;
+  if(t.dataset.a==='closeModal' && t.classList.contains('ov') && e.target.closest('[data-stop]')) return;
+  const a=t.dataset.a, id=t.dataset.id;
+  switch(a){
+    case 'inc': { const c=S.cart.find(x=>x.id==id); c.qty++; revalidateType(); break; }
+    case 'dec': { const c=S.cart.find(x=>x.id==id); if(c.qty>1) c.qty--; else S.cart=S.cart.filter(x=>x.id!=id); revalidateType(); break; }
+    case 'picker': S.modal='picker'; break;
+    case 'add': { const c=S.cart.find(x=>x.id==id); if(c) c.qty++; else S.cart.push({id:+id,qty:1}); S.modal=null; revalidateType(); toast(`${short(P(+id).name)} hinzugefügt – Lieferkosten neu berechnet`); break; }
+    case 'total': S.totalOpen=!S.totalOpen; break;
+    case 'pickCust': { const c=CUSTOMERS.find(x=>x.id===id); S.customer=c; S.custQuery=''; S.focus=null; S.hl=0; setAddress(ADDRESSES.find(x=>x.id===c.addr)); return; }
+    case 'newCust': S.customer={name:S.custQuery.trim()?S.custQuery.trim().replace(/^\w/,m=>m.toUpperCase()):'Neukunde', email:'E-Mail noch erfassen', phone:''}; S.custQuery=''; S.address=null; S.editingAddr=true; S.focus='addr'; S.hl=0; break;
+    case 'clearCust': S=Object.assign(S,{customer:null,address:null,type:null,ddOpen:false,editingAddr:false,euTariff:null,lostType:null,focus:'cust'}); break;
+    case 'editAddr': S.editingAddr=true; S.addrQuery=''; S.focus='addr'; S.hl=0; break;
+    case 'cancelAddr': S.editingAddr=false; S.focus=null; break;
+    case 'pickAddr': setAddress(ADDRESSES.find(x=>x.id===id)); return;
+    case 'manualAddr': manualDraft={street:S.addrQuery,plz:'',city:'',country:'CH',km:''}; S.modal='manual'; S.focus=null; break;
+    case 'manualSave': { const d=manualDraft; S.modal=null; setAddress({id:'manual',street:d.street,plz:d.plz.trim(),city:d.city,country:d.country,km:parseFloat(String(d.km).replace(',','.'))||0,manual:true}); return; }
+    case 'dd': S.ddOpen=!S.ddOpen; S.lostType=null; break;
+    case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; break;
+    case 'opt': S.opts[t.dataset.k]=!S.opts[t.dataset.k]; break;
+    case 'two': { const ci=cartInfo(); const cur=twoPersons(ci); S.twoOverride = (!cur===!!ci.twoAuto)? null : !cur; break; }
+    case 'euModal': euDraft=S.euTariff!=null?(S.euTariff/100).toFixed(2):''; S.modal='eu'; S.focus='eu'; break;
+    case 'euSave': S.euTariff=Math.round(parseFloat(String(euDraft).replace(',','.'))*100); S.modal=null; S.focus=null; toast('Tarif übernommen – Total aktualisiert'); break;
+    case 'closeModal': S.modal=null; S.focus=null; break;
+    case 'order': S.modal='order'; break;
+    case 'pdf': toast('PDF-Offerte inkl. Lieferkosten erstellt (Prototyp)'); return;
+    case 'help': S.helpOpen=!S.helpOpen; break;
+    case 'quick': { const ad=ADDRESSES.find(x=>x.id===id); const c=CUSTOMERS.find(x=>x.addr===id)||{name:'Testkunde',email:'test@h100.ch',phone:''}; S.customer=c; S.helpOpen=false; setAddress(ad); return; }
+    case 'reset': S=INITIAL(); break;
+  }
+  render();
+});
+document.addEventListener('input', e=>{
+  const k=e.target.dataset.in; if(!k) return; const v=e.target.value;
+  if(k==='cust'){ S.custQuery=v; S.focus='cust'; S.hl=0; render(); }
+  else if(k==='addr'){ S.addrQuery=v; S.focus='addr'; S.hl=0; render(); }
+  else if(k==='eu'){ euDraft=v; const n=parseFloat(v.replace(',','.')); const ok=!isNaN(n)&&n>0; document.getElementById('euT').textContent=ok?chf(Math.round(n*100)):'–'; document.getElementById('euSum').textContent=ok?chf(5000+Math.round(n*100)):'–'; document.getElementById('euSave').disabled=!ok; }
+  else if(k.startsWith('m-')){ manualDraft[k.slice(2)]=v; const d=manualDraft; document.getElementById('mSave').disabled=!(d.street&&d.plz&&d.city&&(d.country!=='CH'&&d.country!=='LI'||parseFloat(String(d.km).replace(',','.'))>0)); }
+});
+document.addEventListener('change', e=>{ if(e.target.dataset.in==='m-country'){ manualDraft.country=e.target.value; const d=manualDraft; document.getElementById('mSave').disabled=!(d.street&&d.plz&&d.city&&(d.country!=='CH'&&d.country!=='LI'||parseFloat(String(d.km).replace(',','.'))>0)); } });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && S.modal){ S.modal=null; S.focus=null; render(); return; }
+  const k=e.target.dataset&&e.target.dataset.in; if(k!=='cust'&&k!=='addr') return;
+  const btns=[...document.querySelectorAll('.sugg button')]; if(!btns.length) return;
+  if(e.key==='ArrowDown'){ e.preventDefault(); S.hl=Math.min(S.hl+1,btns.length-1); render(); }
+  if(e.key==='ArrowUp'){ e.preventDefault(); S.hl=Math.max(S.hl-1,0); render(); }
+  if(e.key==='Enter'){ e.preventDefault(); (btns[S.hl]||btns[0]).click(); }
+});
+document.addEventListener('focusin', e=>{ const k=e.target.dataset&&e.target.dataset.in; if(k==='cust'||k==='addr'){ if(S.focus!==k){ S.focus=k; e.target.closest('.pill')&&e.target.closest('.pill').classList.add('focus'); } } });
+render();
+</script>
+</body>
+</html>
