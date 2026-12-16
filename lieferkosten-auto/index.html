@@ -137,7 +137,74 @@ h1{font-size:24px;font-weight:500;text-align:center;margin:36px 0 34px}
 .grp:hover{background:var(--sub)}
 .dchip{cursor:pointer;border:0}
 .dchip.open{background:var(--warnbg);color:var(--warn)}
-/* Kunde (Design aus checkout-kundenabgleich) */
+/* Kunden-Box 1:1 aus checkout-kundenabgleich */
+.kc{position:relative;border:.85px solid var(--ink);border-radius:16px;padding:12px 16px 14px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.kc.hint{border-color:#ff781d}
+.kc .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.kc .lbl{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.4px}
+.kc .who{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.kc .av{width:40px;height:40px;flex-shrink:0;border-radius:999px;background:#f3f3f3;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.4px}
+.kc .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.kc .nm .n{font-size:16px}.kc .nm .e{font-size:12px;color:#757575;overflow-wrap:anywhere}
+.kc .x{width:36px;height:36px;margin-right:-8px;display:flex;align-items:center;justify-content:center}
+.kc .pen34{width:34px;height:34px;flex-shrink:0;border-radius:999px;border:.85px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center}
+.kc .srch{position:relative;display:flex;align-items:center;gap:8px}
+.kc .srch input{flex:1;min-width:0;height:36px;border:.85px solid var(--ink);border-radius:999px;padding:0 16px;font-size:14px;background:#fff;outline:0}
+.kc .srch .go{width:40px;height:40px;flex-shrink:0;border-radius:999px;border:.85px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center}
+.kc .pop{position:absolute;top:50px;left:-8px;right:-8px;z-index:10;background:#fff;border:.85px solid var(--ink);border-radius:23px;box-shadow:0 0 25px rgba(0,0,0,.2);padding:4px 18px;animation:fade .18s ease-out}
+.kc .sg{width:100%;min-height:50px;border-bottom:.85px solid #ececec;padding:8px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left}
+.kc .sg .a{font-size:14px}.kc .sg .b{font-size:11px;line-height:14px;font-weight:400;letter-spacing:.2px;color:#a6a6a6}
+.kc .sg:hover .a{text-decoration:underline;text-underline-offset:3px}
+.kc .newc{width:100%;height:40px;margin:12px 0 10px;border:.85px solid var(--ink);border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+.kc .alert{margin:0;font-size:12px;color:#a84a0c}
+.kc .sec{display:flex;flex-direction:column;border-top:.85px solid var(--ink);padding-top:4px}
+.kc .ar{display:flex;align-items:center;gap:8px}
+.kc .pick{flex:1;min-width:0;min-height:50px;display:flex;align-items:center;gap:12px;padding:8px 0;text-align:left}
+.kc .pick:disabled{cursor:default}
+.kc .rad{width:18px;height:18px;flex-shrink:0;border-radius:999px;border:.85px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.kc .rad i{width:10px;height:10px;border-radius:999px;background:var(--ink)}
+.kc .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kc .s1{font-size:14px;line-height:19px}.kc .s2{font-size:12px;line-height:16px;color:#757575}.kc .s3{font-size:11px;line-height:15px;color:#8f8f8f}.kc .s4{font-size:11px;line-height:15px;color:#cf8a5c}
+.kc .pen{width:32px;height:32px;flex-shrink:0;border-radius:999px;color:#757575;display:flex;align-items:center;justify-content:center}.kc .pen:hover{color:var(--ink)}
+.tags{display:flex;gap:4px;flex-shrink:0}
+.tag{display:inline-flex;align-items:center;height:16px;padding:0 6px;border-radius:999px;font-size:11px;letter-spacing:.4px;color:#191919;font-weight:500}
+.kc .foot{display:flex;align-items:center;gap:8px}.kc .foot .cnt{flex:1;font-size:12px;color:#a6a6a6}
+.kc .b34{height:34px;padding:0 16px;border-radius:999px;border:.85px solid var(--ink);background:#fff;font-size:12px}
+.kc .b34.dark{background:var(--ink);color:#fff;padding:0 12px 0 16px;display:flex;align-items:center;gap:6px}
+.kc .crow{display:flex;align-items:center;gap:10px;min-height:36px;border-bottom:.85px solid #ececec}
+.kc .crow .nmx{flex:1;font-size:13px}
+.pulse{animation:h100pulse 1s ease-in-out infinite}
+@keyframes h100pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.kc .flag{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 10px;border-radius:10px;font-size:12px}
+.kc .fin{display:flex;flex-direction:column;gap:2px;border-top:.85px solid var(--ink);padding-top:12px;animation:fade .2s}
+.kc .b38{height:38px;border-radius:999px;border:.85px solid var(--ink);background:#fff;font-size:13px;width:100%}
+.kc .b38.dark{background:var(--ink);color:#fff}
+.kc .checking{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:fade .2s}
+.kc .gc{width:44px;height:44px;border-radius:999px;background:#439143;color:#fff;display:flex;align-items:center;justify-content:center}
+.kc .coll{display:flex;align-items:flex-start;gap:10px;padding-top:10px;border-top:.85px solid var(--ink);animation:fade .2s}
+.kc .gdot{width:18px;height:18px;margin-top:1px;flex-shrink:0;border-radius:999px;background:#439143;color:#fff;display:flex;align-items:center;justify-content:center}
+/* Kontakt-Dialog wie checkout-kundenabgleich */
+.ov2{position:fixed;inset:0;z-index:50;background:rgba(25,25,25,.68);display:flex;justify-content:center;align-items:flex-start;padding:64px 16px 32px;overflow-y:auto;animation:fade .15s}
+.m2{position:relative;width:480px;max-width:100%;background:#fff;border:.85px solid var(--ink);border-radius:23px;padding:24px;display:flex;flex-direction:column;gap:24px}
+.m2 .cls{position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:999px;border:.85px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center}
+.m2 h2{margin:0;font-size:22px;font-weight:500;line-height:28px}.m2 .sub{margin:6px 0 0;font-size:14px;line-height:20px;color:#757575}
+.m2 .pills{display:flex;gap:8px}.m2 .pills button{flex:1;height:40px;border-radius:999px;border:.85px solid var(--ink);font-size:14px}
+.m2 .pills button.on{background:var(--ink);color:#fff}
+.m2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m2 .ff{position:relative;display:flex;flex-direction:column;gap:2px;padding:7px 14px;border:.85px solid var(--ink);border-radius:16px}
+.m2 .ff.bad{border-color:#e5332a}
+.m2 .ff span{font-size:12px;color:#757575}.m2 .ff input,.m2 .ff select{border:0;padding:0;height:22px;font-size:15px;background:transparent;width:100%;outline:0}
+.m2 .ff .ac{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:5;background:#fff;border:.85px solid var(--ink);border-radius:16px;box-shadow:0 0 25px rgba(0,0,0,.15);padding:4px 14px}
+.m2 .ff .ac button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:44px;border-bottom:.85px solid #ececec;padding:6px 0}
+.m2 .ff .ac button:last-of-type{border-bottom:0}
+.m2 .ff .ac .p{font-size:10px;color:var(--light);text-align:right;padding:4px 0 6px}
+.m2 .err{margin:0;font-size:12px;color:#b0261c}
+.m2 .scope{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:.85px solid #e3e3e3}
+.m2 .scope .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.m2 .scope button{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;border-radius:999px;border:.85px solid #c4c4c4;font-size:13px;text-align:left}
+.m2 .scope .bx{width:18px;height:18px;flex-shrink:0;border-radius:6px;border:.85px solid var(--ink);display:flex;align-items:center;justify-content:center;color:#fff}
+.m2 .foot2{display:flex;gap:10px}.m2 .foot2 button{flex:1;height:44px;border-radius:999px;border:.85px solid var(--ink);font-size:15px;white-space:nowrap;padding:0 14px}
+.m2 .foot2 .pr{flex:2;background:var(--ink);color:#fff}
+/* alt */
 .kcard{border:.85px solid var(--ink);border-radius:16px;padding:12px 16px 14px;display:flex;flex-direction:column;gap:12px;background:#fff}
 .khead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
 .kwho{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
@@ -239,12 +306,26 @@ const ADDRESSES = [
   {id:'paris', street:'Rue de Rivoli 10', plz:'75001', city:'Paris', country:'FR', km:610}
 ];
 const COUNTRY = {CH:'Schweiz', LI:'Liechtenstein', DE:'Deutschland', FR:'Frankreich', IT:'Italien', AT:'Österreich', XX:'Anderes Land'};
+const TAGC={B33:'#5baedd', MMR:'#f2acd2', V3:'#edba55'}, SHOPN={B33:'Bogen33', MMR:'Memorie.ch', V3:'Viadukt*3'}, SHOPS=['B33','MMR','V3'];
+const SHOPCODE={Bogen33:'B33', Memorie:'MMR', Viadukt:'V3'};
+const tagHtml = k => `<span class="tag" style="background:${TAGC[k]}">${k}</span>`;
+const A = id => ADDRESSES.find(a=>a.id===id);
+const rec = (o) => Object.assign({anrede:'', firma:'', email:'', mobile:''}, o);
 const CUSTOMERS = [
-  {id:'c1', name:'Anna Keller', email:'anna.keller@gmx.ch', phone:'079 412 33 08', addr:'zh-seefeld'},
-  {id:'c2', name:'Marco Keller', email:'m.keller@bluewin.ch', phone:'078 220 14 90', addr:'uster'},
-  {id:'c3', name:'Lea Brunner', email:'lea.brunner@icloud.com', phone:'076 501 77 12', addr:'horgen'},
-  {id:'c4', name:'Thomas Meier', email:'t.meier@web.de', phone:'+49 176 4410 2290', addr:'loerrach'},
-  {id:'c5', name:'Sophie Kunz', email:'sophie.kunz@kunz.li', phone:'+423 791 22 10', addr:'vaduz'}
+  {id:'c1', name:'Anna Keller', email:'anna.keller@gmx.ch', same:5, auto:1, issues:0, records:{
+    B33:rec({anrede:'Frau', email:'anna.keller@gmx.ch', mobile:'+41 79 412 33 08', a:A('zh-seefeld'), date:'11.10.2026'}),
+    MMR:rec({anrede:'Frau', email:'anna.keller@gmx.ch', mobile:'+41 79 412 33 08', a:A('zh-seefeld'), date:'11.10.2026'})}},
+  {id:'c2', name:'Marco Keller', email:'m.keller@bluewin.ch', same:3, auto:0, issues:1, records:{
+    MMR:rec({email:'m.keller@bluewin.ch', a:A('uster')})}},
+  {id:'c3', name:'Lea Brunner', email:'lea.brunner@icloud.com', same:3, auto:2, issues:2, order:['V3','B33'], records:{
+    V3:rec({anrede:'Frau', email:'lea.brunner@icloud.com', mobile:'+41 76 501 77 12', a:A('horgen'), date:'14.09.2026'}),
+    B33:rec({firma:'Studio Brunner GmbH', email:'lea.brunner@icloud.com', mobile:'+41 78 220 14 90', a:A('zh-oerlikon'), date:'02.05.2022'})}},
+  {id:'c4', name:'Thomas Meier', email:'t.meier@web.de', same:4, auto:0, issues:0, records:{
+    B33:rec({anrede:'Herr', email:'t.meier@web.de', mobile:'+49 176 4410 2290', a:A('loerrach')})}},
+  {id:'c5', name:'Sophie Kunz', email:'sophie.kunz@kunz.li', same:6, auto:0, issues:0, records:{
+    B33:rec({anrede:'Frau', firma:'Kunz Interior AG', email:'sophie.kunz@kunz.li', mobile:'+423 791 22 10', a:A('vaduz')}),
+    MMR:rec({anrede:'Frau', firma:'Kunz Interior AG', email:'sophie.kunz@kunz.li', mobile:'+423 791 22 10', a:A('vaduz')}),
+    V3:rec({anrede:'Frau', firma:'Kunz Interior AG', email:'sophie.kunz@kunz.li', mobile:'+423 791 22 10', a:A('vaduz')})}}
 ];
 
 /* ============================================================
@@ -284,7 +365,8 @@ const INITIAL = () => ({
   customer:null, address:null, custQuery:'', addrQuery:'', editingAddr:false, focus:null, hl:0,
   ddOpen:false, type:null, opts:{fix:false, dispose:false}, twoOverride:null, euTariff:null,
   totalOpen:false, modal:null, helpOpen:false, lostType:null, geocoding:false,
-  mode:'all', assign:{}, splitObj:null
+  mode:'all', assign:{}, splitObj:null,
+  custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
 });
 let S = INITIAL();
 let manualDraft = {street:'',plz:'',city:'',country:'CH',km:''};
@@ -321,6 +403,7 @@ function calc(items=S.cart){
   // 1-Mann / 2-Mann
   [['oneMan','1-Mann Lieferung'],['twoMan','2-Mann Lieferung']].forEach(([k,label])=>{
     if(!domestic){ res[k]={label, ok:false, why:'Nur Schweiz & Liechtenstein'}; return; }
+    if(!city && a.km==null){ res[k]={label, ok:false, why:'Distanz unbekannt – Adresse über Vorschlag wählen'}; return; }
     const r=R[k]; const dist = city?0:km*r.perKm;
     res[k]={label, ok:true, total:r.base+dist,
       short: city?'Stadt Zürich · Pauschale':`${km} km ab Lager × CHF ${r.perKm/100}.–/km`,
@@ -434,7 +517,7 @@ function renderCart(){
   document.getElementById('title').textContent = `Deine Auswahl (${S.cart.length+S.reserved.length})`;
   const item = (c,kind) => { const p=P(c.id); const cl=classOf(p.dims); const small=sorted(p.dims)[0]<=SMALL_MAX;
     return `<div class="item"><div class="thumb"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"></div>
-    <div class="ibody"><div class="iname">${esc(p.name)}</div><div class="imeta">${p.shop} | Vintage | ${p.id}</div>
+    <div class="ibody"><div class="iname">${esc(p.name)}</div><div class="imeta"><span class="tag" style="background:${TAGC[SHOPCODE[p.shop]]};height:15px;font-size:10px">${p.shop==='Memorie'?'Memorie.ch':p.shop}</span> | Vintage | ${p.id}</div>
     <div class="irow"><span class="price">CHF ${fmt(p.price)}</span>
       <span class="qty">${kind==='buy'?`<button type="button" data-a="dec" data-id="${p.id}" aria-label="Weniger">${ic(c.qty>1?'minus':'trash',16)}</button><span>${c.qty}</span><button type="button" data-a="inc" data-id="${p.id}" aria-label="Mehr">${ic('plus',16)}</button>`:`<span>${c.qty}</span>`}</span>
       ${kind==='buy'?'':`<span class="dimchip">${ic('box',13)} ${p.dimTxt} cm · <b>wird nicht geliefert</b></span>`}
@@ -451,6 +534,88 @@ function renderCart(){
   </div>`;
 }
 
+function baseCust(){ if(!S.custId) return null; return S.custId==='tmp'? S.tmpCust : CUSTOMERS.find(c=>c.id===S.custId); }
+function custName(c){ return S.nameOv[c.id] || c.name; }
+function custGroups(c){
+  const ov=S.recOv[c.id]||{}; const order0=c.order||Object.keys(c.records);
+  const keys=order0.concat(Object.keys(ov).filter(k=>!order0.includes(k))); const groups=[];
+  keys.forEach(k=>{ const r=Object.assign({}, c.records[k]||{}, ov[k]||{}); if(!r.a) return;
+    const key=[r.a.street,r.a.plz,r.a.city,r.mobile,r.firma,r.anrede,r.email].join('|'); const g=groups.find(x=>x.key===key);
+    if(g){ if(!g.shops.includes(k)) g.shops.push(k); } else groups.push({key, rec:r, shops:[k], date: ov[k]?'heute':r.date}); });
+  groups.forEach(g=>g.shops.sort((x,y)=>SHOPS.indexOf(x)-SHOPS.indexOf(y)));
+  return groups;
+}
+const selIdx = gs => Math.max(0, Math.min(S.pick||0, gs.length-1));
+const chosenGroup = c => { const gs=custGroups(c); return gs[selIdx(gs)]; };
+const isSynced = c => !c.issues || !!S.synced[c.id];
+const PEN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"/></svg>';
+const TICK = (s,w) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+function renderKunde(){
+  const c=baseCust(); let h=`<div class="kc ${S.custHint&&!c?'hint':''}"><div class="top">`;
+  if(!c){
+    h+=`<span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>KUNDE</span></div>`;
+    const q=S.custQuery.trim().toLowerCase();
+    const hits=CUSTOMERS.filter(x=>!q || x.name.toLowerCase().includes(q) || Object.values(x.records).some(r=>r.email.includes(q)));
+    h+=`<div class="srch"><input id="custIn" data-in="cust" type="text" placeholder="Name, Email, Kontakt-ID" autocomplete="off" value="${esc(S.custQuery)}" aria-label="Kontakt suchen"><button type="button" class="go" data-a="custSearch" aria-label="Suchen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>`;
+    if(S.custFocus && !S.modal){ h+=`<div class="pop">${hits.length?'':'<p style="margin:12px 0 8px;font-size:13px;color:#757575">Keine Einträge</p>'}${hits.map(x=>`<button type="button" class="sg" data-a="pickCust" data-id="${x.id}"><span class="a">${esc(x.name)}</span><span class="b">${esc(x.email)}</span></button>`).join('')}<button type="button" class="newc" data-a="newCust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kontakt erfassen</button></div>`; }
+    h+=`</div>`;
+    if(S.custHint) h+=`<p class="alert" role="alert">Zuerst Kontakt wählen.</p>`;
+    return h+`</div>`;
+  }
+  const gs=custGroups(c), si=selIdx(gs), g=gs[si];
+  const open=!S.confirmed && !S.checking, coll=S.confirmed && !S.checking;
+  h+=`<span class="who"><span class="av" aria-hidden="true">${esc(initials(custName(c)))}</span><span class="nm"><span class="n">${esc(custName(c))}</span><span class="e">${esc(g?g.rec.email||c.email:c.email)}</span></span></span>`;
+  if(coll) h+=`<button type="button" class="pen34" data-a="editCust" aria-label="Bearbeiten" title="Bearbeiten">${PEN}</button>`;
+  if(open) h+=`<button type="button" class="x" data-a="clearCust" aria-label="Kunde entfernen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`;
+  h+=`</div>`;
+  if(open && S.cardPhase==='select'){
+    const choice=gs.length>1; const LBL={mobile:'Mobile', firma:'Firma', anrede:'Anrede', email:'Email'};
+    const vary=choice? Object.keys(LBL).filter(k=>new Set(gs.map(x=>x.rec[k]).filter(Boolean)).size>1):[];
+    h+=`<div class="sec">${gs.map((x,i)=>{ const diff=vary.filter(k=>x.rec[k]).map(k=>LBL[k]+' '+x.rec[k]).join(' · ');
+      return `<div class="ar" style="border-bottom:${i<gs.length-1?'.85px solid #e3e3e3':'0'}"><button type="button" class="pick" data-a="pickRow" data-i="${i}" ${choice?'':'disabled'} aria-pressed="${i===si}" aria-label="${esc(x.rec.a.street)}, ${esc(x.rec.a.plz)} ${esc(x.rec.a.city)} (${x.shops.map(k=>SHOPN[k]).join(', ')})">${choice?`<span class="rad" aria-hidden="true">${i===si?'<i></i>':''}</span>`:''}<span class="t"><span class="s1">${esc(x.rec.a.street)}</span><span class="s2">${esc(x.rec.a.plz)} ${esc(x.rec.a.city)}${x.rec.a.country!=='CH'?', '+COUNTRY[x.rec.a.country]:''}</span>${diff?`<span class="s3">${esc(diff)}</span>`:''}${!x.rec.anrede?'<span class="s4">Anrede fehlt</span>':''}</span></button><button type="button" class="pen" data-a="editRow" data-i="${i}" aria-label="Kontakt in ${x.shops.map(k=>SHOPN[k]).join(', ')} bearbeiten" title="Bearbeiten">${PEN}</button><span class="tags" aria-hidden="true">${x.shops.map(tagHtml).join('')}</span></div>`; }).join('')}</div>`;
+    if(S.warn) h+=`<p class="alert" role="alert">Zuerst Kontakt mit «Weiter» bestätigen.</p>`;
+    const shopsAll=new Set(gs.flatMap(x=>x.shops)); const single=shopsAll.size===1;
+    h+=`<div class="foot"><span class="cnt"></span>${!isSynced(c)&&!single?`<button type="button" class="b34" data-a="sync">Abgleichen</button>`:''}<button type="button" class="b34 dark" data-a="weiter">Weiter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+  }
+  if(open && S.cardPhase==='analyze'){
+    const has=new Set(gs.flatMap(x=>x.shops));
+    h+=`<div class="sec" role="status">${SHOPS.map((k,i)=>`<div class="crow">${tagHtml(k)}<span class="nmx">${SHOPN[k]}</span>${S.checkStep<=i?'<span class="pulse" style="font-size:11px;color:#a6a6a6">wird geprüft …</span>':`<span style="font-size:11px;color:#757575">${has.has(k)?'Kontakt gefunden':'Kein Kontakt, wird angelegt'}</span>`}</div>`).join('')}</div>`;
+  }
+  if(open && S.cardPhase==='result'){
+    const pl=(k,a,b)=>k+' '+(k===1?a:b);
+    const fl=[{t:pl(c.same||0,'Feld einheitlich','Felder einheitlich'),bg:'#e3efe3',fg:'#2f7a33',ic:TICK(14,1.8)}];
+    if(c.auto) fl.push({t:pl(c.auto,'Feld automatisch ergänzt','Felder automatisch ergänzt'),bg:'#f1f1f1',fg:'#191919',ic:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8.5a7.5 7.5 0 00-13.4-2"/><path d="M5 3.5v3.5h3.5"/><path d="M5 15.5a7.5 7.5 0 0013.4 2"/><path d="M19 20.5V17h-3.5"/></svg>'});
+    if(c.issues) fl.push({t:pl(c.issues,'Punkt zu klären','Punkte zu klären'),bg:'#ffebdd',fg:'#a84a0c',ic:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.1"/></svg>'});
+    h+=`<div style="display:flex;flex-direction:column;gap:6px;border-top:.85px solid var(--ink);padding-top:12px;animation:fade .25s">${fl.map(f=>`<div class="flag" style="background:${f.bg};color:${f.fg}">${f.ic}<span>${f.t}</span></div>`).join('')}</div>
+      <div style="display:flex;gap:8px"><button type="button" class="b34" style="flex:1" data-a="adjust">Anpassen</button><button type="button" class="b34" style="flex:1;background:var(--ink);color:#fff" data-a="accept">Übernehmen</button></div>`;
+  }
+  if(open && S.cardPhase==='final'){
+    const all=SHOPS.every(k=>gs.some(x=>x.shops.includes(k)));
+    h+=`<div class="fin"><span class="s1">${esc(g.rec.a.street)}</span><span class="s2">${esc(g.rec.a.plz)} ${esc(g.rec.a.city)}${g.rec.a.country!=='CH'?', '+COUNTRY[g.rec.a.country]:''}</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="b38" data-a="saveAll">${all?'In allen Shops aktualisieren':'In allen Shops speichern'}</button><button type="button" class="b38 dark" data-a="finishOnly">Abschliessen</button></div>`;
+  }
+  if(S.checking) h+=`<div class="checking" role="status"><span class="gc">${TICK(24,1.8)}</span><span style="font-size:14px;color:#2f7a33">${esc(S.checking)}</span></div>`;
+  if(coll && g) h+=`<div class="coll"><span class="gdot" aria-hidden="true">${TICK(12,2.6)}</span><span style="flex:1;min-width:0;font-size:14px;line-height:19px">${esc(g.rec.a.street)}, ${esc(g.rec.a.plz)} ${esc(g.rec.a.city)}${g.rec.a.country!=='CH'?', '+COUNTRY[g.rec.a.country]:''}${S.geocoding?' <span class="pulse" style="font-size:11px;color:#a6a6a6">· Google Maps …</span>':''}</span></div>`;
+  return h+`</div>`;
+}
+function renderEdit(){
+  const f=S.ef; const fld=(k,label,col,type,req)=>`<label class="ff ${req&&f.err&&!String(f[k]||'').trim()?'bad':''}" style="grid-column:${col}"><span>${label}</span><input type="${type}" data-in="ef-${k}" value="${esc(f[k]||'')}" autocomplete="off"></label>`;
+  const toks=(f.street||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hits=f.sugOpen&&toks.length? ADDRESSES.filter(a=>{const s=`${a.street} ${a.plz} ${a.city} ${COUNTRY[a.country]}`.toLowerCase(); return toks.every(t=>s.includes(t));}).slice(0,5):[];
+  const codes=SHOPS.filter(k=>f.scope[k]);
+  const scopeLabel = codes.length===3?'In allen 3 Shops speichern':codes.length===0?'Shop wählen':(codes.length===1?'Nur in ':'In ')+codes.map(k=>SHOPN[k]).join(' und ')+' speichern';
+  return `<div class="ov2" data-a="closeModal"><div class="m2" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1">
+    <button type="button" class="cls" data-a="closeModal" aria-label="Schliessen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div><h2 id="mt">${f.mode==='new'?'Kontakt erfassen':'Kontakt bearbeiten'}</h2><p class="sub">${f.mode==='new'?'Wird in allen 3 Shops angelegt.':(f.row?'Kontakt in '+codes.map(k=>SHOPN[k]).join(' und '):'')}</p></div>
+    <div class="pills">${['Frau','Herr','Andere'].map(a=>`<button type="button" class="${f.anrede===a?'on':''}" data-a="efAnrede" data-k="${a}" aria-pressed="${f.anrede===a}">${a}</button>`).join('')}</div>
+    <div class="grid">${fld('first','Vorname *','span 1','text',true)}${fld('last','Name *','span 1','text',true)}${fld('firma','Firma','span 2','text')}${fld('email','Email *','span 1','email',true)}${fld('mobile','Mobile','span 1','tel')}
+      <label class="ff" style="grid-column:span 2"><span>Strasse · Google Places Autocomplete</span><input type="text" data-in="ef-street" value="${esc(f.street||'')}" autocomplete="off" placeholder="Strasse, Nr., PLZ oder Ort tippen">${hits.length?`<div class="ac">${hits.map(a=>`<button type="button" data-a="efPick" data-id="${a.id}">${ic('pin',16,'#8f8f8f')}<span><span style="display:block;font-size:14px">${esc(a.street)}</span><span style="display:block;font-size:11px;color:#8f8f8f">${a.plz} ${esc(a.city)}, ${COUNTRY[a.country]}</span></span></button>`).join('')}<div class="p">Vorschläge via Google Places (Demo-Daten)</div></div>`:''}</label>
+      ${fld('plz','PLZ','span 1','text')}${fld('city','Ort','span 1','text')}</div>
+    ${f.err?'<p class="err" role="alert">Vorname, Name und Email ausfüllen.</p>':''}
+    ${f.mode==='edit'?`<div class="scope"><span style="font-size:12px;color:#757575">Speichern in</span><div class="g" role="group" aria-label="Speichern in">${SHOPS.map(k=>{const on=!!f.scope[k]; return `<button type="button" role="checkbox" aria-checked="${on}" data-a="efScope" data-k="${k}" style="background:${on?TAGC[k]:'#fff'};border-color:${on?'transparent':'#c4c4c4'};color:${on?'#191919':'#a6a6a6'}"><span class="bx" style="background:${on?'#191919':'#fff'}">${on?TICK(12,2.8):''}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${SHOPN[k]}</span></button>`;}).join('')}</div></div>`:''}
+    <div class="foot2"><button type="button" data-a="closeModal">Abbrechen</button><button type="button" class="pr" data-a="efSave" ${f.mode==='edit'&&!codes.length?'disabled':''}>${f.mode==='new'?'Speichern':scopeLabel}</button></div>
+  </div></div>`;
+}
 function modeSwitch(){
   return `<div class="seg" role="group" aria-label="Lieferart gilt für"><button type="button" class="btn sm ${S.mode==='all'?'dark':''}" data-a="mode" data-k="all" aria-pressed="${S.mode==='all'}">Ganze Bestellung</button><button type="button" class="btn sm ${S.mode==='split'?'dark':''}" data-a="mode" data-k="split" aria-pressed="${S.mode==='split'}">Pro Objekt wählen</button></div>`;
 }
@@ -476,11 +641,10 @@ function euContact(){
 function splitSummary(D){
   let h=`<div class="dd"><button type="button" class="ddh" data-a="dd"><span>Lieferart · pro Objekt</span><span class="r">${D.total!=null?chf(D.total):'–'} ${ic('down')}</span></button><div class="sel">`;
   h+=`${D.open?`<span><span class="badge w">${ic('info',11)} ${D.open} Objekt${D.open>1?'e':''} ohne Lieferart</span></span>`:''}<div class="div" style="margin:0"></div><div class="lines">`;
-  D.groups.forEach(g=>{ const r=g.r; h+=`<button type="button" class="grp" data-a="editGroup" data-id="${g.items[0].id}"><span class="kv"><span class="l">${LABEL[g.k]}<span class="s">${g.items.map(itemName).map(esc).join(', ')}</span></span><span>${r&&r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></span></button>`; });
+  D.groups.forEach(g=>{ const r=g.r; h+=`<button type="button" class="grp" data-a="editGroup" data-id="${g.items[0].id}"><span class="kv"><span class="l">${LABEL[g.k]}<span class="s">${g.items.map(itemName).map(esc).join(', ')}</span></span><span>${r&&r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></span></button>`; if(g.k==='flash'&&r&&r.ok) h+=`<div style="padding:2px 0 6px">${flashOptions(r, g.ci)}</div>`; });
   const openItems=S.cart.filter(c=>!S.assign[c.id]);
   if(openItems.length) h+=`<button type="button" class="grp" data-a="editGroup" data-id="${openItems[0].id}"><span class="kv"><span class="l" style="color:var(--warn)">Noch offen<span class="s">${openItems.map(itemName).map(esc).join(', ')}</span></span><span style="color:var(--warn)">wählen</span></span></button>`;
   h+=`</div><div class="div" style="margin:0"></div><div class="kv big"><span class="l">Lieferkosten total</span><span>${D.total!=null?chf(D.total):'–'}</span></div>`;
-  const fg=D.groups.find(g=>g.k==='flash'&&g.r&&g.r.ok); if(fg) h+=flashOptions(fg.r, fg.ci);
   const eg=D.groups.find(g=>g.k==='eu'&&g.r&&g.r.ok); if(eg) h+= eg.r.total==null? euContact() : `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">EU-Tarif bearbeiten</button></div>`;
   return h+`</div></div>`;
 }
@@ -499,36 +663,11 @@ function renderPanel(){
   // Completion
   h += `<div class="card"><div class="stack">`;
   // Kunde
-  if(!S.customer){
-    h += `<div class="box"><div class="btitle">${ic('user',24)} KUNDE</div>`;
-    const q=S.custQuery.trim().toLowerCase();
-    const hits = q? CUSTOMERS.filter(c=>(c.name+' '+c.email).toLowerCase().includes(q)) : [];
-    h += `<div class="inrow"><label class="pill ${S.focus==='cust'?'focus':''}"><input id="custIn" data-in="cust" value="${esc(S.custQuery)}" placeholder="Email Adresse / Kundenname" autocomplete="off" aria-label="Kunde suchen"></label><span class="circ">${ic('search',22)}</span></div>`;
-    if(q){ h += `<div class="sugg" role="listbox">${hits.map((c,i)=>{const a=ADDRESSES.find(x=>x.id===c.addr);return `<button type="button" class="${i===S.hl?'hl':''}" data-a="pickCust" data-id="${c.id}"><span><span class="t1">${esc(c.name)}</span><span class="t2" style="display:block">${esc(c.email)} · ${esc(a.street)}, ${a.plz} ${esc(a.city)}</span></span></button>`;}).join('')}
-      <button type="button" data-a="newCust"><span><span class="t1">+ Neuen Kunden erfassen</span><span class="t2" style="display:block">Lieferadresse mit Google-Places-Autocomplete</span></span></button></div>`; }
-    h += `</div>`;
-  } else {
-    const c=S.customer;
-    h += `<div class="kcard"><div class="khead"><span class="kwho"><span class="kav" aria-hidden="true">${esc(initials(c.name))}</span><span class="kname"><span class="n">${esc(c.name)}</span><span class="e">${esc(c.email)}${c.phone?' · '+esc(c.phone):''}</span></span></span><button type="button" class="kx" data-a="clearCust" aria-label="Kunde entfernen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="kaddr">`;
-    if(S.editingAddr || !S.address){
-      const q=S.addrQuery.trim().toLowerCase(); const toks=q.split(/\s+/).filter(Boolean);
-      const hits = toks.length? ADDRESSES.filter(a=>{const s=`${a.street} ${a.plz} ${a.city} ${COUNTRY[a.country]}`.toLowerCase(); return toks.every(t=>s.includes(t));}).slice(0,5):[];
-      h += `<div class="addr klab" style="align-items:center;margin-bottom:8px"><span>LIEFERADRESSE</span>${S.address?`<button type="button" class="lnk g" data-a="cancelAddr">Abbrechen</button>`:''}</div>
-      <div class="inrow"><label class="pill ${S.focus==='addr'?'focus':''}">${ic('pin',18)}<input id="addrIn" data-in="addr" value="${esc(S.addrQuery)}" placeholder="Strasse, Nr., PLZ, Ort" autocomplete="off" aria-label="Lieferadresse"></label></div>`;
-      if(toks.length){ h += `<div class="sugg">${hits.map((a,i)=>`<button type="button" class="${i===S.hl?'hl':''}" data-a="pickAddr" data-id="${a.id}">${ic('pin',16,'#8f8f8f')}<span><span class="t1">${esc(a.street)}</span><span class="t2" style="display:block">${a.plz} ${esc(a.city)}, ${COUNTRY[a.country]}</span></span></button>`).join('')}
-        <button type="button" data-a="manualAddr">${ic('edit',16,'#8f8f8f')}<span><span class="t1">${hits.length?'Andere Adresse manuell erfassen':'Keine Treffer – Adresse manuell erfassen'}</span><span class="t2" style="display:block">Nur nötig, wenn Google Maps die Adresse nicht findet</span></span></button></div><div class="powered">Vorschläge via Google Places Autocomplete (Demo-Daten)</div>`; }
-      else h += `<div class="hint">${ic('info',13)} Tipp: «Uster», «Horgen», «Bern», «Vaduz», «Lörrach» oder «Seefeld».</div>`;
-    } else {
-      const a=S.address;
-      h += `<div class="klab">LIEFERADRESSE</div><div class="krow" style="padding-top:2px"><span class="t"><span class="s1">${esc(a.street)}</span><span class="s2">${esc(a.plz)} ${esc(a.city)}${a.country!=='CH'?', '+COUNTRY[a.country]:''}</span></span><button type="button" class="kpen" data-a="editAddr" aria-label="Lieferadresse ändern" title="Ändern"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.7 18.5z"/></svg></button><span class="ktag">${a.country}</span></div>`;
-      if(S.geocoding) h += `<span class="chipok" style="margin-top:4px"><span class="spin"></span> Google Maps prüft Adresse …</span>`;
-    }
-    h += `</div></div>`;
-  }
+  h += renderKunde();
   // Lieferart
-  const ready = S.customer && S.address && !S.editingAddr && !S.geocoding && ci.count;
+  const ready = S.customer && S.confirmed && S.address && !S.geocoding && ci.count;
   if(!ready){
-    const hint = !ci.count? 'Keine Artikel im Bereich «Kaufen».' : S.editingAddr&&S.address? 'Lieferkosten werden nach der Adresswahl automatisch neu berechnet.' : '';
+    const hint = !ci.count? 'Keine Artikel im Bereich «Kaufen».' : '';
     h += `<div><div class="dd dis"><button type="button" class="ddh" disabled><span>Lieferart wählen</span>${ic('down')}</button></div>${hint?`<div class="hint">${ic('info',13)} ${hint}</div>`:''}</div>`;
   } else if(S.ddOpen || (D.split ? !D.groups.length : !sel)){
     h += `<div><div class="dd">${S.ddOpen?`<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('up')}</button>
@@ -553,8 +692,7 @@ function renderPanel(){
     h += `</div></div>`;
   }
   h += `</div>`;
-  const canOrder = !!S.customer;
-  h += `<div class="cta"><button type="button" class="btn dark" data-a="order" ${canOrder?'':'disabled'}>Auftrag abschliessen ${ic('send',18)}</button>${canOrder?'':`<div class="ctahint">Kunde wählen, um abzuschliessen</div>`}<button type="button" class="btn" data-a="pdf">PDF Offerte Schicken</button></div>`;
+  h += `<div class="cta"><button type="button" class="btn dark" data-a="order" style="height:${S.confirmed?'48px':'40px'};transition:height .2s ease">Auftrag abschliessen ${ic('send',18)}</button><button type="button" class="btn" data-a="pdf">PDF Offerte Schicken</button></div>`;
   h += `</div>`;
   document.getElementById('panel').innerHTML = h;
 }
@@ -598,11 +736,12 @@ function renderLayer(){
       <div class="kv"><span class="l">Artikel Kaufen (${cartInfo().count})</span><span>${chf(subtotal())}</span></div>${rows}<div class="div" style="margin:2px 0"></div><div class="kv big"><span class="l">Total</span><span>${chf(subtotal()+del)}</span></div></div>
       <div style="margin-top:18px"><button type="button" class="btn sm dark" data-a="reset">Neuen Checkout starten</button></div></div></div>`;
   }
+  if(S.modal==='edit' && S.ef) h=renderEdit();
   if(S.toast) h+=`<div class="toast">${ic('check',16,'#fff')} ${esc(S.toast)}</div>`;
   L.innerHTML=h;
   const help=document.getElementById('help');
   help.innerHTML = `${S.helpOpen?`<div class="helpcard" role="dialog" aria-label="Testanleitung"><h3>So testest du den Prototyp</h3>
-    <ul><li>Kunde suchen (z.B. «Keller»), dann <b>Lieferart wählen</b>: alle Preise sind schon berechnet.</li><li>Adresse <b>«Ändern»</b> → Vorschlag wählen: Preise passen sich sofort an (Distanz, Zone, Land).</li><li>Links Produkte hinzufügen oder entfernen: Flash-Klasse, Pakete, Post-Limit und «2 Personen» ändern sich automatisch.</li><li>Ausland → nur EU / Ausland, Kontakt oder Tarif manuell (einziges Popup).</li></ul>
+    <ul><li>Kontakt suchen (z.B. «Keller», «Brunner»), Shop-Kontakt wählen, «Weiter» → «Abschliessen» oder «In allen Shops speichern».</li><li>Danach <b>Lieferart wählen</b>: alle Preise sind schon berechnet – ganze Bestellung oder pro Objekt.</li><li>Adresse ändern: Stift → «Strasse» mit Google-Places-Vorschlägen (z.B. «Uster», «Bern», «Lörrach»).</li><li>Links Produkte hinzufügen oder entfernen: die Preise passen sich sofort an.</li><li>Ausland → nur EU / Ausland, Kontakt oder Tarif manuell.</li></ul>
     <span class="lab">SCHNELL-ADRESSEN (KUNDE WIRD GESETZT)</span><div class="quick">${[['zh-seefeld','Zürich Seefeld'],['flughafen','Flughafen (Z3)'],['uster','Uster (Z5)'],['wermatswil','Wermatswil (via Uster)'],['bern','Bern'],['vaduz','Vaduz FL'],['loerrach','Lörrach DE']].map(([id,l])=>`<button type="button" data-a="quick" data-id="${id}">${l}</button>`).join('')}</div>
     <div class="hint" style="padding:10px 0 0">${ic('info',13)} Adressen, Distanzen und Geocoding sind Demo-Daten. Im Produkt kommen sie von Google Maps. Regeln: SCD-135 + SCD-234.</div></div>`:''}
     <button type="button" class="helpbtn" data-a="help" aria-expanded="${S.helpOpen}">${ic('help',18)} Testanleitung</button>`;
@@ -628,11 +767,38 @@ function revalidateType(){
   Object.keys(S.assign).forEach(id=>{ if(!S.cart.find(c=>c.id==id)) delete S.assign[id]; });
   if(S.mode==='split'){ splitGroups().forEach(g=>{ if(!g.r||!g.r.ok){ g.items.forEach(c=>delete S.assign[c.id]); S.lostType=LABEL[g.k]; } }); if(!S.cart.find(c=>c.id===S.splitObj)) S.splitObj=(S.cart.find(c=>!S.assign[c.id])||S.cart[0]||{}).id; return; }
   const {res}=calc(); if(S.type && !(res[S.type]&&res[S.type].ok)){ S.lostType=res[S.type]?res[S.type].label:null; S.type=null; } }
+let timers=[]; function clearTimers(){ timers.forEach(clearTimeout); timers=[]; } function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
+function selectCustomer(id){
+  clearTimers(); S.custId=id; const c=baseCust();
+  Object.assign(S,{customer:{name:custName(c), email:c.email, phone:''}, custQuery:'', custFocus:false, focus:null, pick:0, cardPhase:'select', confirmed:false, checking:'', custHint:false, warn:false, address:null, type:null, assign:{}, ddOpen:false, euTariff:null, lostType:null});
+}
+function saveAllShops(c){ const g=chosenGroup(c); const r=Object.assign({}, g.rec); S.recOv[c.id]={B33:r, MMR:r, V3:r}; S.synced[c.id]=true; S.pick=0; }
+function finalize(text){
+  const c=baseCust(); const g=chosenGroup(c); clearTimers(); S.cardPhase='select'; S.checking=text; S.warn=false; render();
+  later(()=>{ S.checking=''; S.confirmed=true; S.customer={name:custName(c), email:g.rec.email||c.email, phone:g.rec.mobile||''}; setAddress(g.rec.a); }, 900);
+}
+function openEdit(c, g, row){
+  const nm=custName(c).split(' '); const r=g?g.rec:{};
+  S.ef={mode:'edit', row, anrede:r.anrede||'', first:nm[0]||'', last:nm.slice(1).join(' '), firma:r.firma||'', email:r.email||c.email, mobile:r.mobile||'', street:r.a?r.a.street:'', plz:r.a?r.a.plz:'', city:r.a?r.a.city:'', a:r.a||null,
+    scope: row&&g? {B33:g.shops.includes('B33'), MMR:g.shops.includes('MMR'), V3:g.shops.includes('V3')} : {B33:true,MMR:true,V3:true}, err:false};
+  S.modal='edit';
+}
+function saveEdit(){
+  const f=S.ef; if(!f.first.trim()||!f.last.trim()||!f.email.trim()){ f.err=true; return false; }
+  const a = f.a && f.a.street===f.street && f.a.plz===f.plz ? f.a : {id:'manual', street:f.street||'—', plz:(f.plz||'').trim(), city:f.city||'', country:'CH', km:null, manual:true};
+  const r=rec({anrede:f.anrede, firma:f.firma, email:f.email.trim(), mobile:f.mobile, a});
+  const name=(f.first+' '+f.last).trim();
+  if(f.mode==='new'){ S.tmpCust={id:'tmp', name, email:r.email, same:0, auto:0, issues:0, records:{B33:r, MMR:r, V3:r}}; selectCustomer('tmp'); S.modal=null; S.ef=null; finalize('Kontakt bereit'); return true; }
+  const c=baseCust(); S.nameOv[c.id]=name; const codes=SHOPS.filter(k=>f.scope[k]);
+  const ov=Object.assign({}, S.recOv[c.id]||{}); codes.forEach(k=>{ ov[k]=r; }); S.recOv[c.id]=ov; S.modal=null; S.ef=null;
+  if(codes.length===3){ S.synced[c.id]=true; S.pick=0; finalize('Kontakt bereit'); return true; }
+  S.cardPhase='select'; return false;
+}
 function toast(t){ S.toast=t; renderLayer(); clearTimeout(toast._t); toast._t=setTimeout(()=>{S.toast=null; renderLayer();},2200); }
 
 document.addEventListener('click', e=>{
   const t=e.target.closest('[data-a]'); if(!t) return;
-  if(t.dataset.a==='closeModal' && t.classList.contains('ov') && e.target.closest('[data-stop]')) return;
+  if(t.dataset.a==='closeModal' && (t.classList.contains('ov')||t.classList.contains('ov2')) && e.target.closest('[data-stop]')) return;
   const a=t.dataset.a, id=t.dataset.id;
   switch(a){
     case 'inc': { const c=S.cart.find(x=>x.id==id); c.qty++; revalidateType(); break; }
@@ -640,12 +806,6 @@ document.addEventListener('click', e=>{
     case 'picker': S.modal='picker'; break;
     case 'add': { const c=S.cart.find(x=>x.id==id); if(c) c.qty++; else S.cart.push({id:+id,qty:1}); S.modal=null; revalidateType(); toast(`${short(P(+id).name)} hinzugefügt – Lieferkosten neu berechnet`); break; }
     case 'total': S.totalOpen=!S.totalOpen; break;
-    case 'pickCust': { const c=CUSTOMERS.find(x=>x.id===id); S.customer=c; S.custQuery=''; S.focus=null; S.hl=0; setAddress(ADDRESSES.find(x=>x.id===c.addr)); return; }
-    case 'newCust': S.customer={name:S.custQuery.trim()?S.custQuery.trim().replace(/^\w/,m=>m.toUpperCase()):'Neukunde', email:'E-Mail noch erfassen', phone:''}; S.custQuery=''; S.address=null; S.editingAddr=true; S.focus='addr'; S.hl=0; break;
-    case 'clearCust': S=Object.assign(S,{customer:null,address:null,type:null,assign:{},ddOpen:false,editingAddr:false,euTariff:null,lostType:null,focus:'cust'}); break;
-    case 'editAddr': S.editingAddr=true; S.addrQuery=''; S.focus='addr'; S.hl=0; break;
-    case 'cancelAddr': S.editingAddr=false; S.focus=null; break;
-    case 'pickAddr': setAddress(ADDRESSES.find(x=>x.id===id)); return;
     case 'manualAddr': manualDraft={street:S.addrQuery,plz:'',city:'',country:'CH',km:''}; S.modal='manual'; S.focus=null; break;
     case 'manualSave': { const d=manualDraft; S.modal=null; setAddress({id:'manual',street:d.street,plz:d.plz.trim(),city:d.city,country:d.country,km:parseFloat(String(d.km).replace(',','.'))||0,manual:true}); return; }
     case 'dd': S.ddOpen=!S.ddOpen; S.lostType=null; break;
@@ -661,31 +821,52 @@ document.addEventListener('click', e=>{
     case 'euModal': euDraft=S.euTariff!=null?(S.euTariff/100).toFixed(2):''; S.modal='eu'; S.focus='eu'; break;
     case 'euSave': S.euTariff=Math.round(parseFloat(String(euDraft).replace(',','.'))*100); S.modal=null; S.focus=null; toast('Tarif übernommen – Total aktualisiert'); break;
     case 'closeModal': S.modal=null; S.focus=null; break;
-    case 'order': S.modal='order'; break;
     case 'pdf': toast('PDF-Offerte inkl. Lieferkosten erstellt (Prototyp)'); return;
     case 'help': S.helpOpen=!S.helpOpen; break;
-    case 'quick': { const ad=ADDRESSES.find(x=>x.id===id); const c=CUSTOMERS.find(x=>x.addr===id)||{name:'Testkunde',email:'test@h100.ch',phone:''}; S.customer=c; S.helpOpen=false; setAddress(ad); return; }
     case 'reset': S=INITIAL(); break;
+    case 'custSearch': { const q=S.custQuery.trim().toLowerCase(); const m=CUSTOMERS.filter(x=>q&&(x.name.toLowerCase().includes(q)||x.email.includes(q))); if(m.length===1){ selectCustomer(m[0].id); } else { S.custFocus=true; S.focus='cust'; } break; }
+    case 'pickCust': selectCustomer(id); break;
+    case 'newCust': { const q=S.custQuery.trim(); const p=q.includes('@')?[]:q.split(' ').filter(Boolean); S.ef={mode:'new', anrede:'', first:p[0]||'', last:p.slice(1).join(' '), firma:'', email:q.includes('@')?q:'', mobile:'', street:'', plz:'', city:'', a:null, scope:{B33:true,MMR:true,V3:true}, err:false}; S.custFocus=false; S.focus=null; S.modal='edit'; break; }
+    case 'clearCust': clearTimers(); Object.assign(S,{custId:null, customer:null, custQuery:'', custFocus:false, confirmed:false, checking:'', cardPhase:'select', address:null, type:null, assign:{}, ddOpen:false, euTariff:null, lostType:null, warn:false}); break;
+    case 'pickRow': S.pick=+t.dataset.i; S.warn=false; break;
+    case 'editRow': { const c=baseCust(); const g=custGroups(c)[+t.dataset.i]; openEdit(c,g,true); break; }
+    case 'weiter': clearTimers(); S.cardPhase='final'; S.warn=false; break;
+    case 'sync': clearTimers(); S.cardPhase='analyze'; S.checkStep=0; [1,2,3].forEach(k=>later(()=>{S.checkStep=k; render();},400*k)); later(()=>{S.cardPhase='result'; render();},400*3+350); break;
+    case 'adjust': { const c=baseCust(); openEdit(c, custGroups(c)[0], false); break; }
+    case 'accept': { const c=baseCust(); S.pick=0; saveAllShops(c); finalize('Kontakt in allen Shops gespeichert'); return; }
+    case 'saveAll': { const c=baseCust(); saveAllShops(c); finalize('Kontakt in allen Shops gespeichert'); return; }
+    case 'finishOnly': finalize('Kontakt übernommen'); return;
+    case 'editCust': S.confirmed=false; S.cardPhase='select'; break;
+    case 'efAnrede': S.ef.anrede=t.dataset.k; break;
+    case 'efScope': S.ef.scope[t.dataset.k]=!S.ef.scope[t.dataset.k]; break;
+    case 'efPick': { const a=A(id); Object.assign(S.ef,{a, street:a.street, plz:a.plz, city:a.city, sugOpen:false}); S.focus=null; break; }
+    case 'efSave': if(saveEdit()) return; break;
+    case 'order': if(!S.custId){ S.custHint=true; } else if(!S.confirmed){ S.warn=true; S.cardPhase='select'; } else S.modal='order'; break;
+    case 'quick': { const ex=CUSTOMERS.find(c=>Object.values(c.records).some(r=>r.a.id===id)); if(ex){ selectCustomer(ex.id); S.pick=Math.max(0,custGroups(ex).findIndex(g=>g.rec.a.id===id)); } else { S.tmpCust={id:'tmp', name:'Testkunde', email:'test@h100.ch', same:3, auto:0, issues:0, records:{B33:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)}), MMR:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)}), V3:rec({anrede:'Frau', email:'test@h100.ch', a:A(id)})}}; selectCustomer('tmp'); } S.helpOpen=false; finalize('Kontakt übernommen'); return; }
   }
   render();
 });
 document.addEventListener('input', e=>{
   const k=e.target.dataset.in; if(!k) return; const v=e.target.value;
-  if(k==='cust'){ S.custQuery=v; S.focus='cust'; S.hl=0; render(); }
+  if(k==='cust'){ S.custQuery=v; S.focus='cust'; S.custFocus=true; S.custHint=false; render(); }
+  else if(k==='ef-street'){ S.ef.street=v; S.ef.sugOpen=true; S.focus='ef-street'; renderLayer(); const el=document.querySelector('[data-in="ef-street"]'); if(el){ el.focus(); el.setSelectionRange(v.length,v.length); } }
+  else if(k.startsWith('ef-')){ S.ef[k.slice(3)]=v; }
   else if(k==='addr'){ S.addrQuery=v; S.focus='addr'; S.hl=0; render(); }
   else if(k==='eu'){ euDraft=v; const n=parseFloat(v.replace(',','.')); const ok=!isNaN(n)&&n>0; document.getElementById('euT').textContent=ok?chf(Math.round(n*100)):'–'; document.getElementById('euSum').textContent=ok?chf(5000+Math.round(n*100)):'–'; document.getElementById('euSave').disabled=!ok; }
   else if(k.startsWith('m-')){ manualDraft[k.slice(2)]=v; const d=manualDraft; document.getElementById('mSave').disabled=!(d.street&&d.plz&&d.city&&(d.country!=='CH'&&d.country!=='LI'||parseFloat(String(d.km).replace(',','.'))>0)); }
 });
 document.addEventListener('change', e=>{ if(e.target.dataset.in==='obj'){ S.splitObj=+e.target.value; render(); return; } if(e.target.dataset.in==='m-country'){ manualDraft.country=e.target.value; const d=manualDraft; document.getElementById('mSave').disabled=!(d.street&&d.plz&&d.city&&(d.country!=='CH'&&d.country!=='LI'||parseFloat(String(d.km).replace(',','.'))>0)); } });
 document.addEventListener('keydown', e=>{
-  if(e.key==='Escape' && S.modal){ S.modal=null; S.focus=null; render(); return; }
+  if(e.key==='Escape' && S.modal){ S.modal=null; S.ef=null; S.focus=null; render(); return; }
+  if(e.key==='Enter' && e.target.dataset && e.target.dataset.in==='cust'){ e.preventDefault(); document.querySelector('[data-a="custSearch"]').click(); return; }
   const k=e.target.dataset&&e.target.dataset.in; if(k!=='cust'&&k!=='addr') return;
   const btns=[...document.querySelectorAll('.sugg button')]; if(!btns.length) return;
   if(e.key==='ArrowDown'){ e.preventDefault(); S.hl=Math.min(S.hl+1,btns.length-1); render(); }
   if(e.key==='ArrowUp'){ e.preventDefault(); S.hl=Math.max(S.hl-1,0); render(); }
   if(e.key==='Enter'){ e.preventDefault(); (btns[S.hl]||btns[0]).click(); }
 });
-document.addEventListener('focusin', e=>{ const k=e.target.dataset&&e.target.dataset.in; if(k==='cust'||k==='addr'){ if(S.focus!==k){ S.focus=k; e.target.closest('.pill')&&e.target.closest('.pill').classList.add('focus'); } } });
+document.addEventListener('focusout', e=>{ if(e.target.dataset&&e.target.dataset.in==='cust'){ later(()=>{ if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.in==='cust') return; S.custFocus=false; if(S.focus==='cust') S.focus=null; renderPanel(); },180); } });
+document.addEventListener('focusin', e=>{ if(e.target.dataset&&e.target.dataset.in==='cust'&&!S.custFocus){ S.custFocus=true; S.focus='cust'; render(); return; } const k=e.target.dataset&&e.target.dataset.in; if(k==='cust'||k==='addr'){ if(S.focus!==k){ S.focus=k; e.target.closest('.pill')&&e.target.closest('.pill').classList.add('focus'); } } });
 render();
 </script>
 </body>
