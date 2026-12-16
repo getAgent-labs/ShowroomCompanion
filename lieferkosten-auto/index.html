@@ -128,7 +128,10 @@ h1{font-size:24px;font-weight:500;text-align:center;margin:36px 0 34px}
 .btn.dark:disabled{background:#cfcfcf;border-color:#cfcfcf}
 .btn:not(.dark):hover{background:var(--sub)}
 .row2{display:flex;gap:8px}
-.lines.brk{gap:6px}.lines.brk .kv{color:var(--muted);font-size:13px}
+.brkbox{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.brkh{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;font-size:13px;color:var(--muted);text-align:left}
+.brkh:hover{background:var(--sub)}
+.lines.brk{gap:0;padding:2px 12px 6px;border-top:1px solid var(--line)}.lines.brk .kv{color:var(--muted);font-size:13px;padding:9px 0;border-bottom:1px solid #f0f0f0}.lines.brk .kv:last-child{border-bottom:0}
 .lines.opts{gap:10px}
 .tot2{padding-top:10px;border-top:1px solid var(--line)}
 .note2{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--grey);margin-top:-2px}
@@ -386,7 +389,7 @@ const INITIAL = () => ({
   ddOpen:false, type:null, opts:{fix:false, dispose:false}, twoOverride:null, euTariff:null,
   totalOpen:false, modal:null, helpOpen:false, lostType:null, geocoding:false,
   mode:'all', assign:{}, splitObj:null,
-  ordered:false, syncPick:0, custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
+  ordered:false, syncPick:0, brkOpen:false, custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
 });
 let S = INITIAL();
 let manualDraft = {street:'',plz:'',city:'',country:'CH',km:''};
@@ -703,7 +706,7 @@ function renderPanel(){
       h += euContact();
     } else {
       if(sel.flash) h += flashOptions(sel, ci) + `<div class="div" style="margin:0"></div>`;
-      h += `<div class="lines brk">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>
+      h += `<div class="brkbox"><button type="button" class="brkh" data-a="brk" aria-expanded="${S.brkOpen}"><span>Berechnung (${sel.lines.length} Positionen)</span>${ic(S.brkOpen?'up':'down',16)}</button>${S.brkOpen?`<div class="lines brk">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>`:''}</div>
       <div class="kv big tot2"><span class="l">Lieferkosten</span><span>${chf(sel.total)}</span></div>`;
       if(sel.note) h += `<div class="note2 ${sel.note.w?'w':''}">${ic('info',13)}<span>${esc(sel.note.t)}</span></div>`;
       if(sel.manual) h += `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">Tarif bearbeiten</button></div>`;
@@ -841,6 +844,7 @@ document.addEventListener('click', e=>{
     case 'manualAddr': manualDraft={street:S.addrQuery,plz:'',city:'',country:'CH',km:''}; S.modal='manual'; S.focus=null; break;
     case 'manualSave': { const d=manualDraft; S.modal=null; setAddress({id:'manual',street:d.street,plz:d.plz.trim(),city:d.city,country:d.country,km:parseFloat(String(d.km).replace(',','.'))||0,manual:true}); return; }
     case 'dd': S.ddOpen=!S.ddOpen; S.lostType=null; break;
+    case 'brk': S.brkOpen=!S.brkOpen; break;
     case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; break;
     case 'mode': { const m=t.dataset.k; if(m===S.mode) break;
       if(m==='split'){ S.assign={}; if(S.type) S.cart.forEach(c=>S.assign[c.id]=S.type); S.splitObj=(S.cart.find(c=>!S.assign[c.id])||S.cart[0]||{}).id; }
