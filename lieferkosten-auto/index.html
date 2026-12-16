@@ -685,7 +685,7 @@ function flashOptions(sel, ci){
   return `<div class="lines opts">${row(sel.two,'two','','2 Personen', '× 2', ci.twoAuto&&S.twoOverride===null?'<span class="auto">empfohlen</span>':'')}${row(S.opts.fix,'opt','fix','Fixtermin','+ 10.–')}${row(S.opts.dispose,'opt','dispose','Entsorgung bis 100 kg','+ 25.–')}</div>`;
 }
 const XL='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-const stepHtml=(n,title,body,key,sum)=>{ const on=S.acc===key; return `<div class="stp ${on?'on':''}"><button type="button" class="stph" data-a="acc" data-k="${key}" aria-expanded="${on}"><span class="stpn">${n}</span><span class="stpt">${title}</span>${!on&&sum?`<span class="stps2">${sum}</span>`:''}${ic(on?'up':'down',16)}</button>${on?`<div class="stpb">${body||''}</div>`:''}</div>`; };
+const stepHtml=(n,title,body,key,sum)=>{ const on=S.acc===key; return `<div class="stp ${on?'on':''}"><button type="button" class="stph" data-a="acc" data-k="${key}" aria-expanded="${on}"><span class="stpn">${n}</span><span class="stpt">${title}</span>${ic(on?'up':'down',16)}</button>${on?`<div class="stpb">${body||''}</div>`:''}</div>`; };
 const xlink=(href,label)=>`<a class="xl" href="${href}" target="_blank" rel="noopener">${label} ${XL}</a>`;
 function postSteps(sel){
   const c=sel.counts; const em=(S.customer&&S.customer.email)||'';
