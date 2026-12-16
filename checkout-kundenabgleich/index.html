@@ -380,6 +380,19 @@ Möbelhaus</span>
                   <p role="alert" style="margin: 0; font-size: 12px; color: #b0261c">Fill in first name, last name and email.</p>
                 </sc-if>
                 <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 12px; color: #757575">Use this address as</span>
+                  <div role="group" aria-label="Use this address as" style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <sc-for list="{{addrFlags}}" as="af" hint-placeholder-count="3">
+                      <button type="button" data-guide="{{af.guide}}" role="checkbox" onClick="{{af.toggle}}" aria-checked="{{af.on}}" style="height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 12px 0 9px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; color: #191919; font-size: 13px">
+                        <span aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; box-sizing: border-box; border-radius: 5px; border: 0.85px solid #191919; background: {{af.boxBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center">
+                          <sc-if value="{{af.on}}" hint-placeholder-val="{{true}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                        </span>
+                        {{af.label}}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px">
                   <span style="font-size: 12px; color: #757575">Save to</span>
                   <div role="group" aria-label="Save to" style="display: flex; flex-wrap: wrap; gap: 6px">
                     <sc-for list="{{scopeTags}}" as="t" hint-placeholder-count="3">
@@ -508,7 +521,7 @@ Möbelhaus</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 8px">
               <button type="button" data-guide="saveAll" onClick="{{saveAll}}" style="height: 38px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 13px">{{saveAllLabel}}</button>
-              <button type="button" data-guide="finishOnly" onClick="{{finishOnly}}" style="height: 38px; border-radius: 999px; border: 0.85px solid #191919; background: #191919; color: #ffffff; font-size: 13px">Use for this order only</button>
+              <button type="button" data-guide="finishOnly" onClick="{{finishOnly}}" style="height: 38px; border-radius: 999px; border: 0.85px solid #191919; background: #191919; color: #ffffff; font-size: 13px">Keep shop addresses</button>
             </div>
           </sc-if>
           </sc-if>
@@ -529,13 +542,27 @@ Möbelhaus</span>
               </span>
               <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
                 <span style="font-size: 14px; line-height: 19px">{{chosenAddr}}</span>
-                <sc-if value="{{orderOnlyNote}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; line-height: 15px; color: #8f8f8f">For this order only · shop data unchanged</span></sc-if>
+                <sc-if value="{{orderOnlyNote}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; line-height: 15px; color: #8f8f8f">{{keepNote}}</span></sc-if>
               </span>
             </div>
           </sc-if>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 12px">
+          <sc-if value="{{hasOrderWarn}}" hint-placeholder-val="{{false}}">
+            <div role="alert" data-guide="order-warn" style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #fff4ec; animation: h100fade 0.2s ease-out">
+              <div style="display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 13px; color: #a84a0c">Customer data incomplete</span>
+                <sc-for list="{{orderWarnItems}}" as="w" hint-placeholder-count="1">
+                  <span style="font-size: 12px; line-height: 16px; color: #b0632c">{{w.text}}</span>
+                </sc-for>
+              </div>
+              <div style="display: flex; gap: 8px">
+                <button type="button" onClick="{{cancelWarn}}" style="flex: 1; height: 34px; border-radius: 999px; border: 0.85px solid #191919; background: #ffffff; font-size: 12px">Cancel</button>
+                <button type="button" data-guide="send-anyway" onClick="{{sendAnyway}}" style="flex: 1; height: 34px; border-radius: 999px; border: 0.85px solid #191919; background: #191919; color: #ffffff; font-size: 12px">Send anyway</button>
+              </div>
+            </div>
+          </sc-if>
           <button type="button" data-guide="order" ref="{{orderRef}}" onClick="{{onOrderMain}}" style="height: {{orderH}}; border-radius: 999px; border: 0.85px solid {{orderBg}}; background: {{orderBg}}; color: #ffffff; transition: height 0.2s ease, background 0.2s ease; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px">
             <sc-if value="{{notOrdered}}" hint-placeholder-val="{{true}}">
               Complete order
@@ -728,6 +755,8 @@ class Component extends DCLogic {
   initial() {
     return {
       orderOnly: {},
+      createdIn: {},
+      orderWarn: null,
       editGroup: null,
       query: '', focus: false, custId: null, custHint: false, warn: false,
       guide: { mode: null }, spot: null, ordered: false, pick: {}, synced: {}, chosen: {}, acct: {}, edits: {}, recOv: {}, editRow: false, pending: null, ef: {}, scope: { B33: true, MMR: true, V3: true }, confirmed: {}, checking: '', step: 0, phase: 'analyze', checkStep: 0, cardPhase: 'select',
@@ -737,7 +766,7 @@ class Component extends DCLogic {
     };
   }
 
-  blankForm() { return { anrede: '', last: '', first: '', email: '', mobile: '', firma: '', street: '', zip: '', city: '' }; }
+  blankForm() { return { anrede: '', last: '', first: '', email: '', mobile: '', firma: '', street: '', zip: '', city: '', country: 'Switzerland', flags: { delivery: true, invoice: true, def: true } }; }
 
   componentWillUnmount() { this.clearTimers(); if (this.onResize) window.removeEventListener('resize', this.onResize); if (this.raf) cancelAnimationFrame(this.raf); }
   tours() {
@@ -750,7 +779,7 @@ class Component extends DCLogic {
         { t: 'sg-laura', tag: 'Choose Laura', doText: 'Choose “Laura Brunner”.', why: 'Laura has different data in Bogen33 and Viadukt*3.', done: (s) => s.custId === 'laura' },
         { t: 'row-1', tag: 'Choose contact', doText: 'Choose the Seefeldstrasse contact.', why: 'Each row is one shop’s contact. You choose it as a whole, with address, mobile and email.', done: (s) => s.pick.laura === 1 },
         { t: 'weiter', tag: 'Next', doText: 'Tap “Next”.', why: 'This is the only choice. Data from different shops is never mixed.', done: (s) => s.cardPhase === 'final' },
-        { t: 'saveAll', tag: 'Save', doText: 'Tap “Save to all shops”.', why: 'This makes the data the same in all 3 shops. “Use for this order only” leaves the shops unchanged.', done: done('laura') },
+        { t: 'saveAll', tag: 'Save', doText: 'Tap “Save to all shops”.', why: 'This makes the data the same in all 3 shops. “Keep shop addresses” leaves each shop’s address as it is.', done: done('laura') },
         last
       ] },
       { title: 'Sync automatically', sub: 'Laura Brunner · accept the suggestion', steps: [
@@ -796,16 +825,17 @@ class Component extends DCLogic {
         { t: 'ff-mobile', tag: 'Change mobile', doText: 'Change the mobile to +41 78 640 19 77.', why: 'That is the number from the other two shops.', done: (s) => (s.ef.mobile || '').replace(/\s/g, '') === '+41786401977' },
         { t: 'dlg-primary', tag: 'Save', doText: 'Tap “Save to Viadukt*3 only”.', why: 'Under “Save to” you choose which shops are changed.', done: (s) => !s.modal },
         { t: 'weiter', tag: 'Next', doText: 'The two rows are now one. Tap “Next”.', why: 'When the data is the same in all shops, there is only one row with all 3 tags.', done: (s) => s.cardPhase === 'final' },
-        { t: 'finishOnly', tag: 'This order', doText: 'Tap “Use for this order only”.', why: 'All 3 shops already have the same data.', done: done('sandra') },
+        { t: 'finishOnly', tag: 'Keep addresses', doText: 'Tap “Keep shop addresses”.', why: 'All 3 shops already have the same address.', done: done('sandra') },
         last
       ] },
-      { title: 'Order from several shops', sub: 'Laura Brunner · address for this order', steps: [
+      { title: 'Order from several shops', sub: 'Laura Brunner · account per shop', steps: [
         search(),
         { t: 'sg-laura', tag: 'Choose Laura', doText: 'Choose “Laura Brunner”.', why: 'The cart has items from Bogen33, Memorie.ch and Viadukt*3.', done: (s) => s.custId === 'laura' },
-        { t: 'shop-flags', tag: 'Address check', doText: 'The flag shows what this order needs.', why: 'Laura has no address in Memorie.ch yet, and Bogen33 has a different one.', info: true },
+        { t: 'shop-flags', tag: 'Address check', doText: 'The flag shows what this order needs.', why: 'Every shop in this order needs Laura’s account. Memorie.ch has none yet, and Bogen33 has a different address.', info: true },
         { t: 'weiter', tag: 'Next', doText: 'Keep the Viadukt*3 contact and tap “Next”.', why: 'With “Sync” you could make all shops the same instead.', done: (s) => s.cardPhase === 'final' },
-        { t: 'finishOnly', tag: 'This order', doText: 'Tap “Use for this order only”.', why: 'The order uses this address in all 3 shops. Laura’s data in the shops stays as it is.', done: done('laura') },
-        last
+        { t: 'finishOnly', tag: 'Keep addresses', doText: 'Tap “Keep shop addresses”.', why: 'Each shop keeps its own address. Memorie.ch gets Laura’s account, without an address.', done: done('laura') },
+        { t: 'order', tag: 'Complete order', doText: 'Tap “Complete order”.', why: 'Before sending, every shop of this order is checked.', done: (s) => !!s.orderWarn },
+        { t: 'send-anyway', tag: 'Send anyway', doText: 'Memorie.ch has no address. Tap “Send anyway”.', why: '', last: true }
       ] },
       { title: 'Add a new contact', sub: 'e.g. Nina Frei', steps: [
         { t: 'search', tag: 'Tap here', doText: 'Type “Nina Frei” into the search field.', why: 'This contact doesn’t exist in any shop yet.', done: (s) => s.query.trim().length >= 4 },
@@ -880,7 +910,7 @@ class Component extends DCLogic {
     const st = tour ? tour.steps[g.i] : null;
     const sp = s.spot;
     const finalAll = !!(tour && g.all && g.tour === T.length - 1);
-    const POS = { weiter: 'below', 'dlg-primary': 'above', uebernehmen: 'below', 'pill-Mr': 'above', 'pen-V3': 'above', 'pen-MMR': 'above', saveAll: 'above', finishOnly: 'below' };
+    const POS = { weiter: 'below', 'dlg-primary': 'above', uebernehmen: 'below', 'pill-Mr': 'above', 'pen-V3': 'above', 'pen-MMR': 'above', saveAll: 'above', finishOnly: 'below', 'send-anyway': 'below' };
     let pos = st ? (POS[st.t] || 'above') : 'above';
     if (pos === 'left' && sp && sp.x < 170) pos = 'below';
     const L = !sp ? { x: 0, y: 0, t: 'none', a: 'none' }
@@ -904,7 +934,7 @@ class Component extends DCLogic {
       dots: tour ? tour.steps.map((_, i) => ({ bg: i <= g.i ? '#191919' : '#e3e3e3' })) : [],
       doText: st ? st.doText : '',
       doFg: st && st.last ? '#2f7a33' : '#191919',
-      why: !st ? '' : (st.last && st.t === 'order') ? (finalAll ? 'That completes all tours.' : 'Next up: “' + T[(g.tour + 1) % T.length].title + '”.') : st.why,
+      why: !st ? '' : st.last ? (finalAll ? 'That completes all tours.' : 'Next up: “' + T[(g.tour + 1) % T.length].title + '”.') : st.why,
       canBack: !!tour && g.i > 0,
       back: () => this.setState({ guide: Object.assign({}, g, { i: Math.max(0, g.i - 1) }) }),
       isLast: !!(st && st.last),
@@ -1113,7 +1143,7 @@ class Component extends DCLogic {
     const sc = codes ? { B33: codes.indexOf('B33') >= 0, MMR: codes.indexOf('MMR') >= 0, V3: codes.indexOf('V3') >= 0 } : { B33: true, MMR: true, V3: true };
     this.setState({
       modal: 'edit', formError: false, scope: sc, editRow: !!codes, editGroup: group && group.keys ? group : null,
-      ef: { anrede: v['Salutation'] || '', first: v['First name'] || '', last: v['Last name'] || '', firma: v['Company'] || '', email: v['Email'] || '', mobile: v['Mobile'] || '', street: v['Street'] || '', zip: po[0] || '', city: po.slice(1).join(' ') }
+      ef: { anrede: v['Salutation'] || '', first: v['First name'] || '', last: v['Last name'] || '', firma: v['Company'] || '', email: v['Email'] || '', mobile: v['Mobile'] || '', street: v['Street'] || '', zip: po[0] || '', city: po.slice(1).join(' '), country: 'Switzerland', flags: { delivery: true, invoice: true, def: true } }
     });
   }
 
@@ -1252,13 +1282,29 @@ class Component extends DCLogic {
         upd.recOv = Object.assign({}, s.recOv, { [c.id]: ov });
         upd.synced = Object.assign({}, s.synced, { [c.id]: true });
       } else if (all && g && g.rec) {
-        const r = { anrede: g.rec.anrede, firma: g.rec.firma, email: g.rec.email, mobile: g.rec.mobile, street: g.rec.street, place: g.rec.place };
-        upd.recOv = Object.assign({}, s.recOv, { [c.id]: { B33: r, MMR: r, V3: r } });
+        const ov = {};
+        this.cartShops().forEach((k) => {
+          const ex = c.addresses.find((a) => a.shops.indexOf(k) >= 0);
+          // the email identifies the customer per shop and is never overwritten
+          ov[k] = { anrede: g.rec.anrede, firma: g.rec.firma, email: ex && ex.rec && ex.rec.email ? ex.rec.email : g.rec.email, mobile: g.rec.mobile, street: g.rec.street, place: g.rec.place };
+        });
+        upd.recOv = Object.assign({}, s.recOv, { [c.id]: ov });
         upd.synced = Object.assign({}, s.synced, { [c.id]: true });
+      } else if (!all && g && g.rec) {
+        // keep each shop's address; shops in this order without an account get one, without address
+        const ov = Object.assign({}, s.recOv[c.id] || {});
+        const created = [];
+        this.cartShops().forEach((k) => {
+          const hasAcct = c.multi ? c.addresses.some((a) => a.shops.indexOf(k) >= 0 && a.rec && a.rec.email === g.rec.email) : c.addresses.some((a) => a.shops.indexOf(k) >= 0);
+          if (!hasAcct) { ov[c.multi ? k + '+' + (g.rec.kind || 'acct') : k] = { shop: k, kind: g.rec.kind, anrede: g.rec.anrede, firma: g.rec.firma, email: g.rec.email, mobile: g.rec.mobile, street: '', place: '' }; created.push(k); }
+        });
+        if (created.length) upd.recOv = Object.assign({}, s.recOv, { [c.id]: ov });
+        upd.createdIn = Object.assign({}, s.createdIn || {}, { [c.id]: created });
       }
       upd.chosen = Object.assign({}, s.chosen, { [c.id]: res });
       upd.pick = Object.assign({}, s.pick, { [c.id]: all && !c.multi ? 0 : (res.adresse || 0) });
       upd.orderOnly = Object.assign({}, s.orderOnly || {}, { [c.id]: !all });
+      upd.orderWarn = null;
     }
     upd.pending = null;
     this.setState(upd);
@@ -1279,6 +1325,29 @@ class Component extends DCLogic {
     this.later(() => this.runCheck('Contact ready'), 0);
   }
 
+  cartShops() { return ['B33', 'MMR', 'V3']; }
+
+  // Customer Readiness Check (SC-029): every shop of this order needs an account with a delivery address
+  readiness(c) {
+    if (!c || c.id === 'new' || !c.addresses) return [];
+    const g = c.addresses[Math.max(0, this.selIdx(c))];
+    const out = [];
+    this.cartShops().forEach((k) => {
+      const grp = c.multi ? c.addresses.find((a) => a.shops.indexOf(k) >= 0 && a.rec && g && g.rec && a.rec.email === g.rec.email) : c.addresses.find((a) => a.shops.indexOf(k) >= 0);
+      if (!grp) out.push('No account in ' + this.shopName(k));
+      else if (!grp.street) out.push(this.shopName(k) + ' has no address');
+    });
+    return out;
+  }
+
+  sendOrder() {
+    const g = this.state.guide || {};
+    const inTour = g.mode === 'tour';
+    this.clearTimers();
+    this.setState({ ordered: true, spot: null, orderWarn: null });
+    this.later(() => (inTour ? this.advanceTour() : this.resetIdle()), 1300);
+  }
+
   onOrderMain() {
     const s = this.state;
     if (s.ordered) return;
@@ -1286,13 +1355,11 @@ class Component extends DCLogic {
     const st = g.mode === 'tour' ? this.tours()[g.tour].steps[g.i] : null;
     const c = this.cust();
     const ready = !!(c && s.confirmed[c.id]);
-    if ((st && st.last) || (!st && ready)) {
-      this.clearTimers();
-      this.setState({ ordered: true, spot: null });
-      this.later(() => (st ? this.advanceTour() : this.resetIdle()), 1300);
-      return;
-    }
-    this.onOrder();
+    if (!ready) { this.onOrder(); return; }
+    // SC-032: warn before sending when customer data is incomplete in a shop of this order
+    const issues = this.readiness(c);
+    if (issues.length && !s.orderWarn) { this.setState({ orderWarn: issues }); return; }
+    this.sendOrder();
   }
 
   advanceTour() {
@@ -1339,17 +1406,19 @@ class Component extends DCLogic {
     const c = this.cust();
     const synced = this.isSynced(c);
     const inlineOn = s.modal === 'edit' || (s.modal === 'sync' && s.phase === 'edit');
-    const CART = ['B33', 'MMR', 'V3'];
+    const CART = this.cartShops();
     let shopFlags = [];
     if (c && c.id !== 'new' && c.addresses && c.addresses.length && s.cardPhase === 'select') {
       const gi = this.selIdx(c);
       const g = gi >= 0 ? c.addresses[gi] : null;
       if (g) {
         const has = (k) => c.addresses.some((a) => a.shops.indexOf(k) >= 0);
-        const missing = c.multi ? CART.filter((k) => g.shops.indexOf(k) < 0) : CART.filter((k) => !has(k));
-        const differ = c.multi ? [] : CART.filter((k) => g.shops.indexOf(k) < 0 && c.addresses.some((a) => a.shops.indexOf(k) >= 0 && (a.street !== g.street || a.place !== g.place)));
+        const missing = c.multi ? CART.filter((k) => !c.addresses.some((a) => a.shops.indexOf(k) >= 0 && a.rec && a.rec.email === g.rec.email)) : CART.filter((k) => !has(k));
+        const noAddr = CART.filter((k) => c.addresses.some((a) => a.shops.indexOf(k) >= 0 && !a.street) && !(g.shops.indexOf(k) >= 0 && g.street));
+        const differ = c.multi ? [] : CART.filter((k) => g.shops.indexOf(k) < 0 && c.addresses.some((a) => a.shops.indexOf(k) >= 0 && a.street && (a.street !== g.street || a.place !== g.place)));
         const nm = (l) => l.map((k) => this.shopName(k)).join(' and ');
-        if (missing.length) shopFlags.push({ text: 'Address needed in ' + nm(missing) });
+        if (missing.length) shopFlags.push({ text: 'No account in ' + nm(missing) + ' yet' });
+        if (noAddr.length) shopFlags.push({ text: 'No address in ' + nm(noAddr) });
         if (differ.length) shopFlags.push({ text: 'Different address in ' + nm(differ) });
       }
     }
@@ -1374,7 +1443,7 @@ class Component extends DCLogic {
       const diffOf = (g) => (g.rec ? vary.filter((k) => g.rec[k]).map((k) => LBL[k] + ' ' + g.rec[k]) : []);
       const kindOf = (g) => (g.rec && g.rec.kind ? g.rec.kind : '');
       addrRows = groups.map((g, i) => ({
-        street: c.multi ? kindOf(g) : g.street, place: c.multi ? g.street + ', ' + g.place : g.place, hasPlace: !!g.place,
+        street: c.multi ? kindOf(g) : (g.street || 'No address yet'), place: c.multi ? (g.street ? g.street + ', ' + g.place : 'No address yet') : g.place, hasPlace: !!g.place || (c.multi && !g.street),
         extra: c.multi ? (g.rec ? (g.rec.firma ? g.rec.firma + ' · ' : '') + g.rec.email : '') : diffOf(g).join(' · '), hasExtra: c.multi ? true : diffOf(g).length > 0,
         missing: g.rec && !g.rec.anrede ? 'Salutation missing' : '', hasMissing: !!(g.rec && !g.rec.anrede),
         shopNames: g.shops.map((k) => this.shopName(k)).join(', '),
@@ -1461,8 +1530,11 @@ class Component extends DCLogic {
       fld('firma', 'Company', 'span 2', 'text', false),
       fld('email', 'Email *', 'span 2', 'email', true), fld('mobile', 'Mobile', 'span 2', 'tel', false),
       fld('street', 'Street', 'span 2', 'text', false),
-      fld('zip', 'Postcode', 'span 1', 'text', false), fld('city', 'City', 'span 1', 'text', false)
+      fld('zip', 'Postcode', 'span 1', 'text', false), fld('city', 'City', 'span 1', 'text', false),
+      fld('country', 'Country', 'span 2', 'text', false)
     ];
+    const fl = nf.flags || {};
+    const addrFlags = [['delivery', 'Delivery'], ['invoice', 'Invoice'], ['def', 'Default']].map(([k, l]) => ({ label: l, on: !!fl[k], boxBg: fl[k] ? '#191919' : '#ffffff', guide: 'af-' + k, toggle: () => this.setState({ [fk]: Object.assign({}, this.state[fk], { flags: Object.assign({}, fl, { [k]: !fl[k] }) }) }) }));
     const anredePills = ['Ms', 'Mr', 'Other'].map((a) => {
       const on = nf.anrede === a;
       return { guide: 'ap-' + a, label: a, pressed: on, bg: on ? '#191919' : '#ffffff', fg: on ? '#ffffff' : '#191919', pick: () => this.setState({ [fk]: Object.assign({}, this.state[fk], { anrede: a }) }) };
@@ -1559,8 +1631,14 @@ class Component extends DCLogic {
       cardFinal: s.cardPhase === 'final' && !inlineOn,
       inlinePanel: inlineOn && !!c,
       shopFlags,
+      addrFlags,
       hasShopFlags: shopFlags.length > 0 && !inlineOn,
       orderOnlyNote: !!(c && s.orderOnly && s.orderOnly[c.id]),
+      keepNote: 'Shop addresses unchanged' + (c && s.createdIn && (s.createdIn[c.id] || []).length ? ' · account created in ' + s.createdIn[c.id].map((k) => this.shopName(k)).join(' and ') : ''),
+      hasOrderWarn: !!(s.orderWarn && s.orderWarn.length),
+      orderWarnItems: (s.orderWarn || []).map((t) => ({ text: t })),
+      sendAnyway: () => this.sendOrder(),
+      cancelWarn: () => this.setState({ orderWarn: null }),
       inlineSync: s.modal === 'sync' && s.phase === 'edit' && !!c,
       inlineEdit: s.modal === 'edit',
       finalAddr: (() => { if (!c) return { street: '', place: '' }; const g = c.addresses; const i = s.pending && s.pending.adresse !== undefined ? s.pending.adresse : (s.pick[c.id] || 0); const a = g[Math.min(i, g.length - 1)]; return { street: a.street, place: a.place }; })(),
