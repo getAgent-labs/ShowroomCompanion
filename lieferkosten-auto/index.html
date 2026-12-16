@@ -437,7 +437,7 @@ function renderCart(){
     <div class="ibody"><div class="iname">${esc(p.name)}</div><div class="imeta">${p.shop} | Vintage | ${p.id}</div>
     <div class="irow"><span class="price">CHF ${fmt(p.price)}</span>
       <span class="qty">${kind==='buy'?`<button type="button" data-a="dec" data-id="${p.id}" aria-label="Weniger">${ic(c.qty>1?'minus':'trash',16)}</button><span>${c.qty}</span><button type="button" data-a="inc" data-id="${p.id}" aria-label="Mehr">${ic('plus',16)}</button>`:`<span>${c.qty}</span>`}</span>
-      <span class="dimchip" title="Aus der Objekt-DB – steuert die Lieferberechnung">${ic('box',13)} ${p.dimTxt} cm · <b>${kind==='buy'?(small?'Kleinteil':'Flash: '+cl.label):'wird nicht geliefert'}</b></span>
+      ${kind==='buy'?'':`<span class="dimchip">${ic('box',13)} ${p.dimTxt} cm · <b>wird nicht geliefert</b></span>`}
       ${kind==='buy'&&S.mode==='split'&&S.address?`<button type="button" class="dimchip dchip ${S.assign[p.id]?'':'open'}" data-a="editGroup" data-id="${p.id}">${ic('send',13)} ${S.assign[p.id]?`Lieferung: <b>${LABEL[S.assign[p.id]]}</b>`:'Lieferart offen'}</button>`:''}
     </div></div></div>`; };
   document.getElementById('cart').innerHTML = `
