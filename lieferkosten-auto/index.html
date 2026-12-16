@@ -435,10 +435,6 @@ function renderPanel(){
       const a=S.address; const dom=a.country==='CH'||a.country==='LI'; const z=flashZone(a);
       h += `<div class="addr"><div><div class="lab">LIEFERADRESSE</div><div class="a">${esc(a.street)}<br>${esc(a.plz)} ${esc(a.city)}, ${COUNTRY[a.country]}</div></div><button type="button" class="lnk" data-a="editAddr">Ändern</button></div>`;
       if(S.geocoding) h += `<span class="chipok"><span class="spin"></span> Google Maps prüft Adresse …</span>`;
-      else {
-        h += a.manual? `<span class="chipok w">${ic('info',13)} Manuell erfasst · nicht verifiziert</span>` : dom? `<span class="chipok">${ic('check',13)} Adresse verifiziert · Google Maps</span>` : `<span class="chipok w">${ic('info',13)} Ausland erkannt · Google Maps</span>`;
-        h += `<div class="info">${dom? `${isStadtZuerich(a)?'Stadt Zürich':'Ausserhalb Stadt Zürich'} · ${a.km.toFixed(1).replace('.0','')} km ab Lager (Hohlstrasse 100) · ${z?`Flash-Zone ${z.z}${z.via?' (via '+z.via+')':''}`:'keine Flash-Zone'}${a.country==='LI'?' · Liechtenstein wie CH':''}` : 'Keine automatische Berechnung – Lieferung ins Ausland wird manuell abgeklärt.'}</div>`;
-      }
     }
   }
   h += `</div>`;
@@ -449,9 +445,7 @@ function renderPanel(){
     h += `<div><div class="dd dis"><button type="button" class="ddh" disabled><span>Lieferart wählen</span>${ic('down')}</button></div>${hint?`<div class="hint">${ic('info',13)} ${hint}</div>`:''}</div>`;
   } else if(S.ddOpen || !sel){
     h += `<div><div class="dd">${S.ddOpen?`<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('up')}</button>
-      <div class="ddbody"><div class="detect">${ic('box',13)}<span>Erkannt im Warenkorb: ${ci.count} ${ci.count>1?'Stück':'Stück'}${ci.largest&&ci.largest.p?` · grösstes Objekt ${esc(short(ci.largest.p.name))} ${sorted(ci.largest.p.dims).join('×')} cm → Flash-Klasse ${ci.largest.c.label}`:''}${ci.boxes?` · ${ci.small.length} Kleinteile = ${ci.boxes} Paket${ci.boxes>1?'e':''}`:''}${ci.twoAuto?' · 2 Personen empfohlen':''}</span></div>
-      ${ORDER.map(k=>{const r=res[k]; return `<button type="button" class="opt ${S.type===k?'on':''}" data-a="pickType" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span><span class="s" style="display:block">${esc(r.ok?r.short:r.why)}</span></span><span class="p">${r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></button>`;}).join('')}
-      <div class="hint" style="padding:8px 0 0">${ic('pin',12)} Live berechnet für ${esc(S.address.plz)} ${esc(S.address.city)} – passt sich automatisch an Adresse und Warenkorb an.</div></div>`
+      <div class="ddbody">${ORDER.map(k=>{const r=res[k]; return `<button type="button" class="opt ${S.type===k?'on':''}" data-a="pickType" data-k="${k}" ${r.ok?'':'disabled'}><span class="rad"></span><span class="m"><span class="t" style="display:block">${r.label}</span><span class="s" style="display:block">${esc(r.ok?r.short:r.why)}</span></span><span class="p">${r.ok?(r.total!=null?chf(r.total):'auf Anfrage'):'—'}</span></button>`;}).join('')}</div>`
       : `<button type="button" class="ddh" data-a="dd"><span>Lieferart wählen</span>${ic('down')}</button>`}</div>
       ${!S.ddOpen?`<div class="hint">${ic('info',13)} ${S.lostType?`«${esc(S.lostType)}» ist für diese Adresse / diesen Warenkorb nicht verfügbar – bitte neu wählen.`:'Preise werden aus Adresse + Warenkorb automatisch berechnet.'}</div>`:''}</div>`;
   } else {
