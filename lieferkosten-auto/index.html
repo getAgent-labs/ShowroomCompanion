@@ -136,12 +136,15 @@ h1{font-size:24px;font-weight:500;text-align:center;margin:36px 0 34px}
 .cmt textarea{border:.85px solid var(--ink);border-radius:16px;padding:10px 14px;font:inherit;font-size:14px;line-height:1.4;resize:vertical;min-height:62px;outline:0;background:#fff}
 .cmt textarea::placeholder{color:var(--light)}
 .cmt textarea:focus{border-width:1.5px;padding:9.3px 13.3px}
-.stps{display:flex;flex-direction:column;gap:14px}
-.stp{display:flex;gap:10px}
+.stps{display:flex;flex-direction:column}
+.stp{border-top:1px solid var(--line)}.stp:first-child{border-top:0}
+.stph{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;text-align:left}
 .stpn{width:20px;height:20px;border-radius:999px;border:.85px solid var(--ink);font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.stpb{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-top:1px}
-.stpt{font-size:14px}
-.stpb>.s{font-size:11px;color:var(--grey);margin-top:-2px}
+.stp.on .stpn{background:var(--ink);color:#fff}
+.stpt{font-size:14px;flex:1}
+.stps2{font-size:12px;color:var(--grey);white-space:nowrap}
+.stpb{display:flex;flex-direction:column;gap:10px;padding:0 0 14px 30px}
+.stpb>.s{font-size:11px;color:var(--grey);margin-top:-4px}
 .pst{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pst .l{font-size:13px;display:flex;flex-direction:column;gap:1px}.pst .l .s{font-size:11px;color:var(--grey)}
 .pst .qty{height:32px}
@@ -412,7 +415,7 @@ const INITIAL = () => ({
   ddOpen:false, type:null, opts:{fix:false, dispose:false}, twoOverride:null, euTariff:null,
   totalOpen:false, modal:null, helpOpen:false, lostType:null, geocoding:false,
   mode:'all', assign:{}, splitObj:null,
-  ordered:false, syncPick:0, brkOpen:false, comment:'', postOv:null, euRaw:null, custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
+  ordered:false, syncPick:0, acc:null, comment:'', postOv:null, euRaw:null, custId:null, custFocus:false, pick:0, cardPhase:'select', checkStep:0, confirmed:false, checking:'', custHint:false, warn:false, recOv:{}, synced:{}, nameOv:{}, tmpCust:null, ef:null
 });
 let S = INITIAL();
 let manualDraft = {street:'',plz:'',city:'',country:'CH',km:''};
@@ -682,23 +685,23 @@ function flashOptions(sel, ci){
   return `<div class="lines opts">${row(sel.two,'two','','2 Personen', '× 2', ci.twoAuto&&S.twoOverride===null?'<span class="auto">empfohlen</span>':'')}${row(S.opts.fix,'opt','fix','Fixtermin','+ 10.–')}${row(S.opts.dispose,'opt','dispose','Entsorgung bis 100 kg','+ 25.–')}</div>`;
 }
 const XL='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-const stepHtml=(n,title,body)=>`<div class="stp"><span class="stpn">${n}</span><div class="stpb"><div class="stpt">${title}</div>${body||''}</div></div>`;
+const stepHtml=(n,title,body,key,sum)=>{ const on=S.acc===key; return `<div class="stp ${on?'on':''}"><button type="button" class="stph" data-a="acc" data-k="${key}" aria-expanded="${on}"><span class="stpn">${n}</span><span class="stpt">${title}</span>${!on&&sum?`<span class="stps2">${sum}</span>`:''}${ic(on?'up':'down',16)}</button>${on?`<div class="stpb">${body||''}</div>`:''}</div>`; };
 const xlink=(href,label)=>`<a class="xl" href="${href}" target="_blank" rel="noopener">${label} ${XL}</a>`;
 function postSteps(sel){
   const c=sel.counts; const em=(S.customer&&S.customer.email)||'';
   const st=(k,l,pr)=>`<div class="pst"><span class="l">${l}<span class="s">${pr}</span></span><span class="qty"><button type="button" data-a="postDec" data-k="${k}" aria-label="Weniger">${ic('minus',16)}</button><span>${c[k]}</span><button type="button" data-a="postInc" data-k="${k}" aria-label="Mehr">${ic('plus',16)}</button></span></div>`;
   let h = sel.over.length? `<div class="note2 w">${ic('info',13)}<span>${esc(sel.over.join(', '))}: über Paket-Limit 100×60×60 cm</span></div>`:'';
-  return h+`<div class="stps">${stepHtml(1,'Paketgrösse wählen', st('small','Kleinwaren','CHF 50.– pro Paket')+st('large','Grosse Pakete (z.B. 1 Stuhl)','CHF 80.– pro Paket'))}${stepHtml(2,'Paket aufgeben', xlink('https://www.post.ch/de/pakete-versenden/pakete-schweiz','Pakete Schweiz · post.ch'))}${stepHtml(3,'Tracking-Nummer per E-Mail an Kunde', em?`<a class="xl" href="mailto:${esc(em)}?subject=${encodeURIComponent('Ihre Sendung – Tracking-Nummer')}">${ic('mail',13)} ${esc(em)}</a>`:'')}</div>`;
+  return h+`<div class="stps">${stepHtml(1,'Paketgrösse', st('small','Kleinwaren','CHF 50.– pro Paket')+st('large','Grosse Pakete (z.B. 1 Stuhl)','CHF 80.– pro Paket'),'post-1',[c.small?c.small+'× Klein':'',c.large?c.large+'× Gross':''].filter(Boolean).join(' · ')||'–')}${stepHtml(2,'Paket aufgeben', xlink('https://www.post.ch/de/pakete-versenden/pakete-schweiz','Pakete Schweiz · post.ch'),'post-2','post.ch')}${stepHtml(3,'Tracking per E-Mail', em?`<a class="xl" href="mailto:${esc(em)}?subject=${encodeURIComponent('Ihre Sendung – Tracking-Nummer')}">${ic('mail',13)} ${esc(em)}</a>`:'','post-3',em?esc(em.length>18?em.slice(0,16)+'…':em):'')}</div>`;
 }
 function euSteps(sel){
   const a=S.address; let h='';
   if(sel.domesticAddr) h+=`<div class="note2 w">${ic('info',13)}<span>Lieferadresse liegt ${a.country==='CH'?'in der Schweiz':'in Liechtenstein'}</span></div>`;
   const raw = S.euRaw!=null? S.euRaw : (S.euTariff!=null?(S.euTariff/100).toFixed(2):'');
-  h+=`<div class="stps">${stepHtml(1,'Preis auf post.ch berechnen', `<div class="xls">${xlink('https://www.post.ch/de/kundencenter/onlinedienste/preise-berechnen/info','Preisrechner')}${xlink('https://www.post.ch/de/pakete-versenden/waren-ausland/postpac-international','PostPac International')}</div><span class="s">Pakete bis 100×60×60 cm · 30 kg</span>`)}${stepHtml(2,'Tarif eintragen', `<label class="tin"><span>CHF</span><input data-in="euInline" inputmode="decimal" placeholder="0.00" value="${esc(raw)}" aria-label="Tarif gemäss post.ch in CHF"></label><span class="s">+ CHF 50.– Verpackung</span>`)}${stepHtml(3,'Frachtbrief & Zolldokumente', xlink('https://www.post.ch/de/pakete-versenden/frankieren/ausland','Frachtbrief erstellen · post.ch'))}</div>
+  h+=`<div class="stps">${stepHtml(1,'Preis berechnen', `<div class="xls">${xlink('https://www.post.ch/de/kundencenter/onlinedienste/preise-berechnen/info','Preisrechner')}${xlink('https://www.post.ch/de/pakete-versenden/waren-ausland/postpac-international','PostPac International')}</div><span class="s">Pakete bis 100×60×60 cm · 30 kg</span>`,'eu-1','post.ch')}${stepHtml(2,'Tarif eintragen', `<label class="tin"><span>CHF</span><input data-in="euInline" inputmode="decimal" placeholder="0.00" value="${esc(raw)}" aria-label="Tarif gemäss post.ch in CHF"></label><span class="s">+ CHF 50.– Verpackung</span>`,'eu-2',S.euTariff!=null?chf(S.euTariff):'offen')}${stepHtml(3,'Frachtbrief & Zoll', xlink('https://www.post.ch/de/pakete-versenden/frankieren/ausland','Frachtbrief erstellen · post.ch'),'eu-3','post.ch')}</div>
     <div class="row2"><a class="btn sm" href="tel:${R.contact.telHref}">${ic('phone',16)} ${R.contact.tel}</a><a class="btn sm" href="mailto:${R.contact.mail}?subject=${encodeURIComponent('Lieferanfrage Ausland – '+(S.customer?S.customer.name:''))}">${ic('mail',16)} ${R.contact.mail}</a></div>`;
   return h;
 }
-const breakdown = sel => `<div class="brkbox"><button type="button" class="brkh" data-a="brk" aria-expanded="${S.brkOpen}"><span>Berechnung (${sel.lines.length} Positionen)</span>${ic(S.brkOpen?'up':'down',16)}</button>${S.brkOpen?`<div class="lines brk">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>`:''}</div>`;
+const breakdown = sel => `<div class="brkbox"><button type="button" class="brkh" data-a="acc" data-k="brk" aria-expanded="${S.acc==='brk'}"><span>Berechnung (${sel.lines.length} Positionen)</span>${ic(S.acc==='brk'?'up':'down',16)}</button>${S.acc==='brk'?`<div class="lines brk">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>`:''}</div>`;
 function splitSummary(D){
   let h=`<div class="dd"><button type="button" class="ddh" data-a="dd"><span>Lieferart · pro Objekt</span><span class="r">${D.total!=null?chf(D.total):'–'} ${ic('down')}</span></button><div class="sel">`;
   h+=`${D.open?`<span><span class="badge w">${ic('info',11)} ${D.open} Objekt${D.open>1?'e':''} ohne Lieferart</span></span>`:''}<div class="div" style="margin:0"></div><div class="lines">`;
@@ -885,13 +888,13 @@ document.addEventListener('click', e=>{
     case 'manualAddr': manualDraft={street:S.addrQuery,plz:'',city:'',country:'CH',km:''}; S.modal='manual'; S.focus=null; break;
     case 'manualSave': { const d=manualDraft; S.modal=null; setAddress({id:'manual',street:d.street,plz:d.plz.trim(),city:d.city,country:d.country,km:parseFloat(String(d.km).replace(',','.'))||0,manual:true}); return; }
     case 'dd': S.ddOpen=!S.ddOpen; S.lostType=null; break;
-    case 'brk': S.brkOpen=!S.brkOpen; break;
-    case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; if(S.type==='comment') S.focus='comment'; break;
+    case 'brk': case 'acc': { const k=t.dataset.k||'brk'; S.acc = S.acc===k? null : k; break; }
+    case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; if(S.type==='comment') S.focus='comment'; S.acc = S.type==='post'?'post-1':S.type==='eu'?'eu-1':null; break;
     case 'mode': { const m=t.dataset.k; if(m===S.mode) break;
       if(m==='split'){ S.assign={}; if(S.type) S.cart.forEach(c=>S.assign[c.id]=S.type); S.splitObj=(S.cart.find(c=>!S.assign[c.id])||S.cart[0]||{}).id; }
       else { const ks=[...new Set(S.cart.map(c=>S.assign[c.id]))]; S.type = ks.length===1&&ks[0]? ks[0] : null; const {res}=calc(); if(S.type&&!(res[S.type]&&res[S.type].ok)) S.type=null; }
       S.mode=m; S.ddOpen=true; S.lostType=null; S.postOv=null; break; }
-    case 'assign': { S.assign[S.splitObj]=t.dataset.k; S.lostType=null; if(t.dataset.k==='comment'){ S.focus='comment'; break; } const next=S.cart.find(c=>!S.assign[c.id]); if(next) S.splitObj=next.id; else S.ddOpen=false; break; }
+    case 'assign': { S.assign[S.splitObj]=t.dataset.k; if(t.dataset.k==='post') S.acc='post-1'; if(t.dataset.k==='eu') S.acc='eu-1'; S.lostType=null; if(t.dataset.k==='comment'){ S.focus='comment'; break; } const next=S.cart.find(c=>!S.assign[c.id]); if(next) S.splitObj=next.id; else S.ddOpen=false; break; }
     case 'editGroup': S.splitObj=+id; S.ddOpen=true; break;
     case 'opt': S.opts[t.dataset.k]=!S.opts[t.dataset.k]; break;
     case 'two': { const ci=S.mode==='split'? cartInfo(S.cart.filter(c=>S.assign[c.id]==='flash')) : cartInfo(); const cur=twoPersons(ci); S.twoOverride = (!cur===!!ci.twoAuto)? null : !cur; break; }
