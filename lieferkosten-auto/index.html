@@ -889,12 +889,12 @@ document.addEventListener('click', e=>{
     case 'manualSave': { const d=manualDraft; S.modal=null; setAddress({id:'manual',street:d.street,plz:d.plz.trim(),city:d.city,country:d.country,km:parseFloat(String(d.km).replace(',','.'))||0,manual:true}); return; }
     case 'dd': S.ddOpen=!S.ddOpen; S.lostType=null; break;
     case 'brk': case 'acc': { const k=t.dataset.k||'brk'; S.acc = S.acc===k? null : k; break; }
-    case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; if(S.type==='comment') S.focus='comment'; S.acc = S.type==='post'?'post-1':S.type==='eu'?'eu-1':null; break;
+    case 'pickType': S.type=t.dataset.k; S.ddOpen=false; S.lostType=null; if(S.type==='comment') S.focus='comment'; S.acc=null; break;
     case 'mode': { const m=t.dataset.k; if(m===S.mode) break;
       if(m==='split'){ S.assign={}; if(S.type) S.cart.forEach(c=>S.assign[c.id]=S.type); S.splitObj=(S.cart.find(c=>!S.assign[c.id])||S.cart[0]||{}).id; }
       else { const ks=[...new Set(S.cart.map(c=>S.assign[c.id]))]; S.type = ks.length===1&&ks[0]? ks[0] : null; const {res}=calc(); if(S.type&&!(res[S.type]&&res[S.type].ok)) S.type=null; }
       S.mode=m; S.ddOpen=true; S.lostType=null; S.postOv=null; break; }
-    case 'assign': { S.assign[S.splitObj]=t.dataset.k; if(t.dataset.k==='post') S.acc='post-1'; if(t.dataset.k==='eu') S.acc='eu-1'; S.lostType=null; if(t.dataset.k==='comment'){ S.focus='comment'; break; } const next=S.cart.find(c=>!S.assign[c.id]); if(next) S.splitObj=next.id; else S.ddOpen=false; break; }
+    case 'assign': { S.assign[S.splitObj]=t.dataset.k; S.acc=null; S.lostType=null; if(t.dataset.k==='comment'){ S.focus='comment'; break; } const next=S.cart.find(c=>!S.assign[c.id]); if(next) S.splitObj=next.id; else S.ddOpen=false; break; }
     case 'editGroup': S.splitObj=+id; S.ddOpen=true; break;
     case 'opt': S.opts[t.dataset.k]=!S.opts[t.dataset.k]; break;
     case 'two': { const ci=S.mode==='split'? cartInfo(S.cart.filter(c=>S.assign[c.id]==='flash')) : cartInfo(); const cur=twoPersons(ci); S.twoOverride = (!cur===!!ci.twoAuto)? null : !cur; break; }
