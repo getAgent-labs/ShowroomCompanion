@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Übersicht 3 – Screensaver Feedback-Runde 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+input[type=range]{accent-color:#191919}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes roam{0%{transform:translate(-1100px,-560px)}25%{transform:translate(-280px,-260px)}50%{transform:translate(-940px,-160px)}75%{transform:translate(-180px,-640px)}100%{transform:translate(-660px,-80px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1200px; overflow: hidden; background: #ffffff; color: #191919; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 500">
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; height: 1200px; padding: 0 96px">
+<div style="height: 100px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.85px solid #191919">
+<img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 150px; height: 44px">
+<span style="font-size: 14px; color: #6b6b6b">Showroom Companion · Screensaver · Feedback-Runde 2</span>
+</div>
+<h1 style="margin: 40px 0 6px; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.4px; height: 101px">Screensaver – Feedback-Runde 2</h1>
+<div style="display: grid; grid-template-columns: repeat(4, 408px); gap: 24px 32px">
+<button type="button" onClick="{{o.Q3f_Querband}}" aria-label="Q3f – Querband über die ganze Breite gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="Q3f_Querband" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 12px; line-height: 24px; text-align: center">Q3f</span><span style="font-size: 15px; line-height: 20px; color: #191919">Querband über die ganze Breite</span></div>
+</button>
+<button type="button" onClick="{{o.Q3j_Ecken}}" aria-label="Q3j – Ecken-Layout mit grosser Headline gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="Q3j_Ecken" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 12px; line-height: 24px; text-align: center">Q3j</span><span style="font-size: 15px; line-height: 20px; color: #191919">Ecken-Layout mit grosser Headline</span></div>
+</button>
+<button type="button" onClick="{{o.Q2_RasterHeadline}}" aria-label="Q2 – Raster: Headline + «Tippe, um zu stöbern» im Feld gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="Q2_RasterHeadline" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 12px; line-height: 24px; text-align: center">Q2</span><span style="font-size: 15px; line-height: 20px; color: #191919">Raster: Headline + «Tippe, um zu stöbern» im Feld</span></div>
+</button>
+<button type="button" onClick="{{o.O_F2Zweisprachig}}" aria-label="O – F2 zweisprachig – DE/EN im Wechsel gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="O_F2Zweisprachig" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 12px; line-height: 24px; text-align: center">O</span><span style="font-size: 15px; line-height: 20px; color: #191919">F2 zweisprachig – DE/EN im Wechsel</span></div>
+</button>
+<button type="button" onClick="{{o.W20_Welle}}" aria-label="W20 – Produkt-Raster mit Mittelfeld gross ansehen" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="W20_Welle" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="flex: none; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 12px; line-height: 24px; text-align: center">W20</span><span style="font-size: 15px; line-height: 20px; color: #191919">Produkt-Raster mit Mittelfeld</span></div>
+</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isBig}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 1200px">
+<div style="flex: none; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; border-bottom: 0.85px solid #191919">
+<button type="button" onClick="{{back}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M13 4L7 11L13 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>Alle Varianten</button>
+<p style="margin: 0; font-size: 18px; line-height: 24px">{{cur.badge}} · {{cur.title}}<span style="color: #6b6b6b; margin-left: 10px">{{pos}}</span></p>
+<button type="button" onClick="{{restart}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer">Neu starten</button>
+</div>
+<div style="flex: 1; position: relative; display: flex; align-items: center; justify-content: center">
+<button type="button" onClick="{{prev}}" aria-label="Vorherige Variante" style="position: absolute; left: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4L7 11L14 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff">
+<sc-if value="{{show.Q3f_Querband}}" hint-placeholder-val="{{ false }}"><dc-import name="Q3f_Querband" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.Q3j_Ecken}}" hint-placeholder-val="{{ false }}"><dc-import name="Q3j_Ecken" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.Q2_RasterHeadline}}" hint-placeholder-val="{{ false }}"><dc-import name="Q2_RasterHeadline" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.O_F2Zweisprachig}}" hint-placeholder-val="{{ false }}"><dc-import name="O_F2Zweisprachig" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.W20_Welle}}" hint-placeholder-val="{{ false }}"><dc-import name="W20_Welle" hint-size="1440px,900px"></dc-import></sc-if>
+</div>
+<button type="button" onClick="{{next}}" aria-label="Nächste Variante" style="position: absolute; right: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #191919; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4L15 11L8 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+</div>
+<div style="flex: none; height: 150px; box-sizing: border-box; padding: 14px 24px 18px; border-top: 0.85px solid #191919; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<p style="margin: 0; max-width: 1200px; font-size: 15px; line-height: 20px; color: #191919; text-align: center">{{cur.note}}</p>
+<label style="width: 760px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: #6b6b6b"><span style="min-width: 52px">{{pos}}</span><input type="range" min="1" max="5" value="{{idx1}}" onChange="{{slide}}" aria-label="Variante wählen" style="flex: 1"></label>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" title="{{c.title}}" style="height: 34px; min-width: 46px; padding: 0 12px; border: 0.85px solid #191919; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px">{{c.badge}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1920, "height": 1200}}'>
+const V = [{"id": "Q3f_Querband", "badge": "Q3f", "title": "Querband über die ganze Breite", "note": "Ein Band über die volle Breite mit H100, Headline, CTA und Shops in der Mitte – oben und unten fahren verschiedene Produkte in Gegenrichtung durch."}, {"id": "Q3j_Ecken", "badge": "Q3j", "title": "Ecken-Layout mit grosser Headline", "note": "H100 oben links, Shops oben rechts, darunter die grosse zweizeilige Headline und der CTA – alles auf einem Raster."}, {"id": "Q2_RasterHeadline", "badge": "Q2", "title": "Raster: Headline + «Tippe, um zu stöbern» im Feld", "note": "«Alles von H100. Auf einen Blick.» gross, darunter kleiner «Tippe, um zu stöbern» mit Pfeil – Deutsch und Englisch im Wechsel."}, {"id": "O_F2Zweisprachig", "badge": "O", "title": "F2 zweisprachig – DE/EN im Wechsel", "note": "Jede Aussage erscheint zuerst auf Deutsch, dann auf Englisch – auch der Hinweis unten."}, {"id": "W20_Welle", "badge": "W20", "title": "Produkt-Raster mit Mittelfeld", "note": "Ein ruhiges Raster aus Objekten, die gemeinsam wechseln – in der Mitte ein Feld mit Botschaft, CTA und Shops."}];
+class Component extends DCLogic {
+  state = { i: null };
+  componentWillUnmount() { clearTimeout(this.to); }
+  go(i) { this.setState({ i: (i + V.length) % V.length }); }
+  renderVals() {
+    const i = this.state.i, big = i !== null && i !== undefined;
+    const o = {}, show = {};
+    V.forEach((v, k) => { o[v.id] = () => this.go(k); show[v.id] = big && k === i; });
+    const cur = big ? V[i] : V[0];
+    return { isGrid: !big, isBig: big, o: o, show: show, cur: cur, pos: (big ? i + 1 : 1) + ' / ' + V.length, idx1: big ? i + 1 : 1,
+      back: () => this.setState({ i: null }),
+      prev: () => this.go(i - 1), next: () => this.go(i + 1),
+      restart: () => { const k = i; this.setState({ i: null }); clearTimeout(this.to); this.to = setTimeout(() => this.setState({ i: k }), 40); },
+      slide: (e) => this.go(Number(e.target.value) - 1),
+      chips: V.map((v, k) => ({ badge: v.badge, title: v.title, bg: k === i ? '#191919' : '#ffffff', fg: k === i ? '#ffffff' : '#191919', pick: () => this.go(k) })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Screensaver Q2 – Raster, Headline und CTA im Feld</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+</style>
+</helmet>
+<a href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen" style="position: relative; display: block; width: 1440px; height: 900px; overflow: hidden; background: #000000; text-decoration: none; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 89px 240px 240px 240px 1fr; gap: 1px; width: 1440px; height: 900px">
+<div style="background: #ffffff; grid-column: span 6; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))"><div style="display: flex; align-items: center; justify-content: center"><img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 140px; height: 41px"></div></div>
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="15">
+<div style="position: relative; background: #ffffff; overflow: hidden; grid-column: {{c.gc}}">
+<sc-if value="{{c.on}}">
+<img src="{{c.a}}" alt="{{c.altA}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{c.oa}}">
+<img src="{{c.b}}" alt="{{c.altB}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{c.ob}}">
+</sc-if>
+<sc-if value="{{c.txt}}"><div style="position: absolute; inset: 0"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; opacity: {{c.oDe}}; transform: translateY({{c.yDe}}px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1)"><span style="display: block; font-size: 56px; line-height: 61px; font-weight: 700; letter-spacing: -0.7px; color: #000000; white-space: nowrap">Alles von H100. Auf einen Blick.</span><span style="display: flex; align-items: center; gap: 14px; font-size: 30px; line-height: 36px; font-weight: 500; color: #000000; white-space: nowrap">Tippe, um zu stöbern<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#000000" stroke-width="2.2" fill="none"></path></svg></span></div><div lang="en" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; opacity: {{c.oEn}}; transform: translateY({{c.yEn}}px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1)"><span style="display: block; font-size: 56px; line-height: 61px; font-weight: 700; letter-spacing: -0.7px; color: #000000; white-space: nowrap">All of H100. At a glance.</span><span style="display: flex; align-items: center; gap: 14px; font-size: 30px; line-height: 36px; font-weight: 500; color: #000000; white-space: nowrap">Tap to browse<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#000000" stroke-width="2.2" fill="none"></path></svg></span></div></div></sc-if>
+</div>
+</sc-for>
+<div style="background: #ffffff; grid-column: span 6; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))"><div></div><div></div><div></div><div style="display: flex; align-items: center; justify-content: center"><img src="./assets/b33.svg" alt="Bogen33" style="display: block; width: 116px; height: 29px"></div><div style="display: flex; align-items: center; justify-content: center"><img src="./assets/v3.svg" alt="Viadukt*3" style="display: block; width: 159px; height: 25px"></div><div style="display: flex; align-items: center; justify-content: center"><img src="./assets/mmr.svg" alt="Memorie.ch" style="display: block; width: 115px; height: 31px"></div></div>
+</div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sekunden": {"editor": "range", "default": 5, "min": 3, "max": 10, "step": 0.5, "unit": "s", "section": "Rotation"}, "$preview": {"width": 1440, "height": 900}}'>
+const PROD = [{"src": "./assets/prod/18173.jpg", "alt": "Arne Vodder Sideboard, Sibast"}, {"src": "./assets/prod/9460.jpg", "alt": "Horgenglarus Mutthorn Stuhl"}, {"src": "./assets/prod/7196.jpg", "alt": "Moustache Bold Chair"}, {"src": "./assets/prod/7475.jpg", "alt": "Haussmann Sessel de Sede"}, {"src": "./assets/prod/9413.jpg", "alt": "Vitrinen-Kassenmöbel Nussbaum"}, {"src": "./assets/prod/6589.jpg", "alt": "Artek A330S Golden Bell"}, {"src": "./assets/prod/18260.jpg", "alt": "Nørregaard Oslo Pendelleuchte"}, {"src": "./assets/prod/9356.jpg", "alt": "Lampe Gras N°317"}, {"src": "./assets/prod/7091.jpg", "alt": "Artek Aalto Tisch 91"}, {"src": "./assets/prod/9355.jpg", "alt": "Tulip Esstisch Eiche"}, {"src": "./assets/prod/9452.jpg", "alt": "Rattan Sessel 1950er"}, {"src": "./assets/prod/7184.jpg", "alt": "Madison Stehleuchte Memphis"}, {"src": "./assets/prod/17417.jpg", "alt": "George Nelson Coconut Chair"}, {"src": "./assets/prod/9395.jpg", "alt": "Art Nouveau Sitzbank Eiche"}, {"src": "./assets/prod/7169.jpg", "alt": "Habit Gugelot Sessel"}, {"src": "./assets/prod/14487.jpg", "alt": "Stehleuchte Baltensweiler Type 600"}, {"src": "./assets/prod/9446.jpg", "alt": "Horgenglarus Classic Stuhl gepolstert"}, {"src": "./assets/prod/7274.jpg", "alt": "Lehni Konsole blau"}, {"src": "./assets/prod/16031.jpg", "alt": "Triennale Sideboard Arne Vodder"}, {"src": "./assets/prod/9097.jpg", "alt": "Mantis BS3 Tischleuchte"}, {"src": "./assets/prod/5389.jpg", "alt": "Splendid Stehleuchte Memphis"}, {"src": "./assets/prod/17645.jpg", "alt": "Zeta Ledersessel Paul Tuttle"}, {"src": "./assets/prod/9401.jpg", "alt": "Lateralschrank Nussbaum"}, {"src": "./assets/prod/7094.jpg", "alt": "Artek Stuhl 66"}, {"src": "./assets/prod/18188.jpg", "alt": "Esstisch Column Otto Zapf"}, {"src": "./assets/prod/9398.jpg", "alt": "Horgenglarus Haefeli Armlehnstuhl"}, {"src": "./assets/prod/7076.jpg", "alt": "Squadra Schrank rot"}, {"src": "./assets/prod/17633.jpg", "alt": "Polifemo Artemide"}, {"src": "./assets/prod/9113.jpg", "alt": "Horgenglarus abbey Stuhl"}, {"src": "./assets/prod/6228.jpg", "alt": "Flowerpot VP12 Stehleuchte"}, {"src": "./assets/prod/16994.jpg", "alt": "2er-Sofa Hans Eichenberger"}, {"src": "./assets/prod/8768.jpg", "alt": "Gartenstuhl Stella"}, {"src": "./assets/prod/7085.jpg", "alt": "Artek Hocker E60"}, {"src": "./assets/prod/15174.jpg", "alt": "LC 2 Fauteuil Cassina"}, {"src": "./assets/prod/9437.jpg", "alt": "Horgenglarus péclard Hocker"}, {"src": "./assets/prod/7316.jpg", "alt": "Alima NDS3 Beistelltisch"}, {"src": "./assets/prod/17573.jpg", "alt": "Space Age Bogenleuchte"}, {"src": "./assets/prod/9220.jpg", "alt": "Biedermeiertisch Nussbaum"}, {"src": "./assets/prod/3651.jpg", "alt": "Fun 1DM Verner Panton"}, {"src": "./assets/prod/14355.jpg", "alt": "Ledersofa Bernt Petersen"}, {"src": "./assets/prod/9110.jpg", "alt": "Horgenglarus abbey Barhocker"}, {"src": "./assets/prod/7070.jpg", "alt": "Max Bill Ulmer Hocker rosa"}];
+const N = PROD.length, CELLS = 18;
+const LEER = [7, 8, 9, 10];
+const VIS = Array.from({ length: CELLS }, (_, i) => i).filter(i => !LEER.includes(i));
+const SLOT = Array.from({ length: CELLS }, (_, i) => VIS.indexOf(i));
+class Component extends DCLogic {
+  // Takt = halbe Intervallzeit: Produkte wechseln bei geraden, die Sprache bei ungeraden Takten
+  state = { k: 0, u: 0 };
+  componentDidMount() { this.iv = setInterval(() => this.tick(), (this.props.sekunden ?? 5) * 500); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }
+  tick() {
+    const k = this.state.k + 1; this.setState({ k: k });
+    if (k % 2 === 0) { clearTimeout(this.to); this.to = setTimeout(() => this.setState({ u: k / 2 }), 1900); }
+  }
+  prod(t, i) { return PROD[(t * VIS.length + SLOT[i]) % N]; }
+  renderVals() {
+    const t = Math.floor(this.state.k / 2), ready = this.state.u === t, en = Math.floor((this.state.k + 1) / 2) % 2 === 1;
+    const lv = { oDe: en ? 0 : 1, yDe: en ? -36 : 0, oEn: en ? 1 : 0, yEn: en ? 0 : 36 };
+    const cells = Array.from({ length: CELLS }, (_, i) => {
+      if (SLOT[i] < 0) return i === LEER[0] ? { on: false, txt: true, gc: 'span ' + LEER.length, a: '', altA: '', b: '', altB: '', oa: 0, ob: 0, ...lv } : null;
+      const vis = this.prod(t, i), hid = ready ? this.prod(t + 1, i) : this.prod(Math.max(0, t - 1), i);
+      const aVis = t % 2 === 0, A = aVis ? vis : hid, Bp = aVis ? hid : vis;
+      return { on: true, txt: false, gc: 'auto', a: A.src, altA: A.alt, b: Bp.src, altB: Bp.alt, oa: aVis ? 1 : 0, ob: aVis ? 0 : 1, ...lv };
+    });
+    return { cells: cells.filter(Boolean) };
+  }
+}
+</script>
+</body>
+</html>

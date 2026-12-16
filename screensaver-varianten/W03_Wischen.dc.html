@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Screensaver W03 – Wisch-Geste über Produktkarten</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes w03swipe{0%{left:1150px;opacity:0;transform:scale(.7)}12%{opacity:1;transform:scale(1)}62%{left:640px;opacity:1;transform:scale(1)}80%{left:600px;opacity:0;transform:scale(.8)}100%{left:600px;opacity:0}}
+</style>
+</helmet>
+<a href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen" style="position: relative; display: block; width: 1440px; height: 900px; overflow: hidden; background: #ffffff; color: #000000; text-decoration: none; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 500">
+<div style="position: absolute; z-index: 5; top: 44px; left: 56px; right: 56px; display: flex; align-items: center; justify-content: space-between; pointer-events: none"><img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 150px; height: 44px"><div style="display: flex; align-items: center; gap: 44px"><img src="./assets/b33.svg" alt="Bogen33" style="display: block; width: 116px; height: 29px"><img src="./assets/v3.svg" alt="Viadukt*3" style="display: block; width: 159px; height: 25px"><img src="./assets/mmr.svg" alt="Memorie.ch" style="display: block; width: 115px; height: 31px"></div></div><div style="position: absolute; left: 56px; top: 150px; font-size: 80px; line-height: 84px; font-weight: 700; letter-spacing: -1px; color: #000000"><span style="display: inline-grid; justify-items: start"><span style="grid-area: 1 / 1; opacity: {{oDe}}; transition: opacity .6s ease">Wisch dich durch alle drei Shops.</span><span lang="en" style="grid-area: 1 / 1; opacity: {{oEn}}; transition: opacity .6s ease">Swipe through all three shops.</span></span></div>
+<div style="position: absolute; left: 56px; top: 300px; display: flex; gap: 24px; transform: translateX({{x}}px); transition: {{tr}}">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="12">
+<div style="flex: none; width: 300px; height: 410px; box-sizing: border-box; border: 1px solid #000000; background: #ffffff; display: flex; flex-direction: column">
+<img src="{{c.src}}" alt="{{c.alt}}" style="display: block; width: 298px; height: 330px; object-fit: contain; padding: 18px; box-sizing: border-box">
+<div style="padding: 0 18px; font-size: 19px; line-height: 24px; color: #000000">{{c.alt}}</div>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; top: 470px; left: 1150px; width: 78px; height: 78px; margin-left: -39px; border-radius: 50%; background: rgba(229,39,33,.88); box-shadow: 0 0 0 10px rgba(229,39,33,.22); animation: w03swipe 2.5s ease-in-out infinite"></div>
+<div style="position: absolute; left: 56px; top: 770px"><span style="display: inline-flex; align-items: center; gap: 16px; height: 83px; padding: 0 43px; border-radius: 999px; background: #000000; color: #ffffff; font-size: 32px; line-height: 40px; font-weight: 500; white-space: nowrap"><span style="display: inline-grid; justify-items: center"><span style="grid-area: 1 / 1; opacity: {{oDe}}; transition: opacity .6s ease">Tippe, um zu stöbern</span><span lang="en" style="grid-area: 1 / 1; opacity: {{oEn}}; transition: opacity .6s ease">Tap to browse</span></span><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#ffffff" stroke-width="2.2" fill="none"></path></svg></span></div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+const STEP = 2500;
+const P = [{"src": "./assets/prod/18173.jpg", "alt": "Arne Vodder Sideboard, Sibast"}, {"src": "./assets/prod/9460.jpg", "alt": "Horgenglarus Mutthorn Stuhl"}, {"src": "./assets/prod/7196.jpg", "alt": "Moustache Bold Chair"}, {"src": "./assets/prod/7475.jpg", "alt": "Haussmann Sessel de Sede"}, {"src": "./assets/prod/9413.jpg", "alt": "Vitrinen-Kassenmöbel Nussbaum"}, {"src": "./assets/prod/6589.jpg", "alt": "Artek A330S Golden Bell"}, {"src": "./assets/prod/18260.jpg", "alt": "Nørregaard Oslo Pendelleuchte"}, {"src": "./assets/prod/9356.jpg", "alt": "Lampe Gras N°317"}, {"src": "./assets/prod/7091.jpg", "alt": "Artek Aalto Tisch 91"}, {"src": "./assets/prod/9355.jpg", "alt": "Tulip Esstisch Eiche"}, {"src": "./assets/prod/9452.jpg", "alt": "Rattan Sessel 1950er"}, {"src": "./assets/prod/7184.jpg", "alt": "Madison Stehleuchte Memphis"}, {"src": "./assets/prod/17417.jpg", "alt": "George Nelson Coconut Chair"}, {"src": "./assets/prod/9395.jpg", "alt": "Art Nouveau Sitzbank Eiche"}];
+const LANGV = (en) => ({ oDe: en ? 0 : 1, oEn: en ? 1 : 0 });
+const FMT = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+class Component extends DCLogic {
+  state = { t: 0 };
+  componentDidMount() { this.iv = setInterval(() => this.setState({ t: this.state.t + 1 }), STEP); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const t = this.state.t;
+    const n = P.length, idx = t % (n + 1);
+    return { cards: P.concat(P).map((p) => ({ src: p.src, alt: p.alt })), x: -idx * 324,
+      tr: idx === 0 ? 'none' : 'transform .9s cubic-bezier(.6,0,.2,1)', ...LANGV(Math.floor(t / 2) % 2 === 1) };
+  }
+}
+</script>
+</body>
+</html>

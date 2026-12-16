@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Screensaver Q3f – Querband, Produkte fahren durch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+</style>
+</helmet>
+<a href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen" style="position: relative; display: flex; flex-direction: column; width: 1440px; height: 900px; overflow: hidden; background: #ffffff; text-decoration: none; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif">
+<div style="position: relative; flex: none; height: 224px; overflow: hidden; background: #000000">
+<div style="display: flex; width: max-content; height: 100%; animation: {{oben.anim}}">
+<sc-for list="{{oben.tiles}}" as="c" hint-placeholder-count="12">
+<div style="position: relative; flex: none; width: 239.167px; height: 100%; margin-right: 1px; background: #ffffff; overflow: hidden"><img src="{{c.src}}" alt="{{c.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+</sc-for>
+</div>
+</div>
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; background: #ffffff; border-top: 1px solid #000000; border-bottom: 1px solid #000000">
+<div style="position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 112px; display: flex; align-items: center; justify-content: space-between; padding: 0 56px"><img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 172px; height: 50px"><div style="display: flex; align-items: center; gap: 56px"><img src="./assets/b33.svg" alt="Bogen33" style="display: block; width: 136px; height: 34px"><img src="./assets/v3.svg" alt="Viadukt*3" style="display: block; width: 186px; height: 29px"><img src="./assets/mmr.svg" alt="Memorie.ch" style="display: block; width: 134px; height: 36px"></div></div>
+
+<div style="position: relative; flex: 1"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding-top: 40px; opacity: {{oDe}}; transform: translateY({{yDe}}px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1)"><span style="display: block; font-size: 84px; line-height: 88px; font-weight: 700; letter-spacing: -1.2px; color: #000000; white-space: nowrap">Alles von H100. Auf einen Blick.</span><span style="display: flex; align-items: center; gap: 16px; font-size: 40px; line-height: 48px; font-weight: 500; color: #000000; white-space: nowrap">Tippe, um zu stöbern<svg width="36" height="36" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#000000" stroke-width="2.2" fill="none"></path></svg></span></div><div lang="en" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding-top: 40px; opacity: {{oEn}}; transform: translateY({{yEn}}px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1)"><span style="display: block; font-size: 84px; line-height: 88px; font-weight: 700; letter-spacing: -1.2px; color: #000000; white-space: nowrap">All of H100. At a glance.</span><span style="display: flex; align-items: center; gap: 16px; font-size: 40px; line-height: 48px; font-weight: 500; color: #000000; white-space: nowrap">Tap to browse<svg width="36" height="36" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#000000" stroke-width="2.2" fill="none"></path></svg></span></div></div>
+</div>
+<div style="position: relative; flex: none; height: 224px; overflow: hidden; background: #000000">
+<div style="display: flex; width: max-content; height: 100%; animation: {{unten.anim}}">
+<sc-for list="{{unten.tiles}}" as="c" hint-placeholder-count="12">
+<div style="position: relative; flex: none; width: 239.167px; height: 100%; margin-right: 1px; background: #ffffff; overflow: hidden"><img src="{{c.src}}" alt="{{c.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+</sc-for>
+</div>
+</div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tempo": {"editor": "range", "default": 24, "min": 8, "max": 60, "step": 2, "unit": "px/s", "section": "Bewegung"}, "sprachwechsel": {"editor": "range", "default": 4, "min": 2, "max": 10, "step": 0.5, "unit": "s", "section": "Text"}, "$preview": {"width": 1440, "height": 900}}'>
+const OBEN = [{"src": "./assets/prod/18173.jpg", "alt": "Arne Vodder Sideboard, Sibast"}, {"src": "./assets/prod/7196.jpg", "alt": "Moustache Bold Chair"}, {"src": "./assets/prod/9413.jpg", "alt": "Vitrinen-Kassenmöbel Nussbaum"}, {"src": "./assets/prod/18260.jpg", "alt": "Nørregaard Oslo Pendelleuchte"}, {"src": "./assets/prod/7091.jpg", "alt": "Artek Aalto Tisch 91"}, {"src": "./assets/prod/9452.jpg", "alt": "Rattan Sessel 1950er"}, {"src": "./assets/prod/17417.jpg", "alt": "George Nelson Coconut Chair"}, {"src": "./assets/prod/7169.jpg", "alt": "Habit Gugelot Sessel"}, {"src": "./assets/prod/9446.jpg", "alt": "Horgenglarus Classic Stuhl gepolstert"}, {"src": "./assets/prod/16031.jpg", "alt": "Triennale Sideboard Arne Vodder"}, {"src": "./assets/prod/5389.jpg", "alt": "Splendid Stehleuchte Memphis"}, {"src": "./assets/prod/9401.jpg", "alt": "Lateralschrank Nussbaum"}, {"src": "./assets/prod/18188.jpg", "alt": "Esstisch Column Otto Zapf"}, {"src": "./assets/prod/7076.jpg", "alt": "Squadra Schrank rot"}, {"src": "./assets/prod/9113.jpg", "alt": "Horgenglarus abbey Stuhl"}, {"src": "./assets/prod/16994.jpg", "alt": "2er-Sofa Hans Eichenberger"}, {"src": "./assets/prod/7085.jpg", "alt": "Artek Hocker E60"}, {"src": "./assets/prod/9437.jpg", "alt": "Horgenglarus péclard Hocker"}, {"src": "./assets/prod/17573.jpg", "alt": "Space Age Bogenleuchte"}, {"src": "./assets/prod/3651.jpg", "alt": "Fun 1DM Verner Panton"}, {"src": "./assets/prod/9110.jpg", "alt": "Horgenglarus abbey Barhocker"}];
+const UNTEN = [{"src": "./assets/prod/9460.jpg", "alt": "Horgenglarus Mutthorn Stuhl"}, {"src": "./assets/prod/7475.jpg", "alt": "Haussmann Sessel de Sede"}, {"src": "./assets/prod/6589.jpg", "alt": "Artek A330S Golden Bell"}, {"src": "./assets/prod/9356.jpg", "alt": "Lampe Gras N°317"}, {"src": "./assets/prod/9355.jpg", "alt": "Tulip Esstisch Eiche"}, {"src": "./assets/prod/7184.jpg", "alt": "Madison Stehleuchte Memphis"}, {"src": "./assets/prod/9395.jpg", "alt": "Art Nouveau Sitzbank Eiche"}, {"src": "./assets/prod/14487.jpg", "alt": "Stehleuchte Baltensweiler Type 600"}, {"src": "./assets/prod/7274.jpg", "alt": "Lehni Konsole blau"}, {"src": "./assets/prod/9097.jpg", "alt": "Mantis BS3 Tischleuchte"}, {"src": "./assets/prod/17645.jpg", "alt": "Zeta Ledersessel Paul Tuttle"}, {"src": "./assets/prod/7094.jpg", "alt": "Artek Stuhl 66"}, {"src": "./assets/prod/9398.jpg", "alt": "Horgenglarus Haefeli Armlehnstuhl"}, {"src": "./assets/prod/17633.jpg", "alt": "Polifemo Artemide"}, {"src": "./assets/prod/6228.jpg", "alt": "Flowerpot VP12 Stehleuchte"}, {"src": "./assets/prod/8768.jpg", "alt": "Gartenstuhl Stella"}, {"src": "./assets/prod/15174.jpg", "alt": "LC 2 Fauteuil Cassina"}, {"src": "./assets/prod/7316.jpg", "alt": "Alima NDS3 Beistelltisch"}, {"src": "./assets/prod/9220.jpg", "alt": "Biedermeiertisch Nussbaum"}, {"src": "./assets/prod/14355.jpg", "alt": "Ledersofa Bernt Petersen"}, {"src": "./assets/prod/7070.jpg", "alt": "Max Bill Ulmer Hocker rosa"}];
+const CW = 239.167;
+class Component extends DCLogic {
+  state = { en: false };
+  componentDidMount() { this.iv = setInterval(() => this.setState({ en: !this.state.en }), (this.props.sprachwechsel ?? 4) * 1000); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  fahrt(l, dir) {
+    const dist = l.length * (CW + 1), v = this.props.tempo ?? 24;
+    return { tiles: l.concat(l).map((x) => ({ src: x.src, alt: x.alt })), anim: dir + ' ' + (dist / v).toFixed(1) + 's linear infinite' };
+  }
+  renderVals() {
+    const en = this.state.en;
+    return { oben: this.fahrt(OBEN, 'mq'), unten: this.fahrt(UNTEN, 'mqr'), oDe: en ? 0 : 1, yDe: en ? -32 : 0, oEn: en ? 1 : 0, yEn: en ? 0 : 32 };
+  }
+}
+</script>
+</body>
+</html>

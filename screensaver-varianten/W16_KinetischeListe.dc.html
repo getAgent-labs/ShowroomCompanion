@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Screensaver W16 – Kinetische Kategorien-Liste (weiss)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes w16fA{from{opacity:0}to{opacity:1}}
+@keyframes w16fB{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+<a href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen" style="position: relative; display: block; width: 1440px; height: 900px; overflow: hidden; background: #ffffff; color: #000000; text-decoration: none; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 500">
+<div style="position: absolute; z-index: 5; top: 44px; left: 56px; right: 56px; display: flex; align-items: center; justify-content: space-between; pointer-events: none"><img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 150px; height: 44px"><div style="display: flex; align-items: center; gap: 44px"><img src="./assets/b33.svg" alt="Bogen33" style="display: block; width: 116px; height: 29px"><img src="./assets/v3.svg" alt="Viadukt*3" style="display: block; width: 159px; height: 25px"><img src="./assets/mmr.svg" alt="Memorie.ch" style="display: block; width: 115px; height: 31px"></div></div><div style="position: absolute; left: 56px; top: 150px; width: 740px; height: 601px; overflow: hidden; border-top: 1px solid #000000">
+<div style="transform: translateY({{y}}px); transition: {{tr}}">
+<sc-for list="{{items}}" as="c" hint-placeholder-count="18"><div style="height: 120px; box-sizing: border-box; border-bottom: 1px solid #000000; display: flex; align-items: center; gap: 22px; padding-right: 8px">
+<span style="font-size: 92px; line-height: 100px; font-weight: 700; letter-spacing: -1.4px; color: #000000; opacity: {{c.o}}; transition: opacity .8s ease">{{c.de}}</span><span lang="en" style="font-size: 28px; line-height: 34px; color: #6b6b6b; opacity: {{c.o}}; transition: opacity .8s ease">{{c.en}}</span>
+<span style="margin-left: auto; width: 64px; height: 64px; border-radius: 50%; background: #000000; display: flex; align-items: center; justify-content: center; opacity: {{c.a}}; transform: scale({{c.as}}); transition: opacity .6s ease, transform .6s ease"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#ffffff" stroke-width="2.2" fill="none"></path></svg></span></div></sc-for>
+</div></div>
+<div style="position: absolute; left: 856px; top: 150px; width: 528px; height: 601px; box-sizing: border-box; border: 1px solid #000000; background: #ffffff; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; min-height: 0"><img src="{{src}}" alt="{{alt}}" style="display: block; width: 100%; height: 100%; object-fit: contain; padding: 30px; box-sizing: border-box; animation: {{fade}}"></div>
+<div style="flex: none; height: 84px; background: #000000; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-size: 28px; line-height: 34px; color: #ffffff"><span style="display: inline-grid; justify-items: start"><span style="grid-area: 1 / 1; opacity: {{oDe}}; transition: opacity .6s ease">{{catde}}</span><span lang="en" style="grid-area: 1 / 1; opacity: {{oEn}}; transition: opacity .6s ease">{{caten}}</span></span><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#ffffff" stroke-width="2.2" fill="none"></path></svg></div></div>
+<div style="position: absolute; left: 56px; top: 780px"><span style="display: inline-flex; align-items: center; gap: 16px; height: 88px; padding: 0 46px; border-radius: 999px; background: #E52721; color: #000000; font-size: 34px; line-height: 42px; font-weight: 500; white-space: nowrap"><span style="display: inline-grid; justify-items: center"><span style="grid-area: 1 / 1; opacity: {{oDe}}; transition: opacity .6s ease">Tippe, um zu stöbern</span><span lang="en" style="grid-area: 1 / 1; opacity: {{oEn}}; transition: opacity .6s ease">Tap to browse</span></span><svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#000000" stroke-width="2.2" fill="none"></path></svg></span></div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+const STEP = 2500;
+const CAT = {"stuhl": [{"src": "./assets/prod/9460.jpg", "alt": "Horgenglarus Mutthorn Stuhl"}, {"src": "./assets/prod/9446.jpg", "alt": "Horgenglarus Classic Stuhl gepolstert"}, {"src": "./assets/prod/7094.jpg", "alt": "Artek Stuhl 66"}, {"src": "./assets/prod/9398.jpg", "alt": "Horgenglarus Haefeli Armlehnstuhl"}, {"src": "./assets/prod/9113.jpg", "alt": "Horgenglarus abbey Stuhl"}, {"src": "./assets/prod/8768.jpg", "alt": "Gartenstuhl Stella"}, {"src": "./assets/prod/7085.jpg", "alt": "Artek Hocker E60"}, {"src": "./assets/prod/9437.jpg", "alt": "Horgenglarus péclard Hocker"}, {"src": "./assets/prod/9110.jpg", "alt": "Horgenglarus abbey Barhocker"}, {"src": "./assets/prod/7070.jpg", "alt": "Max Bill Ulmer Hocker rosa"}], "sessel": [{"src": "./assets/prod/7196.jpg", "alt": "Moustache Bold Chair"}, {"src": "./assets/prod/7475.jpg", "alt": "Haussmann Sessel de Sede"}, {"src": "./assets/prod/9452.jpg", "alt": "Rattan Sessel 1950er"}, {"src": "./assets/prod/17417.jpg", "alt": "George Nelson Coconut Chair"}, {"src": "./assets/prod/7169.jpg", "alt": "Habit Gugelot Sessel"}, {"src": "./assets/prod/17645.jpg", "alt": "Zeta Ledersessel Paul Tuttle"}, {"src": "./assets/prod/15174.jpg", "alt": "LC 2 Fauteuil Cassina"}], "leuchte": [{"src": "./assets/prod/6589.jpg", "alt": "Artek A330S Golden Bell"}, {"src": "./assets/prod/18260.jpg", "alt": "Nørregaard Oslo Pendelleuchte"}, {"src": "./assets/prod/9356.jpg", "alt": "Lampe Gras N°317"}, {"src": "./assets/prod/7184.jpg", "alt": "Madison Stehleuchte Memphis"}, {"src": "./assets/prod/14487.jpg", "alt": "Stehleuchte Baltensweiler Type 600"}, {"src": "./assets/prod/9097.jpg", "alt": "Mantis BS3 Tischleuchte"}, {"src": "./assets/prod/5389.jpg", "alt": "Splendid Stehleuchte Memphis"}, {"src": "./assets/prod/17633.jpg", "alt": "Polifemo Artemide"}, {"src": "./assets/prod/6228.jpg", "alt": "Flowerpot VP12 Stehleuchte"}, {"src": "./assets/prod/17573.jpg", "alt": "Space Age Bogenleuchte"}, {"src": "./assets/prod/3651.jpg", "alt": "Fun 1DM Verner Panton"}], "tisch": [{"src": "./assets/prod/7091.jpg", "alt": "Artek Aalto Tisch 91"}, {"src": "./assets/prod/9355.jpg", "alt": "Tulip Esstisch Eiche"}, {"src": "./assets/prod/18188.jpg", "alt": "Esstisch Column Otto Zapf"}, {"src": "./assets/prod/7316.jpg", "alt": "Alima NDS3 Beistelltisch"}, {"src": "./assets/prod/9220.jpg", "alt": "Biedermeiertisch Nussbaum"}], "stauraum": [{"src": "./assets/prod/18173.jpg", "alt": "Arne Vodder Sideboard, Sibast"}, {"src": "./assets/prod/9413.jpg", "alt": "Vitrinen-Kassenmöbel Nussbaum"}, {"src": "./assets/prod/7274.jpg", "alt": "Lehni Konsole blau"}, {"src": "./assets/prod/16031.jpg", "alt": "Triennale Sideboard Arne Vodder"}, {"src": "./assets/prod/9401.jpg", "alt": "Lateralschrank Nussbaum"}, {"src": "./assets/prod/7076.jpg", "alt": "Squadra Schrank rot"}], "sofa": [{"src": "./assets/prod/9395.jpg", "alt": "Art Nouveau Sitzbank Eiche"}, {"src": "./assets/prod/16994.jpg", "alt": "2er-Sofa Hans Eichenberger"}, {"src": "./assets/prod/14355.jpg", "alt": "Ledersofa Bernt Petersen"}]};
+const LIST = [["STÜHLE", "chairs", "stuhl"], ["SESSEL", "armchairs", "sessel"], ["LEUCHTEN", "lamps", "leuchte"], ["TISCHE", "tables", "tisch"], ["STAURAUM", "storage", "stauraum"], ["SOFAS", "sofas", "sofa"]];
+const CATCTA = {"stuhl": ["Alle Stühle ansehen", "See all chairs"], "sessel": ["Alle Sessel ansehen", "See all armchairs"], "leuchte": ["Alle Leuchten ansehen", "See all lamps"], "tisch": ["Alle Tische ansehen", "See all tables"], "stauraum": ["Stauraum entdecken", "Discover storage"], "sofa": ["Alle Sofas ansehen", "See all sofas"]};
+const LANGV = (en) => ({ oDe: en ? 0 : 1, oEn: en ? 1 : 0 });
+const FMT = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+class Component extends DCLogic {
+  state = { t: 0 };
+  componentDidMount() { this.iv = setInterval(() => this.setState({ t: this.state.t + 1 }), STEP); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const t = this.state.t;
+    const n = LIST.length, a = t % n, k = n + a, items = [];
+    for (let j = 0; j < 3 * n; j++) { const e = LIST[j % n]; items.push({ de: e[0], en: e[1], o: j === k ? 1 : 0.22, a: j === k ? 1 : 0, as: j === k ? 1 : 0.6 }); }
+    const l = CAT[LIST[a][2]], q = l[Math.floor(t / n) % l.length], cc = CATCTA[LIST[a][2]];
+    return { items: items, y: -(k * 120) + 240, tr: a === 0 ? 'none' : 'transform .8s cubic-bezier(.6,0,.2,1)', src: q.src, alt: q.alt, catde: cc[0], caten: cc[1],
+      fade: t % 2 ? 'w16fA .6s ease both' : 'w16fB .6s ease both', ...LANGV(t % 2 === 1) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Übersicht 4 – Screensaver Wildcards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+input[type=range]{accent-color:#191919}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes roam{0%{transform:translate(-1100px,-560px)}25%{transform:translate(-280px,-260px)}50%{transform:translate(-940px,-160px)}75%{transform:translate(-180px,-640px)}100%{transform:translate(-660px,-80px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes w02kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes w03swipe{0%{left:1150px;opacity:0;transform:scale(.7)}12%{opacity:1;transform:scale(1)}62%{left:640px;opacity:1;transform:scale(1)}80%{left:600px;opacity:0;transform:scale(.8)}100%{left:600px;opacity:0}}
+@keyframes w04ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes w04beat{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes w04float{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+@keyframes w06dropA{0%{transform:translateY(-900px) rotate(-12deg)}70%{transform:translateY(16px)}100%{transform:translateY(0)}}
+@keyframes w06dropB{0%{transform:translateY(-900px) rotate(12deg)}70%{transform:translateY(16px)}100%{transform:translateY(0)}}
+@keyframes w07flipA{0%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+@keyframes w07flipB{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes w08spin{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes w08land{0%{transform:translateY(-60px)}100%{transform:translateY(0)}}
+@keyframes w10pan{from{background-position:20% 40%}to{background-position:80% 60%}}
+@keyframes w11rot{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes w11rotr{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes w12rA{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes w12rB{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes w12fA{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes w12fB{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes w16fA{from{opacity:0}to{opacity:1}}
+@keyframes w16fB{from{opacity:0}to{opacity:1}}
+@keyframes w17swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes w18dot{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1200px; overflow: hidden; background: #ffffff; color: #191919; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 500">
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; height: 1200px; padding: 0 96px">
+<div style="height: 100px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.85px solid #191919">
+<img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 150px; height: 44px">
+<span style="font-size: 14px; color: #6b6b6b">Showroom Companion · Screensaver · Wildcards</span>
+</div>
+<h1 style="margin: 30px 0 30px; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.4px">Screensaver – Wildcards</h1>
+<div style="display: grid; grid-template-columns: repeat(4, 408px); gap: 30px 32px">
+<button type="button" onClick="{{o.W09_MosaikZoom}}" aria-label="W09 – Mosaik mit Zoom gross ansehen" style="display: flex; flex-direction: column; gap: 9px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="W09_MosaikZoom" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 9px"><span style="flex: none; min-width: 34px; height: 22px; padding: 0 7px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 11px; line-height: 22px; text-align: center">W09</span><span style="font-size: 17px; line-height: 23px; color: #191919">Mosaik mit Zoom</span></div>
+</button>
+<button type="button" onClick="{{o.W16_KinetischeListe}}" aria-label="W16 – Kinetische Kategorien-Liste (weiss) gross ansehen" style="display: flex; flex-direction: column; gap: 9px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="W16_KinetischeListe" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 9px"><span style="flex: none; min-width: 34px; height: 22px; padding: 0 7px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 11px; line-height: 22px; text-align: center">W16</span><span style="font-size: 17px; line-height: 23px; color: #191919">Kinetische Kategorien-Liste (weiss)</span></div>
+</button>
+<button type="button" onClick="{{o.W03_Wischen}}" aria-label="W03 – Wisch-Geste über Produktkarten gross ansehen" style="display: flex; flex-direction: column; gap: 9px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="W03_Wischen" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 9px"><span style="flex: none; min-width: 34px; height: 22px; padding: 0 7px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 11px; line-height: 22px; text-align: center">W03</span><span style="font-size: 17px; line-height: 23px; color: #191919">Wisch-Geste über Produktkarten</span></div>
+</button>
+
+
+<button type="button" onClick="{{o.W21_EtikettTypo}}" aria-label="W21 – Riesen-Typo mit Laufband gross ansehen" style="display: flex; flex-direction: column; gap: 9px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="W21_EtikettTypo" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 9px"><span style="flex: none; min-width: 34px; height: 22px; padding: 0 7px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 11px; line-height: 22px; text-align: center">W21</span><span style="font-size: 17px; line-height: 23px; color: #191919">Riesen-Typo mit Laufband</span></div>
+</button>
+<button type="button" onClick="{{o.X_ObjektFinder}}" aria-label="X – Objekt-Finder (interaktiv) gross ansehen" style="display: flex; flex-direction: column; gap: 9px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer">
+<div style="position: relative; width: 408px; height: 255px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.28333); transform-origin: 0 0"><dc-import name="X_ObjektFinder" hint-size="1440px,900px"></dc-import></div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 9px"><span style="flex: none; min-width: 34px; height: 22px; padding: 0 7px; border-radius: 999px; background: #191919; color: #ffffff; font-size: 11px; line-height: 22px; text-align: center">X</span><span style="font-size: 17px; line-height: 23px; color: #191919">Objekt-Finder (interaktiv)</span></div>
+</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isBig}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 1200px">
+<div style="flex: none; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; border-bottom: 0.85px solid #191919">
+<button type="button" onClick="{{back}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M13 4L7 11L13 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg>Alle Varianten</button>
+<p style="margin: 0; font-size: 18px; line-height: 24px">{{cur.badge}} · {{cur.title}}<span style="color: #6b6b6b; margin-left: 10px">{{pos}}</span></p>
+<button type="button" onClick="{{restart}}" style="height: 44px; padding: 0 20px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #191919; cursor: pointer">Neu starten</button>
+</div>
+<div style="flex: 1; position: relative; display: flex; align-items: center; justify-content: center">
+<button type="button" onClick="{{prev}}" aria-label="Vorherige Variante" style="position: absolute; left: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #ffffff; color: #191919; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4L7 11L14 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; border: 0.85px solid #191919; background: #ffffff">
+<sc-if value="{{show.W09_MosaikZoom}}" hint-placeholder-val="{{ false }}"><dc-import name="W09_MosaikZoom" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.W16_KinetischeListe}}" hint-placeholder-val="{{ false }}"><dc-import name="W16_KinetischeListe" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.W03_Wischen}}" hint-placeholder-val="{{ false }}"><dc-import name="W03_Wischen" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.W04_Puls}}" hint-placeholder-val="{{ false }}"><dc-import name="W04_Puls" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.W19_Memory}}" hint-placeholder-val="{{ false }}"><dc-import name="W19_Memory" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.W21_EtikettTypo}}" hint-placeholder-val="{{ false }}"><dc-import name="W21_EtikettTypo" hint-size="1440px,900px"></dc-import></sc-if>
+<sc-if value="{{show.X_ObjektFinder}}" hint-placeholder-val="{{ false }}"><dc-import name="X_ObjektFinder" hint-size="1440px,900px"></dc-import></sc-if>
+</div>
+<button type="button" onClick="{{next}}" aria-label="Nächste Variante" style="position: absolute; right: 48px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 0.85px solid #191919; border-radius: 999px; background: #191919; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4L15 11L8 18" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button>
+</div>
+<div style="flex: none; height: 150px; box-sizing: border-box; padding: 14px 24px 18px; border-top: 0.85px solid #191919; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<p style="margin: 0; max-width: 1200px; font-size: 15px; line-height: 20px; color: #191919; text-align: center">{{cur.note}}</p>
+<label style="width: 760px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: #6b6b6b"><span style="min-width: 52px">{{pos}}</span><input type="range" min="1" max="7" value="{{idx1}}" onChange="{{slide}}" aria-label="Variante wählen" style="flex: 1"></label>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
+<button type="button" onClick="{{c.pick}}" title="{{c.title}}" style="height: 34px; min-width: 46px; padding: 0 12px; border: 0.85px solid #191919; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px">{{c.badge}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1920, "height": 1200}}'>
+const V = [{"id": "W09_MosaikZoom", "badge": "W09", "title": "Mosaik mit Zoom", "note": "Ein Mosaik aus vielen kleinen Objekten – die Kamera zoomt auf eines und wieder heraus."}, {"id": "W16_KinetischeListe", "badge": "W16", "title": "Kinetische Kategorien-Liste (weiss)", "note": "Kategorien laufen als Liste mit Trennlinien durch, die aktive ist schwarz mit Pfeil – rechts das Objekt mit «Alle … ansehen», unten ein grosser CTA."}, {"id": "W03_Wischen", "badge": "W03", "title": "Wisch-Geste über Produktkarten", "note": "Ein Finger-Punkt wischt über eine Reihe Produktkarten, die mitlaufen – zeigt sofort, wie man den Screen bedient."}, {"id": "W04_Puls", "badge": "W04", "title": "Pulsierender Tipp-Punkt (weiss)", "note": "Ein roter Kreis pulsiert wie ein Touch-Ziel, Objekte schweben drumherum – auf Weiss."}, {"id": "W19_Memory", "badge": "W19", "title": "Memory-Karten (weiss)", "note": "Rote H100-Karten drehen sich zufällig um und zeigen Objekte – auf Weiss."}, {"id": "W21_EtikettTypo", "badge": "W21", "title": "Riesen-Typo mit Laufband", "note": "«STÖBERN / BROWSE» in riesiger schwarzer Schrift, darunter CTA – unten fährt ein Band aus Objekten durch."}, {"id": "X_ObjektFinder", "badge": "X", "title": "Objekt-Finder (interaktiv)", "note": "Startscreen mit verstreuten Objekten und «Start», danach ein Objektfeld mit Filtern nach Kategorie und Shop, Zoom und Detailansicht – DE/EN."}];
+class Component extends DCLogic {
+  state = { i: null };
+  componentWillUnmount() { clearTimeout(this.to); }
+  go(i) { this.setState({ i: (i + V.length) % V.length }); }
+  renderVals() {
+    const i = this.state.i, big = i !== null && i !== undefined;
+    const o = {}, show = {};
+    V.forEach((v, k) => { o[v.id] = () => this.go(k); show[v.id] = big && k === i; });
+    const cur = big ? V[i] : V[0];
+    return { isGrid: !big, isBig: big, o: o, show: show, cur: cur, pos: (big ? i + 1 : 1) + ' / ' + V.length, idx1: big ? i + 1 : 1,
+      back: () => this.setState({ i: null }),
+      prev: () => this.go(i - 1), next: () => this.go(i + 1),
+      restart: () => { const k = i; this.setState({ i: null }); clearTimeout(this.to); this.to = setTimeout(() => this.setState({ i: k }), 40); },
+      slide: (e) => this.go(Number(e.target.value) - 1),
+      chips: V.map((v, k) => ({ badge: v.badge, title: v.title, bg: k === i ? '#191919' : '#ffffff', fg: k === i ? '#ffffff' : '#191919', pick: () => this.go(k) })) };
+  }
+}
+</script>
+</body>
+</html>

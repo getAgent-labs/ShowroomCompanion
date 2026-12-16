@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Screensaver W04 – Pulsierender Tipp-Punkt (weiss)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes w04ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes w04beat{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes w04float{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+</style>
+</helmet>
+<a href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen" style="position: relative; display: block; width: 1440px; height: 900px; overflow: hidden; background: #ffffff; color: #000000; text-decoration: none; font-family: 'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 500">
+<div style="position: absolute; z-index: 5; top: 44px; left: 56px; right: 56px; display: flex; align-items: center; justify-content: space-between; pointer-events: none"><img src="./assets/h100.svg" alt="H100 Das Möbelhaus" style="display: block; width: 150px; height: 44px"><div style="display: flex; align-items: center; gap: 44px"><img src="./assets/b33.svg" alt="Bogen33" style="display: block; width: 116px; height: 29px"><img src="./assets/v3.svg" alt="Viadukt*3" style="display: block; width: 159px; height: 25px"><img src="./assets/mmr.svg" alt="Memorie.ch" style="display: block; width: 115px; height: 31px"></div></div><div style="position: absolute; left: 0; right: 0; top: 130px; text-align: center; font-size: 56px; line-height: 62px; font-weight: 700; letter-spacing: -0.6px; color: #000000"><span style="display: inline-grid; justify-items: center"><span style="grid-area: 1 / 1; opacity: {{oDe}}; transition: opacity .6s ease">Alles von H100. Ein Tipp entfernt.</span><span lang="en" style="grid-area: 1 / 1; opacity: {{oEn}}; transition: opacity .6s ease">All of H100. One tap away.</span></span></div>
+<sc-for list="{{items}}" as="c" hint-placeholder-count="8">
+<div style="position: absolute; left: {{c.x}}px; top: {{c.y}}px; width: 150px; height: 150px; box-sizing: border-box; border: 1px solid #000000; background: #ffffff; animation: w04float 5s ease-in-out {{c.d}}s infinite alternate"><img src="{{c.src}}" alt="{{c.alt}}" style="display: block; width: 148px; height: 148px; object-fit: contain; padding: 10px; box-sizing: border-box"></div>
+</sc-for>
+<div style="position: absolute; left: 720px; top: 560px; width: 0; height: 0">
+<div style="position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; border: 3px solid #E52721; box-sizing: border-box; animation: w04ripple 3s ease-out infinite"></div>
+<div style="position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; border: 3px solid #E52721; box-sizing: border-box; animation: w04ripple 3s ease-out 1s infinite"></div>
+<div style="position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; border: 3px solid #E52721; box-sizing: border-box; animation: w04ripple 3s ease-out 2s infinite"></div>
+<div style="position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; background: #E52721; box-shadow: 0 18px 40px rgba(229,39,33,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; animation: w04beat 1.5s ease-in-out infinite; font-size: 50px; line-height: 54px; font-weight: 700; color: #ffffff"><span style="display: inline-grid; justify-items: center"><span style="grid-area: 1 / 1; opacity: {{oDe}}; transition: opacity .6s ease">Tippe hier</span><span lang="en" style="grid-area: 1 / 1; opacity: {{oEn}}; transition: opacity .6s ease">Tap here</span></span><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true" style="display: block; flex: none; animation: nudge 2.4s ease-in-out infinite"><path d="M4 14H23M16 7L23 14L16 21" stroke="#ffffff" stroke-width="2.2" fill="none"></path></svg></div>
+</div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+const STEP = 4000;
+const PROD = [{"src": "./assets/prod/18173.jpg", "alt": "Arne Vodder Sideboard, Sibast"}, {"src": "./assets/prod/9460.jpg", "alt": "Horgenglarus Mutthorn Stuhl"}, {"src": "./assets/prod/7196.jpg", "alt": "Moustache Bold Chair"}, {"src": "./assets/prod/7475.jpg", "alt": "Haussmann Sessel de Sede"}, {"src": "./assets/prod/9413.jpg", "alt": "Vitrinen-Kassenmöbel Nussbaum"}, {"src": "./assets/prod/6589.jpg", "alt": "Artek A330S Golden Bell"}, {"src": "./assets/prod/18260.jpg", "alt": "Nørregaard Oslo Pendelleuchte"}, {"src": "./assets/prod/9356.jpg", "alt": "Lampe Gras N°317"}, {"src": "./assets/prod/7091.jpg", "alt": "Artek Aalto Tisch 91"}, {"src": "./assets/prod/9355.jpg", "alt": "Tulip Esstisch Eiche"}, {"src": "./assets/prod/9452.jpg", "alt": "Rattan Sessel 1950er"}, {"src": "./assets/prod/7184.jpg", "alt": "Madison Stehleuchte Memphis"}, {"src": "./assets/prod/17417.jpg", "alt": "George Nelson Coconut Chair"}, {"src": "./assets/prod/9395.jpg", "alt": "Art Nouveau Sitzbank Eiche"}, {"src": "./assets/prod/7169.jpg", "alt": "Habit Gugelot Sessel"}, {"src": "./assets/prod/14487.jpg", "alt": "Stehleuchte Baltensweiler Type 600"}, {"src": "./assets/prod/9446.jpg", "alt": "Horgenglarus Classic Stuhl gepolstert"}, {"src": "./assets/prod/7274.jpg", "alt": "Lehni Konsole blau"}, {"src": "./assets/prod/16031.jpg", "alt": "Triennale Sideboard Arne Vodder"}, {"src": "./assets/prod/9097.jpg", "alt": "Mantis BS3 Tischleuchte"}, {"src": "./assets/prod/5389.jpg", "alt": "Splendid Stehleuchte Memphis"}, {"src": "./assets/prod/17645.jpg", "alt": "Zeta Ledersessel Paul Tuttle"}, {"src": "./assets/prod/9401.jpg", "alt": "Lateralschrank Nussbaum"}, {"src": "./assets/prod/7094.jpg", "alt": "Artek Stuhl 66"}, {"src": "./assets/prod/18188.jpg", "alt": "Esstisch Column Otto Zapf"}, {"src": "./assets/prod/9398.jpg", "alt": "Horgenglarus Haefeli Armlehnstuhl"}, {"src": "./assets/prod/7076.jpg", "alt": "Squadra Schrank rot"}, {"src": "./assets/prod/17633.jpg", "alt": "Polifemo Artemide"}, {"src": "./assets/prod/9113.jpg", "alt": "Horgenglarus abbey Stuhl"}, {"src": "./assets/prod/6228.jpg", "alt": "Flowerpot VP12 Stehleuchte"}, {"src": "./assets/prod/16994.jpg", "alt": "2er-Sofa Hans Eichenberger"}, {"src": "./assets/prod/8768.jpg", "alt": "Gartenstuhl Stella"}, {"src": "./assets/prod/7085.jpg", "alt": "Artek Hocker E60"}, {"src": "./assets/prod/15174.jpg", "alt": "LC 2 Fauteuil Cassina"}, {"src": "./assets/prod/9437.jpg", "alt": "Horgenglarus péclard Hocker"}, {"src": "./assets/prod/7316.jpg", "alt": "Alima NDS3 Beistelltisch"}, {"src": "./assets/prod/17573.jpg", "alt": "Space Age Bogenleuchte"}, {"src": "./assets/prod/9220.jpg", "alt": "Biedermeiertisch Nussbaum"}, {"src": "./assets/prod/3651.jpg", "alt": "Fun 1DM Verner Panton"}, {"src": "./assets/prod/14355.jpg", "alt": "Ledersofa Bernt Petersen"}, {"src": "./assets/prod/9110.jpg", "alt": "Horgenglarus abbey Barhocker"}, {"src": "./assets/prod/7070.jpg", "alt": "Max Bill Ulmer Hocker rosa"}];
+const POS = [[852, 259], [1144, 391], [1144, 579], [852, 711], [438, 711], [146, 579], [146, 391], [438, 259]];
+const LANGV = (en) => ({ oDe: en ? 0 : 1, oEn: en ? 1 : 0 });
+const FMT = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+class Component extends DCLogic {
+  state = { t: 0 };
+  componentDidMount() { this.iv = setInterval(() => this.setState({ t: this.state.t + 1 }), STEP); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const t = this.state.t;
+    const items = POS.map((p, k) => { const q = PROD[(t * 8 + k * 5) % PROD.length]; return { x: p[0], y: p[1], d: (k * 0.6).toFixed(1), src: q.src, alt: q.alt }; });
+    return { items: items, ...LANGV(t % 2 === 1) };
+  }
+}
+</script>
+</body>
+</html>
