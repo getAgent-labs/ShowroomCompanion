@@ -128,6 +128,11 @@ h1{font-size:24px;font-weight:500;text-align:center;margin:36px 0 34px}
 .btn.dark:disabled{background:#cfcfcf;border-color:#cfcfcf}
 .btn:not(.dark):hover{background:var(--sub)}
 .row2{display:flex;gap:8px}
+.lines.brk{gap:6px}.lines.brk .kv{color:var(--muted);font-size:13px}
+.lines.opts{gap:10px}
+.tot2{padding-top:10px;border-top:1px solid var(--line)}
+.note2{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--grey);margin-top:-2px}
+.note2.w{color:var(--warn)}
 .seg{display:flex;gap:8px;padding:2px 0 10px}
 .seg .btn{flex:1}
 .objsel{margin:0 0 4px}
@@ -422,8 +427,8 @@ function calc(items=S.cart){
     const r=R[k]; const dist = city?0:km*r.perKm;
     res[k]={label, ok:true, total:r.base+dist,
       short: city?'Stadt Zürich · Pauschale':`${km} km ab Lager × CHF ${r.perKm/100}.–/km`,
-      lines:[[city?'Grundpauschale Stadt Zürich':'Grundpauschale', r.base], city?['Distanzzuschlag','entfällt','Adresse liegt in der Stadt Zürich']:['Distanzzuschlag', dist, `${km} km × CHF ${r.perKm/100}.–/km · einfache Strecke ab Lager (Google Maps)`]],
-      note: k==='oneMan'?{t:'Bis Bordsteinkante · Hilfe beim Hochtragen (Verantwortung Kunde) · keine Montage'}:{t:'Nur in Ausnahmefällen anbieten · inkl. Hochtragen und Entsorgung Verpackungsmaterial',w:true}};
+      lines: city? [['Grundpauschale Stadt Zürich', r.base]] : [['Grundpauschale', r.base], [`Distanz ${km} km`, dist]],
+      note: k==='oneMan'?{t:'Bordsteinkante · Hilfe beim Hochtragen · keine Montage'}:{t:'Nur in Ausnahmefällen · inkl. Hochtragen & Entsorgung',w:true}};
   });
   // Flash
   (()=>{
@@ -434,23 +439,23 @@ function calc(items=S.cart){
     if(over){ res.flash={label, ok:false, why:`${short(over.p.name)} ist grösser als 400×200×200 cm · manuelle Offerte`}; return; }
     const zone=R.flashZones[zi.z], L=ci.largest; const lines=[];
     const basePrice = zone[L.c.key];
-    lines.push([`Flash Zone ${zi.z} · ${L.c.label}`, basePrice, L.p?`Grösstes Objekt: ${short(L.p.name)} ${sorted(L.p.dims).join('×')} cm`:`${ci.small.length} Kleinteile in ${ci.boxes} Paket${ci.boxes>1?'en':''}`]);
+    lines.push([`Zone ${zi.z} · ${L.c.label}`, basePrice]);
     let flash = basePrice;
     const extraPieces = ci.big.length - (L.p?1:0);
     const extraBoxes = ci.boxes - (L.p?0:1);
-    if(extraPieces>0){ const v=extraPieces*R.extraPiece; flash+=v; lines.push([`+ ${extraPieces} weitere${extraPieces>1?'':'s'} Möbelstück${extraPieces>1?'e':''}`, v, `${extraPieces} × CHF 30.–`]); }
-    if(extraBoxes>0){ const v=extraBoxes*R.extraPackage; flash+=v; lines.push([`+ ${extraBoxes} Paket${extraBoxes>1?'e':''} (${ci.small.length} Kleinteile)`, v, `${extraBoxes} × CHF 5.– · bis ${SMALL_PER_BOX} Kleinteile pro Paket`]); }
+    if(extraPieces>0){ const v=extraPieces*R.extraPiece; flash+=v; lines.push([`+ ${extraPieces} Möbelstück${extraPieces>1?'e':''}`, v]); }
+    if(extraBoxes>0){ const v=extraBoxes*R.extraPackage; flash+=v; lines.push([`+ ${extraBoxes} Paket${extraBoxes>1?'e':''} Kleinteile`, v]); }
     const two = twoPersons(ci);
-    if(two){ lines.push(['2 Personen nötig (× 2)', flash, ci.twoAuto&&S.twoOverride===null?`Automatisch erkannt: ${short(ci.twoAuto.name)} ${sorted(ci.twoAuto.dims)[0]} cm`:'Manuell gesetzt']); flash*=2; }
-    if(S.opts.fix){ flash+=R.optFix; lines.push(['Fixtermin / pünktliche Lieferung', R.optFix]); }
-    if(S.opts.dispose){ flash+=R.optDispose; lines.push(['Entsorgung (bis 100 kg)', R.optDispose]); }
-    lines.push(['Basispreis Kurier H100', R.flashBase]);
+    if(two){ lines.push(['2 Personen (× 2)', flash]); flash*=2; }
+    if(S.opts.fix){ flash+=R.optFix; lines.push(['Fixtermin', R.optFix]); }
+    if(S.opts.dispose){ flash+=R.optDispose; lines.push(['Entsorgung', R.optDispose]); }
+    lines.push(['Kurier H100', R.flashBase]);
     const net = flash + R.flashBase; const vat = Math.round(net*R.vat);
     lines.push(['MWST 8.1 %', vat]);
     const window = zi.z<=1?'2-h-Zeitfenster':zi.z<=3?'3-h-Zeitfenster':'4-h-Zeitfenster';
     const parts=[]; if(ci.big.length) parts.push(`${L.c.label}${extraPieces>0?` + ${extraPieces} Möbelstück${extraPieces>1?'e':''}`:''}`); else parts.push('Standard'); if(ci.boxes && ci.big.length) parts.push(`${ci.boxes} Paket${ci.boxes>1?'e':''}`);
     res.flash={label, ok:true, total:net+vat, short:`Zone ${zi.z}${zi.via?' (via '+zi.via+')':''} · ${parts.join(' + ')}${two?' · 2 Personen':''}`, lines, zone:zi,
-      note:{t:`Zone ${zi.z}: ${window} · Ware muss verpackt sein · Flash-Tarife exkl. MWST${zi.via?` · PLZ ${a.plz} nicht in der Flash-Liste, Zone über Nachbarort ${zi.via} – bitte prüfen`:''}`, w:!!zi.via}, flash:true, two};
+      note:{t:`${window} · Ware muss verpackt sein${zi.via?` · PLZ ${a.plz} nicht in der Flash-Liste, Zone über Nachbarort ${zi.via} – bitte prüfen`:''}`, w:!!zi.via}, flash:true, two};
   })();
   // Postversand
   (()=>{
@@ -458,9 +463,9 @@ function calc(items=S.cart){
     if(!domestic){ res.post={label, ok:false, why:'Nur Schweiz & Liechtenstein'}; return; }
     if(ci.notPostable.length){ const p=ci.notPostable[0]; res.post={label, ok:false, why:`Nicht möglich – ${short(p.name)} über Paket-Limit (100×60×60 cm)`}; return; }
     const lines=[]; let t=0;
-    if(ci.boxes){ const v=ci.boxes*R.post.small; t+=v; lines.push([`Paketgrösse Kleinwaren × ${ci.boxes}`, v, `${ci.small.length} Kleinteile · CHF 50.– pro Paket`]); }
-    if(ci.big.length){ const v=ci.big.length*R.post.large; t+=v; lines.push([`Grosses Paket × ${ci.big.length}`, v, ci.big.map(p=>short(p.name)).join(', ')+' · CHF 80.– pro Paket']); }
-    res.post={label, ok:true, total:t, short:[ci.boxes?`${ci.boxes}× Kleinwaren`:null, ci.big.length?`${ci.big.length}× grosses Paket`:null].filter(Boolean).join(' + '), lines, note:{t:'Tracking-Nummer per E-Mail an den Kunden senden'}};
+    if(ci.boxes){ const v=ci.boxes*R.post.small; t+=v; lines.push([`Kleinwaren × ${ci.boxes}`, v]); }
+    if(ci.big.length){ const v=ci.big.length*R.post.large; t+=v; lines.push([`Grosses Paket × ${ci.big.length}`, v]); }
+    res.post={label, ok:true, total:t, short:[ci.boxes?`${ci.boxes}× Kleinwaren`:null, ci.big.length?`${ci.big.length}× grosses Paket`:null].filter(Boolean).join(' + '), lines, note:{t:'Tracking-Nummer per E-Mail an Kunde'}};
   })();
   // EU / Ausland
   (()=>{
@@ -468,8 +473,8 @@ function calc(items=S.cart){
     if(domestic){ res.eu={label, ok:false, why:'Nur bei Lieferadresse ausserhalb CH / FL'}; return; }
     const tariff=S.euTariff;
     res.eu={label, ok:true, manual:true, total: tariff==null?null:R.euPackaging+tariff, short: tariff==null?'Manuelle Abklärung · Kontakt oder Tarif erfassen':'Tarif manuell erfasst',
-      lines: tariff==null?null:[['Mind. Verpackungskosten', R.euPackaging],['Tarif Post.ch / Spedition (manuell)', tariff]],
-      note:{t:'Zoll-/Frachtpapiere ausfüllen · Tracking-Nummer per E-Mail an Kunde senden'}};
+      lines: tariff==null?null:[['Verpackung', R.euPackaging],['Tarif (manuell)', tariff]],
+      note:{t:'Zoll-/Frachtpapiere ausfüllen'}};
   })();
   return {res, ci};
 }
@@ -644,10 +649,8 @@ function optionsSplit(){
   return h;
 }
 function flashOptions(sel, ci){
-  return `<div class="lines"><span class="lab">OPTIONEN FLASH</span>
-    <button type="button" class="chk ${sel.two?'on':''}" data-a="two"><span class="b">${sel.two?ic('check',12,'#fff',2):''}</span><span class="l">2 Personen nötig${ci.twoAuto&&S.twoOverride===null?'<span class="auto">automatisch</span>':''}</span><span class="p">× 2</span></button>
-    <button type="button" class="chk ${S.opts.fix?'on':''}" data-a="opt" data-k="fix"><span class="b">${S.opts.fix?ic('check',12,'#fff',2):''}</span><span class="l">Fixtermin / pünktliche Lieferung</span><span class="p">+ CHF 10.–</span></button>
-    <button type="button" class="chk ${S.opts.dispose?'on':''}" data-a="opt" data-k="dispose"><span class="b">${S.opts.dispose?ic('check',12,'#fff',2):''}</span><span class="l">Entsorgung (bis 100 kg)</span><span class="p">+ CHF 25.–</span></button></div>`;
+  const row=(on,a,k,l,p,extra)=>`<button type="button" class="chk ${on?'on':''}" data-a="${a}" ${k?`data-k="${k}"`:''}><span class="b">${on?ic('check',12,'#fff',2):''}</span><span class="l">${l}${extra||''}</span><span class="p">${p}</span></button>`;
+  return `<div class="lines opts">${row(sel.two,'two','','2 Personen', '× 2', ci.twoAuto&&S.twoOverride===null?'<span class="auto">empfohlen</span>':'')}${row(S.opts.fix,'opt','fix','Fixtermin','+ 10.–')}${row(S.opts.dispose,'opt','dispose','Entsorgung bis 100 kg','+ 25.–')}</div>`;
 }
 function euContact(){
   return `<div class="warnbox"><b>Manuelle Abklärung nötig</b>Wir liefern grundsätzlich nur in die Schweiz und nach Liechtenstein. Kleinere Objekte per Paket (Zoll-/Frachtpapiere nötig), grössere Objekte via externe Spedition.</div>
@@ -699,10 +702,10 @@ function renderPanel(){
     if(sel.manual && sel.total==null){
       h += euContact();
     } else {
-      h += `<div class="lines">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}${l[2]?`<span class="s">${esc(l[2])}</span>`:''}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>
-      <div class="div" style="margin:0"></div><div class="kv big"><span class="l">Lieferkosten</span><span>${chf(sel.total)}</span></div>`;
-      if(sel.flash) h += flashOptions(sel, ci);
-      if(sel.note) h += `<div class="note ${sel.note.w?'w':''}">${ic('info',14)}<span>${esc(sel.note.t)}</span></div>`;
+      if(sel.flash) h += flashOptions(sel, ci) + `<div class="div" style="margin:0"></div>`;
+      h += `<div class="lines brk">${sel.lines.map(l=>`<div class="kv"><span class="l">${esc(l[0])}</span><span>${chfLine(l[1])}</span></div>`).join('')}</div>
+      <div class="kv big tot2"><span class="l">Lieferkosten</span><span>${chf(sel.total)}</span></div>`;
+      if(sel.note) h += `<div class="note2 ${sel.note.w?'w':''}">${ic('info',13)}<span>${esc(sel.note.t)}</span></div>`;
       if(sel.manual) h += `<div style="text-align:right"><button type="button" class="lnk g" data-a="euModal">Tarif bearbeiten</button></div>`;
     }
     h += `</div></div>`;
