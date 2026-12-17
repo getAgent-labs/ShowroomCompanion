@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screensaver Q3k – responsiv (Desktop · Tablet · Mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.ss{--u:min(1vw,1.6vh);position:relative;display:grid;box-sizing:border-box;width:100vw;height:100vh;padding:1px;gap:1px;background:#000000;overflow:hidden;text-decoration:none;color:#000000;font-family:'Helvetica Now Display','Helvetica Neue',Helvetica,Arial,sans-serif;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+.field{grid-column:2/span 4;grid-row:2/span 2;min-height:0;display:flex;flex-direction:column;background:#ffffff;overflow:hidden}
+.bar{flex:none;height:calc(var(--u)*6.39);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*3.33)}
+.shops{display:flex;align-items:center;gap:calc(var(--u)*2.5)}
+.bar img{display:block;flex:none}
+.lh{width:calc(var(--u)*10.42);height:calc(var(--u)*3.06)}.lb{width:calc(var(--u)*6.67);height:calc(var(--u)*1.67)}.lv{width:calc(var(--u)*9.17);height:calc(var(--u)*1.46)}.lm{width:calc(var(--u)*6.6);height:calc(var(--u)*1.81)}
+.stack{flex:1;min-height:0;display:grid;place-items:center;padding:0 calc(var(--u)*3.33) calc(var(--u)*3.06)}
+.layer{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.08);text-align:center;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.h{display:block;font-size:calc(var(--u)*5);line-height:1.06;font-weight:700;letter-spacing:-.0125em;white-space:nowrap}
+.h.en{font-size:calc(var(--u)*3.89);line-height:1.1;letter-spacing:-.0125em}
+.cta{display:flex;align-items:center;gap:calc(var(--u)*1.67);height:calc(var(--u)*5.28);padding:0 calc(var(--u)*2.78) 0 calc(var(--u)*3.06);border-radius:999px;background:#000000;color:#ffffff;font-size:calc(var(--u)*2.08);line-height:1.2;font-weight:500;white-space:nowrap}
+.arr{display:block;flex:none;width:calc(var(--u)*1.94);height:calc(var(--u)*1.94);animation:nudge 2.4s ease-in-out infinite}
+.cell{position:relative;min-height:0;background:#ffffff;overflow:hidden}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.1s ease}
+@media (max-width:1199px) and (orientation:portrait){
+.ss{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr)) auto repeat(2,minmax(0,1fr))}
+.field{grid-column:1/-1;grid-row:3}
+.bar{height:88px;padding:0 40px}
+.stack{padding:28px 40px 56px}
+.h{font-size:clamp(44px,7.4vw,68px);letter-spacing:-.9px}
+.h.en{font-size:clamp(34px,6vw,52px)}
+.cta{height:68px;gap:24px;font-size:26px;padding:0 34px 0 38px}
+.lh{width:150px;height:44px}.lb{width:96px;height:24px}.lv{width:132px;height:21px}.lm{width:95px;height:26px}
+.shops{gap:36px}
+.layer{gap:30px}
+.arr{width:28px;height:28px}
+}
+@media (max-width:599px){
+.ss{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr)) minmax(min-content,3.4fr) repeat(2,minmax(0,1fr))}
+.cell:nth-child(n+14){display:none}
+.field{justify-content:center}
+.bar{justify-content:center;height:auto;padding:0 0 26px}
+.shops{display:none}
+.lh{width:120px;height:35px}.lb{width:69px;height:17px}.lv{width:95px;height:15px}.lm{width:68px;height:19px}
+.shops{gap:22px}
+.stack{flex:none;padding:0 18px}
+.layer{gap:20px}
+.h{font-size:clamp(28px,9.4vw,40px);letter-spacing:-.5px}
+.h.en{font-size:clamp(24px,7.6vw,32px);white-space:normal;text-wrap:balance;max-width:330px}
+.h.en br{display:none}
+.cta{height:54px;gap:16px;padding:0 24px 0 28px;font-size:19px;line-height:24px}
+.arr{width:22px;height:22px}
+}
+</style>
+</helmet>
+<a class="ss" href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen">
+<div class="field"><div class="bar"><img class="lh" src="./assets/h100.svg" alt="H100 Das Möbelhaus"><div class="shops"><img class="lb" src="./assets/b33.svg" alt="Bogen33"><img class="lv" src="./assets/v3.svg" alt="Viadukt*3"><img class="lm" src="./assets/mmr.svg" alt="Memorie.ch"></div></div><div class="stack"><div class="layer" style="opacity: {{oDe}}; transform: translateY({{yDe}}px)"><span class="h">Alles von H100.<br>Auf einen Blick.</span><span class="cta">Tippe, um zu stöbern<svg class="arr" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14H23M16 7L23 14L16 21" stroke="#ffffff" stroke-width="2" fill="none"></path></svg></span></div><div class="layer" lang="en" style="opacity: {{oEn}}; transform: translateY({{yEn}}px)"><span class="h en">The complete H100 collection, <br>all in one place.</span><span class="cta">Tap to browse<svg class="arr" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14H23M16 7L23 14L16 21" stroke="#ffffff" stroke-width="2" fill="none"></path></svg></span></div></div></div>
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="16">
+<div class="cell"><img src="{{c.a}}" alt="{{c.altA}}" style="opacity: {{c.oa}}"><img src="{{c.b}}" alt="{{c.altB}}" style="opacity: {{c.ob}}"></div>
+</sc-for>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sekunden": {"editor": "range", "default": 5, "min": 3, "max": 10, "step": 0.5, "unit": "s", "section": "Rotation"}, "$preview": {"width": 1440, "height": 900}}'>
+const PROD = [{"src": "./assets/prod/18173.jpg", "alt": "Arne Vodder Sideboard, Sibast"}, {"src": "./assets/prod/9460.jpg", "alt": "Horgenglarus Mutthorn Stuhl"}, {"src": "./assets/prod/7196.jpg", "alt": "Moustache Bold Chair"}, {"src": "./assets/prod/7475.jpg", "alt": "Haussmann Sessel de Sede"}, {"src": "./assets/prod/9413.jpg", "alt": "Vitrinen-Kassenmöbel Nussbaum"}, {"src": "./assets/prod/6589.jpg", "alt": "Artek A330S Golden Bell"}, {"src": "./assets/prod/18260.jpg", "alt": "Nørregaard Oslo Pendelleuchte"}, {"src": "./assets/prod/9356.jpg", "alt": "Lampe Gras N°317"}, {"src": "./assets/prod/7091.jpg", "alt": "Artek Aalto Tisch 91"}, {"src": "./assets/prod/9355.jpg", "alt": "Tulip Esstisch Eiche"}, {"src": "./assets/prod/9452.jpg", "alt": "Rattan Sessel 1950er"}, {"src": "./assets/prod/7184.jpg", "alt": "Madison Stehleuchte Memphis"}, {"src": "./assets/prod/17417.jpg", "alt": "George Nelson Coconut Chair"}, {"src": "./assets/prod/9395.jpg", "alt": "Art Nouveau Sitzbank Eiche"}, {"src": "./assets/prod/7169.jpg", "alt": "Habit Gugelot Sessel"}, {"src": "./assets/prod/14487.jpg", "alt": "Stehleuchte Baltensweiler Type 600"}, {"src": "./assets/prod/9446.jpg", "alt": "Horgenglarus Classic Stuhl gepolstert"}, {"src": "./assets/prod/7274.jpg", "alt": "Lehni Konsole blau"}, {"src": "./assets/prod/16031.jpg", "alt": "Triennale Sideboard Arne Vodder"}, {"src": "./assets/prod/9097.jpg", "alt": "Mantis BS3 Tischleuchte"}, {"src": "./assets/prod/5389.jpg", "alt": "Splendid Stehleuchte Memphis"}, {"src": "./assets/prod/17645.jpg", "alt": "Zeta Ledersessel Paul Tuttle"}, {"src": "./assets/prod/9401.jpg", "alt": "Lateralschrank Nussbaum"}, {"src": "./assets/prod/7094.jpg", "alt": "Artek Stuhl 66"}, {"src": "./assets/prod/18188.jpg", "alt": "Esstisch Column Otto Zapf"}, {"src": "./assets/prod/9398.jpg", "alt": "Horgenglarus Haefeli Armlehnstuhl"}, {"src": "./assets/prod/7076.jpg", "alt": "Squadra Schrank rot"}, {"src": "./assets/prod/17633.jpg", "alt": "Polifemo Artemide"}, {"src": "./assets/prod/9113.jpg", "alt": "Horgenglarus abbey Stuhl"}, {"src": "./assets/prod/6228.jpg", "alt": "Flowerpot VP12 Stehleuchte"}, {"src": "./assets/prod/16994.jpg", "alt": "2er-Sofa Hans Eichenberger"}, {"src": "./assets/prod/8768.jpg", "alt": "Gartenstuhl Stella"}, {"src": "./assets/prod/7085.jpg", "alt": "Artek Hocker E60"}, {"src": "./assets/prod/15174.jpg", "alt": "LC 2 Fauteuil Cassina"}, {"src": "./assets/prod/9437.jpg", "alt": "Horgenglarus péclard Hocker"}, {"src": "./assets/prod/7316.jpg", "alt": "Alima NDS3 Beistelltisch"}, {"src": "./assets/prod/17573.jpg", "alt": "Space Age Bogenleuchte"}, {"src": "./assets/prod/9220.jpg", "alt": "Biedermeiertisch Nussbaum"}, {"src": "./assets/prod/3651.jpg", "alt": "Fun 1DM Verner Panton"}, {"src": "./assets/prod/14355.jpg", "alt": "Ledersofa Bernt Petersen"}, {"src": "./assets/prod/9110.jpg", "alt": "Horgenglarus abbey Barhocker"}, {"src": "./assets/prod/7070.jpg", "alt": "Max Bill Ulmer Hocker rosa"}];
+const N = PROD.length, CELLS = 16;
+class Component extends DCLogic {
+  // Takt = halbe Intervallzeit: Produkte wechseln bei geraden, die Sprache bei ungeraden Takten
+  state = { k: 0, u: 0 };
+  componentDidMount() { this.iv = setInterval(() => this.tick(), (this.props.sekunden ?? 5) * 500); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }
+  tick() {
+    const k = this.state.k + 1; this.setState({ k: k });
+    if (k % 2 === 0) { clearTimeout(this.to); this.to = setTimeout(() => this.setState({ u: k / 2 }), 1900); }
+  }
+  prod(t, i) { return PROD[(t * CELLS + i) % N]; }
+  renderVals() {
+    const t = Math.floor(this.state.k / 2), ready = this.state.u === t, en = Math.floor((this.state.k + 1) / 2) % 2 === 1;
+    const cells = Array.from({ length: CELLS }, (_, i) => {
+      const vis = this.prod(t, i), hid = ready ? this.prod(t + 1, i) : this.prod(Math.max(0, t - 1), i);
+      const aVis = t % 2 === 0, A = aVis ? vis : hid, Bp = aVis ? hid : vis;
+      return { a: A.src, altA: A.alt, b: Bp.src, altB: Bp.alt, oa: aVis ? 1 : 0, ob: aVis ? 0 : 1 };
+    });
+    return { cells: cells, oDe: en ? 0 : 1, yDe: en ? -32 : 0, oEn: en ? 1 : 0, yEn: en ? 0 : 32 };
+  }
+}
+</script>
+</body>
+</html>
