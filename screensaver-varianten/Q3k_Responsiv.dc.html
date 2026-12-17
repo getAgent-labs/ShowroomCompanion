@@ -28,6 +28,8 @@ body{margin:0;background:#000000}
 .h.en{font-size:calc(var(--u)*3.89);line-height:1.1}
 .cta{display:flex;align-items:center;gap:calc(var(--u)*1.67);height:calc(var(--u)*5.28);padding:0 calc(var(--u)*2.78) 0 calc(var(--u)*3.06);border-radius:999px;background:#000000;color:#ffffff;font-size:calc(var(--u)*2.08);line-height:1.2;font-weight:500;white-space:nowrap}
 .arr{display:block;flex:none;width:calc(var(--u)*1.94);height:calc(var(--u)*1.94);animation:nudge 2.4s ease-in-out infinite}
+.d .h{font-size:var(--hd)}
+.d .h.en{font-size:var(--he)}
 .m .bar{position:static;height:auto;justify-content:center;padding:0 0 calc(var(--u)*3)}
 .m .shops{display:none}
 .m .lh{width:calc(var(--u)*13);height:calc(var(--u)*3.8)}
@@ -36,7 +38,7 @@ body{margin:0;background:#000000}
 .m .h.en br{display:none}
 </style>
 </helmet>
-<a class="ss {{mode}}" href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen" style="--u: {{u}}px">
+<a class="ss {{mode}}" href="Main.dc.html" aria-label="Screensaver beenden und Suche öffnen" style="--u: {{u}}px; --hd: {{hd}}px; --he: {{he}}px">
 <sc-for list="{{cells}}" as="c" hint-placeholder-count="16">
 <div class="tile" style="left: {{c.x}}px; top: {{c.y}}px; width: {{c.w}}px; height: {{c.h}}px"><img src="{{c.a}}" alt="{{c.altA}}" style="opacity: {{c.oa}}"><img src="{{c.b}}" alt="{{c.altB}}" style="opacity: {{c.ob}}"></div>
 </sc-for>
@@ -52,23 +54,24 @@ function layout(W, H) {
   W = Math.max(320, Math.round(W)); H = Math.max(320, Math.round(H));
   if (W >= H * 1.15) {
     let best = null;
-    for (let s = Math.floor(H / 4.35); s <= Math.ceil(H / 3.7); s++) {
+    for (let s = Math.floor(H / 5.45); s <= Math.ceil(H / 4.6); s++) {
       const C = Math.ceil(W / s), R = Math.ceil(H / s);
-      if (R !== 4 || C < 6) continue;
+      if (R !== 5 || C < 6) continue;
       const cost = Math.max(C * s - W, R * s - H) / s;
       if (!best || cost < best.cost) best = { s, C, R, cost };
     }
-    if (!best) { const s = Math.ceil(H / 4); best = { s, C: Math.max(6, Math.ceil(W / s)), R: 4 }; }
+    if (!best) { const s = Math.ceil(H / 5); best = { s, C: Math.max(6, Math.ceil(W / s)), R: 5 }; }
     const { s, C, R } = best, ox = Math.floor((W - C * s) / 2), oy = Math.floor((H - R * s) / 2);
-    const side = Math.max(1, Math.round(C * 0.2)), span = C - 2 * side;
+    const side = 1, span = C - 2 * side;
     const tiles = [];
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
       if (r >= 1 && r <= R - 2 && c >= side && c < side + span) continue;
       tiles.push({ x: ox + c * s, y: oy + r * s, w: s + 1, h: s + 1 });
     }
     const fw = span * s, fh = (R - 2) * s;
-    const u = Math.min(s / 15.6, fw / 66.5);
-    return { mode: 'd', u, tiles, field: { x: ox + side * s, y: oy + s, w: fw + 1, h: fh + 1 } };
+    const u = Math.min(H / 62.4, fw / 66.5), inner = fw - 6.66 * u;
+    const hd = Math.min(H / 62.4 * 6.5, inner / 7.6), he = Math.min(H / 62.4 * 5.06, inner / 14.9);
+    return { mode: 'd', u, hd, he, tiles, field: { x: ox + side * s, y: oy + s, w: fw + 1, h: fh + 1 } };
   }
   const C = W < 600 ? 3 : Math.max(4, Math.round(W / 230));
   const s = Math.ceil(W / C), ox = Math.floor((W - C * s) / 2);
@@ -105,7 +108,7 @@ class Component extends DCLogic {
       return { x: p.x, y: p.y, w: p.w, h: p.h, a: A.src, altA: A.alt, b: Bp.src, altB: Bp.alt, oa: aVis ? 1 : 0, ob: aVis ? 0 : 1 };
     });
     const f = L.field;
-    return { cells, mode: L.mode, u: L.u.toFixed(3), fx: f.x, fy: f.y, fw: f.w, fh: f.h,
+    return { cells, mode: L.mode, u: L.u.toFixed(3), hd: (L.hd || 0).toFixed(2), he: (L.he || 0).toFixed(2), fx: f.x, fy: f.y, fw: f.w, fh: f.h,
       oDe: en ? 0 : 1, yDe: en ? -24 : 0, oEn: en ? 1 : 0, yEn: en ? 0 : 24 };
   }
 }
