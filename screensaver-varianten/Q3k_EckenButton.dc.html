@@ -116,7 +116,7 @@ class Component extends DCLogic {
   state = { k: 0, u: 0, W: 1440, H: 900, Wd: 0, Hd: 0 };
   size() { const f = window.__ssFixed; return f ? [f[0], f[1]] : [window.innerWidth, window.innerHeight]; }
   cv() { const all = document.querySelectorAll('canvas.sslines'); return all[all.length - 1]; }
-  draw() { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => { const L = layout(this.state.W, this.state.H, this.state.Wd, this.state.Hd); document.querySelectorAll('canvas.sslines').forEach((c) => drawLines(c, L.dev)); }); }
+  draw() { const go = () => { const L = layout(this.state.W, this.state.H, this.state.Wd, this.state.Hd); document.querySelectorAll('canvas.sslines').forEach((c) => drawLines(c, L.dev)); }; clearTimeout(this.dt); this.dt = setTimeout(go, 0); cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(go); }
   measure() {
     const [W, H] = this.size(); const st = { W, H, Wd: 0, Hd: 0 };
     if (!window.__ssFixed && this.dev) { st.Wd = this.dev[0]; st.Hd = this.dev[1]; }
@@ -132,7 +132,7 @@ class Component extends DCLogic {
     this.measure();
     this.iv = setInterval(() => this.tick(), (this.props.sekunden ?? 5) * 500);
   }
-  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onR); if (this.ro) this.ro.disconnect(); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); clearTimeout(this.dt); cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onR); if (this.ro) this.ro.disconnect(); }
   tick() {
     const k = this.state.k + 1; this.setState({ k: k }); this.draw();
     if (k % 2 === 0) { clearTimeout(this.to); this.to = setTimeout(() => { this.setState({ u: k / 2 }); this.draw(); }, 1900); }
